@@ -1,0 +1,50 @@
+extends RefCounted
+
+## Checks the level list, its scenes and the rating.
+
+
+func _assert_true(condition: bool, message: String) -> bool:
+	if not condition:
+		push_error("Assertion fehlgeschlagen: %s" % message)
+		return false
+	return true
+
+
+func test_stars_follow_thresholds() -> bool:
+	var info: LevelInfo = LevelInfo.new("x", "X", 0, 4, 8, Color.WHITE, Color.WHITE, "")
+	var stars: Array[int] = [info.get_stars(0), info.get_stars(1), info.get_stars(4), info.get_stars(8)]
+	return _assert_true(stars == [0, 1, 2, 3], "Stars must rise at the thresholds")
+
+
+func test_every_level_is_complete() -> bool:
+	var ids: Dictionary[String, bool] = {}
+	for info: LevelInfo in LevelCatalog.create_levels():
+		if not _assert_true(not ids.has(info.id), "Level ids must be unique: %s" % info.id):
+			return false
+		ids[info.id] = true
+		if not _assert_true(LevelRoutes.ROUTES.has(info.id), "Test route is missing: %s" % info.id):
+			return false
+		var scene: PackedScene = load(info.get_scene_path()) as PackedScene
+		if not _assert_true(scene != null, "Level scene is missing: %s" % info.id) or not _check_scene(info, scene):
+			return false
+	return true
+
+
+func _check_scene(info: LevelInfo, scene: PackedScene) -> bool:
+	var level: Level = scene.instantiate() as Level
+	var start_x: float = (level.get_node("Start") as Node2D).position.x
+	var exit_x: float = (level.get_node("Exit") as Node2D).position.x
+	var flyers: int = 1
+	for pickup: Node in level.get_node("Pickups").get_children():
+		if pickup is ClonePickup:
+			flyers += (pickup as ClonePickup).clone_count
+	var last_x: float = start_x
+	var is_ordered: bool = true
+	for checkpoint: Node2D in level.get_node("Checkpoints").get_children():
+		is_ordered = is_ordered and checkpoint.position.x > last_x
+		last_x = checkpoint.position.x
+	level.free()
+	return (
+		_assert_true(is_ordered and exit_x > last_x, "Start, checkpoints and exit must be in order: %s" % info.id)
+		and _assert_true(info.two_star_count < info.three_star_count and info.three_star_count <= flyers, "Three stars must be possible: %s" % info.id)
+	)
