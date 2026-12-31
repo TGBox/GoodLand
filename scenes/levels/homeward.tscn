@@ -337,10 +337,6 @@ clone_count = 3
 position = Vector2(4060, 205)
 type = 1
 
-[node name="PowerUp2" parent="Pickups" instance=ExtResource("power")]
-position = Vector2(4060, 485)
-type = 0
-
 [node name="PowerUp3" parent="Pickups" instance=ExtResource("power")]
 position = Vector2(5740, 485)
 type = 0

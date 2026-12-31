@@ -31,12 +31,14 @@ func test_every_level_is_complete() -> bool:
 
 
 ## Two pickups may offer a choice, but a whole column of them would block the way.
+## Only the shrinking pickup in the mouth of a tight passage sits in the way on purpose,
+## so that nobody gets stuck there after growing.
 func test_power_ups_can_be_avoided() -> bool:
 	for info: LevelInfo in LevelCatalog.create_levels():
 		var level: Level = (load(info.get_scene_path()) as PackedScene).instantiate() as Level
 		var spots: Array[Vector2] = []
 		for pickup: Node in level.get_node("Pickups").get_children():
-			if pickup is PowerUpPickup:
+			if pickup is PowerUpPickup and not pickup.name.begins_with("TunnelShrink"):
 				spots.append((pickup as PowerUpPickup).position)
 		level.free()
 		for spot: Vector2 in spots:
