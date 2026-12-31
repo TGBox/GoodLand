@@ -19,11 +19,14 @@ func reset() -> void:
 
 
 ## Returns the velocity for the next physics step.
-func step(velocity: Vector2, is_flying: bool, is_grounded: bool, delta: float) -> Vector2:
+func step(velocity: Vector2, is_flying: bool, is_grounded: bool, delta: float, wind: Vector2 = Vector2.ZERO) -> Vector2:
 	var next: Vector2 = velocity
 	_lift = move_toward(_lift, 1.0 if is_flying else 0.0, delta / settings.lift_blend_time)
-	var rise: float = (-settings.max_rise_speed - next.y) * settings.rise_response
-	var fall: float = (settings.max_fall_speed - next.y) * settings.fall_response
+	# Wind shifts the speeds a flyer settles at, so a strong updraft carries it even without flapping.
+	var drift: Vector2 = wind * settings.wind_response
+	var rise_speed: float = minf(-settings.max_rise_speed + drift.y, -settings.min_climb_speed)
+	var rise: float = (rise_speed - next.y) * settings.rise_response
+	var fall: float = (settings.max_fall_speed + drift.y - next.y) * settings.fall_response
 	next.y += lerpf(fall, rise, _lift) * delta
 
 	var target_speed: float = settings.falling_speed
@@ -31,7 +34,8 @@ func step(velocity: Vector2, is_flying: bool, is_grounded: bool, delta: float) -
 		target_speed = settings.flying_speed
 	elif is_grounded:
 		target_speed = settings.ground_speed
-	next.x = move_toward(next.x, target_speed * tempo_scale, settings.forward_acceleration * tempo_scale * delta)
+	target_speed = maxf(target_speed * tempo_scale + drift.x, settings.min_forward_speed)
+	next.x = move_toward(next.x, target_speed, settings.forward_acceleration * tempo_scale * delta)
 	return next
 
 

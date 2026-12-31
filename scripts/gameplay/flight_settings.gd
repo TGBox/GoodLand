@@ -18,6 +18,14 @@ extends Resource
 @export var ground_speed: float = 150.0
 @export var forward_acceleration: float = 600.0
 
+@export_group("Wind")
+## Speed in pixels per second that one unit of wind carries a flyer along.
+@export var wind_response: float = 1.0
+## Holding always climbs at least this fast, so no downdraft is hopeless.
+@export var min_climb_speed: float = 120.0
+## No headwind slows a flyer down below this speed.
+@export var min_forward_speed: float = 120.0
+
 @export_group("Contact")
 ## Share of the impact speed that is returned when a flyer bumps into something solid.
 @export_range(0.0, 1.0) var bounciness: float = 0.35
