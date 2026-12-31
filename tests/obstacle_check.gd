@@ -17,6 +17,8 @@ func _ready() -> void:
 	await _check("Stampfer ohne Gegenstück tötet nicht", _create_slammer(false), 60, false)
 	await _check("Ruhender Boden tötet nicht", [_create_floor()], 180, false)
 	await _check_wind()
+	await _check("Flamme tötet", [_create_vent(0.0)], 10, true)
+	await _check("Ruhender Flammenwerfer tötet nicht", [_create_vent(0.5)], 10, false)
 	await _check_bounce_cap()
 	await _check_gate()
 	await _check_gap("Kleine Figur passt durch die Engstelle", 0.6, true)
@@ -131,6 +133,14 @@ func _create_spikes() -> Array[Node2D]:
 	spikes.width = 600.0
 	spikes.position = Vector2(0.0, 200.0)
 	return [spikes]
+
+
+func _create_vent(phase: float) -> Node2D:
+	var vent: FlameVent = FlameVent.new()
+	vent.position = Vector2(0.0, 120.0)
+	vent.period = 5.0
+	vent.phase = phase
+	return vent
 
 
 func _create_slammer(has_floor: bool) -> Array[Node2D]:
