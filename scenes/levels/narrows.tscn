@@ -216,9 +216,9 @@ polygon = PackedVector2Array(12570, -100, 13500, -100, 13500, 900, 12570, 900)
 [node name="Obstacles" type="Node2D" parent="."]
 
 [node name="Saw1" type="Area2D" parent="Obstacles"]
-position = Vector2(1870, 250)
+position = Vector2(1870, 312)
 script = ExtResource("saw")
-radius = 40
+radius = 36
 travel = Vector2(0, 0)
 period = 3
 phase = 0
@@ -263,10 +263,6 @@ clone_count = 3
 [node name="PowerUp1" parent="Pickups" instance=ExtResource("power")]
 position = Vector2(960, 205)
 type = 1
-
-[node name="PowerUp2" parent="Pickups" instance=ExtResource("power")]
-position = Vector2(960, 485)
-type = 0
 
 [node name="Clones2" parent="Pickups" instance=ExtResource("pod")]
 position = Vector2(2420, 340)

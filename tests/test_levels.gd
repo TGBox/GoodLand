@@ -31,18 +31,34 @@ func test_every_level_is_complete() -> bool:
 
 
 ## Two pickups may offer a choice, but a whole column of them would block the way.
+## Only the shrinking pickup in the mouth of a tight passage sits in the way on purpose,
+## so that nobody gets stuck there after growing.
 func test_power_ups_can_be_avoided() -> bool:
 	for info: LevelInfo in LevelCatalog.create_levels():
 		var level: Level = (load(info.get_scene_path()) as PackedScene).instantiate() as Level
 		var spots: Array[Vector2] = []
 		for pickup: Node in level.get_node("Pickups").get_children():
-			if pickup is PowerUpPickup:
+			if pickup is PowerUpPickup and not pickup.name.begins_with("TunnelShrink"):
 				spots.append((pickup as PowerUpPickup).position)
 		level.free()
 		for spot: Vector2 in spots:
 			var neighbours: Array[Vector2] = spots.filter(func(other: Vector2) -> bool: return absf(other.x - spot.x) < 120.0)
 			if not _assert_true(neighbours.size() <= 2 and absf(spot.y - 345.0) > 100.0, "Power-up blocks the way in %s at %s" % [info.id, spot]):
 				return false
+	return true
+
+
+## The switch must come early enough to react, and the gate must already be in view by then.
+func test_switches_leave_time_to_react() -> bool:
+	for info: LevelInfo in LevelCatalog.create_levels():
+		var level: Level = (load(info.get_scene_path()) as PackedScene).instantiate() as Level
+		var is_fair: bool = true
+		for gate: Node in level.find_children("Gate*", "", true, false):
+			var distance: float = -(gate as SwitchGate).switch_offset.x
+			is_fair = is_fair and distance >= 350.0 and distance <= 700.0
+		level.free()
+		if not _assert_true(is_fair, "A switch is too close to or too far from its gate: %s" % info.id):
+			return false
 	return true
 
 

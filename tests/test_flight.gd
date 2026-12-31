@@ -57,6 +57,27 @@ func test_only_hard_impacts_bounce() -> bool:
 	)
 
 
+func test_updraft_carries_without_flapping() -> bool:
+	var settings: FlightSettings = FlightSettings.new()
+	var model: FlightModel = FlightModel.new(settings)
+	var velocity: Vector2 = Vector2.ZERO
+	for i: int in 120:
+		velocity = model.step(velocity, false, false, DELTA, Vector2(0.0, -900.0))
+	return _assert_true(velocity.y < -100.0, "A strong updraft must lift a flyer that does not flap")
+
+
+func test_no_wind_is_hopeless() -> bool:
+	var settings: FlightSettings = FlightSettings.new()
+	var model: FlightModel = FlightModel.new(settings)
+	var velocity: Vector2 = Vector2.ZERO
+	for i: int in 120:
+		velocity = model.step(velocity, true, false, DELTA, Vector2(-5000.0, 5000.0))
+	return (
+		_assert_true(velocity.y < 0.0, "Holding must still climb in a downdraft")
+		and _assert_true(velocity.x > 0.0, "A headwind must not blow flyers backwards")
+	)
+
+
 func test_airborne_keeps_up_and_ground_lags() -> bool:
 	var settings: FlightSettings = FlightSettings.new()
 	var scroll_speed: float = 210.0

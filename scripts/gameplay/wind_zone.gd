@@ -2,7 +2,7 @@
 class_name WindZone
 extends Area2D
 
-## Air current that accelerates every flyer inside it.
+## Air current that carries every flyer inside it along.
 
 const STREAK_COLOR: Color = Color(1.0, 1.0, 1.0, 0.35)
 const STREAK_AREA: float = 9000.0
@@ -11,7 +11,7 @@ const STREAK_AREA: float = 9000.0
 	set(value):
 		size = value
 		queue_redraw()
-## Acceleration in pixels per second squared. Gravity is 1400.
+## Speed in pixels per second that the current adds. Falling reaches 650, rising 420.
 @export var force: Vector2 = Vector2(0.0, -900.0)
 
 var _time: float = 0.0

@@ -299,13 +299,13 @@ length = 250.0
 position = Vector2(1650, 600)
 script = ExtResource("cap")
 radius = 85.0
-launch_speed = 620.0
+launch_speed = 520.0
 
 [node name="Cap2" type="StaticBody2D" parent="Obstacles"]
 position = Vector2(2150, 600)
 script = ExtResource("cap")
 radius = 85.0
-launch_speed = 620.0
+launch_speed = 520.0
 
 [node name="Saw1" type="Area2D" parent="Obstacles"]
 position = Vector2(1900, 560)
@@ -336,17 +336,17 @@ script = ExtResource("saw")
 radius = 38.0
 
 [node name="Gate1" type="Node2D" parent="Obstacles"]
-position = Vector2(9000, 345)
+position = Vector2(9050, 345)
 script = ExtResource("gate")
 size = Vector2(56, 630)
 travel = Vector2(0, -590)
-switch_offset = Vector2(-300, -165)
+switch_offset = Vector2(-400, -125)
 
 [node name="Wind1" type="Area2D" parent="Obstacles"]
 position = Vector2(9820, 440)
 script = ExtResource("wind")
 size = Vector2(1100, 820)
-force = Vector2(0, -900)
+force = Vector2(0, -500)
 
 [node name="Saw3" type="Area2D" parent="Obstacles"]
 position = Vector2(9600, 180)
@@ -397,15 +397,11 @@ clone_count = 3
 position = Vector2(2800, 205)
 type = 1
 
-[node name="PowerUp2" parent="Pickups" instance=ExtResource("power")]
-position = Vector2(2800, 485)
-type = 0
-
 [node name="Clones3" parent="Pickups" instance=ExtResource("pod")]
 position = Vector2(4200, 340)
 clone_count = 2
 
-[node name="PowerUp3" parent="Pickups" instance=ExtResource("power")]
+[node name="PowerUp2" parent="Pickups" instance=ExtResource("power")]
 position = Vector2(4600, 485)
 type = 0
 
@@ -421,7 +417,7 @@ clone_count = 2
 position = Vector2(9820, 340)
 clone_count = 3
 
-[node name="PowerUp4" parent="Pickups" instance=ExtResource("power")]
+[node name="PowerUp3" parent="Pickups" instance=ExtResource("power")]
 position = Vector2(11000, 210)
 type = 2
 

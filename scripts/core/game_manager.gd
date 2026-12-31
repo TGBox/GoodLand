@@ -4,6 +4,7 @@ extends Node
 
 signal pause_toggled(paused: bool)
 signal difficulty_changed
+signal dev_mode_changed
 
 const SAVE_PATH: String = "user://save.cfg"
 const MENU_SCENE: String = "res://scenes/main_menu.tscn"
@@ -52,13 +53,20 @@ func select_next_difficulty() -> void:
 	difficulty_changed.emit()
 
 
+func toggle_dev_mode() -> void:
+	save.is_dev_mode = not save.is_dev_mode
+	write_save()
+	dev_mode_changed.emit()
+
+
 func has_next_level() -> bool:
 	return level_index + 1 < levels.size()
 
 
 ## The first level is always open, every other one after finishing its predecessor.
+## The developer mode opens all of them.
 func is_unlocked(index: int) -> bool:
-	return index == 0 or save.is_finished(levels[index - 1].id)
+	return save.is_dev_mode or index == 0 or save.is_finished(levels[index - 1].id)
 
 
 ## First level that is open but not finished, or the last one when all are done.

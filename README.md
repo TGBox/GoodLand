@@ -48,6 +48,10 @@ godot --path .
 - **Gamepad:** `A` fliegen, `Y` Neustart, `Start` Pause
 - **Vollbild ↔ Fenstermodus:** `F11` oder `Alt + Enter`
 
+### Entwicklermodus
+
+Im Menü das Wort `goodland` tippen: Alle Level sind offen. Noch einmal tippen schaltet den Modus wieder aus.
+
 ### Schwierigkeit
 
 Im Hauptmenü und in der Levelauswahl wählbar. Das ganze Spiel läuft schneller, Fallen eingeschlossen. Sterne zählen je Stufe.
@@ -62,9 +66,10 @@ Im Hauptmenü und in der Levelauswahl wählbar. Das ganze Spiel läuft schneller
 ### Spielelemente
 
 - **Flammen** kündigen sich durch Glühen an und schlagen im festen Takt aus dem Schlot.
-- **Pilze** schleudern den Schwarm weg.
-- **Tore** öffnen sich, sobald eine Figur den Schalter davor berührt.
-- **Enge Wege** sind für große Figuren zu schmal.
+- **Pilze** stehen über Abgründen und schleudern den Schwarm wieder nach oben.
+- **Tore** öffnen sich, sobald eine Figur nah am Schalter davor vorbeifliegt. Ein Kabel zeigt, welches Tor dazugehört.
+- **Wind** trägt den Schwarm mit: Aufwind hebt ihn auch ohne Flügelschlag.
+- **Enge Wege** sind für große Figuren zu schmal. Wo man vorher wachsen konnte, hängt im Eingang ein Verkleinerer.
 - **Gelbe Kapseln** fügen so viele Klone hinzu, wie sie Punkte zeigen.
 - **Violett (Plus und Minus)** ändert die Größe, **Blau (Pfeile)** das Tempo des ganzen Schwarms.
 - **Rot markiert Gefahr:** Sägen und Dornen töten bei Berührung, Stampfer zerquetschen.

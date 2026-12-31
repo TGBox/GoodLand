@@ -30,11 +30,12 @@ func test_round_trip() -> bool:
 	save.music_volume = 0.25
 	save.is_fullscreen = true
 	save.difficulty_id = "hard"
+	save.is_dev_mode = true
 	var error: Error = save.save_to(PATH)
 	var loaded: SaveData = SaveData.new()
 	loaded.load_from(PATH)
 	DirAccess.remove_absolute(PATH)
-	return _assert_true(error == OK and loaded.get_best("a", "normal") == 7 and is_equal_approx(loaded.music_volume, 0.25) and loaded.is_fullscreen and loaded.difficulty_id == "hard", "Loading must restore everything")
+	return _assert_true(error == OK and loaded.get_best("a", "normal") == 7 and is_equal_approx(loaded.music_volume, 0.25) and loaded.is_fullscreen and loaded.difficulty_id == "hard" and loaded.is_dev_mode, "Loading must restore everything")
 
 
 func test_results_are_kept_per_difficulty() -> bool:

@@ -14,6 +14,8 @@ var music_volume: float = 0.7
 var sfx_volume: float = 0.8
 var is_fullscreen: bool = false
 var difficulty_id: String = Difficulty.DEFAULT_ID
+## Opens every level for testing.
+var is_dev_mode: bool = false
 
 ## Best number of rescued flyers per level id, grouped by difficulty id. A missing entry means not finished yet.
 var _best_rescued: Dictionary[String, Dictionary] = {}
@@ -49,6 +51,7 @@ func save_to(path: String) -> Error:
 		for level_id: String in _best_rescued[difficulty]:
 			config.set_value(DIFFICULTY_SECTION_PREFIX + difficulty, level_id, _best_rescued[difficulty][level_id])
 	config.set_value(SETTINGS_SECTION, "difficulty", difficulty_id)
+	config.set_value(SETTINGS_SECTION, "is_dev_mode", is_dev_mode)
 	config.set_value(SETTINGS_SECTION, "music_volume", music_volume)
 	config.set_value(SETTINGS_SECTION, "sfx_volume", sfx_volume)
 	config.set_value(SETTINGS_SECTION, "is_fullscreen", is_fullscreen)
@@ -66,6 +69,9 @@ func load_from(path: String) -> Error:
 	for section: String in config.get_sections():
 		if section.begins_with(DIFFICULTY_SECTION_PREFIX):
 			_load_results(config, section, section.trim_prefix(DIFFICULTY_SECTION_PREFIX))
+	var dev_mode: Variant = config.get_value(SETTINGS_SECTION, "is_dev_mode", is_dev_mode)
+	if dev_mode is bool:
+		is_dev_mode = dev_mode
 	var difficulty: Variant = config.get_value(SETTINGS_SECTION, "difficulty", difficulty_id)
 	if difficulty is String:
 		difficulty_id = difficulty

@@ -68,7 +68,7 @@ func _physics_process(delta: float) -> void:
 		return
 	_set_radius(move_toward(radius, BODY_RADIUS * size_scale, RESIZE_SPEED * delta))
 	_flight.tempo_scale = tempo_scale
-	velocity = _flight.step(velocity, Input.is_action_pressed("fly"), _is_grounded, delta) + wind * delta
+	velocity = _flight.step(velocity, Input.is_action_pressed("fly"), _is_grounded, delta, wind)
 	var incoming: Vector2 = velocity
 	move_and_slide()
 	_handle_collisions(incoming)

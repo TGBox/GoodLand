@@ -1,10 +1,9 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://scripts/gameplay/silhouette_block.gd" id="silh"]
 [ext_resource type="Script" path="res://scripts/gameplay/level.gd" id="level"]
 [ext_resource type="Script" path="res://scripts/gameplay/level_exit.gd" id="exit"]
 [ext_resource type="Script" path="res://scripts/gameplay/checkpoint.gd" id="check"]
-[ext_resource type="Script" path="res://scripts/gameplay/bounce_cap.gd" id="cap"]
 [ext_resource type="PackedScene" path="res://scenes/clone_pickup.tscn" id="pod"]
 [ext_resource type="Script" path="res://scripts/gameplay/saw.gd" id="saw"]
 [ext_resource type="Script" path="res://scripts/gameplay/spikes.gd" id="spikes"]
@@ -276,12 +275,6 @@ position = Vector2(9150, 420)
 script = ExtResource("spikes")
 width = 240.0
 height = 38.0
-
-[node name="Cap1" type="StaticBody2D" parent="Obstacles"]
-position = Vector2(9900, 635)
-script = ExtResource("cap")
-radius = 90.0
-launch_speed = 620.0
 
 [node name="Pickups" type="Node2D" parent="."]
 

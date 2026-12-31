@@ -307,7 +307,7 @@ position = Vector2(9000, 345)
 script = ExtResource("gate")
 size = Vector2(56, 630)
 travel = Vector2(0, -590)
-switch_offset = Vector2(-500, 155)
+switch_offset = Vector2(-450, 55)
 
 [node name="Pickups" type="Node2D" parent="."]
 

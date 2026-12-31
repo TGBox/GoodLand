@@ -1,10 +1,9 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://scripts/gameplay/silhouette_block.gd" id="silh"]
 [ext_resource type="Script" path="res://scripts/gameplay/level.gd" id="level"]
 [ext_resource type="Script" path="res://scripts/gameplay/level_exit.gd" id="exit"]
 [ext_resource type="Script" path="res://scripts/gameplay/checkpoint.gd" id="check"]
-[ext_resource type="Script" path="res://scripts/gameplay/bounce_cap.gd" id="cap"]
 [ext_resource type="Script" path="res://scripts/gameplay/switch_gate.gd" id="gate"]
 [ext_resource type="PackedScene" path="res://scenes/clone_pickup.tscn" id="pod"]
 [ext_resource type="Script" path="res://scripts/gameplay/saw.gd" id="saw"]
@@ -227,7 +226,7 @@ position = Vector2(3200, 345)
 script = ExtResource("gate")
 size = Vector2(56, 630)
 travel = Vector2(0, -590)
-switch_offset = Vector2(-400, 135)
+switch_offset = Vector2(-400, 0)
 
 [node name="Saw1" type="Area2D" parent="Obstacles"]
 position = Vector2(4150, 200)
@@ -251,13 +250,7 @@ position = Vector2(7900, 345)
 script = ExtResource("gate")
 size = Vector2(56, 630)
 travel = Vector2(0, -590)
-switch_offset = Vector2(-500, -145)
-
-[node name="Cap1" type="StaticBody2D" parent="Obstacles"]
-position = Vector2(8300, 635)
-script = ExtResource("cap")
-radius = 90.0
-launch_speed = 620.0
+switch_offset = Vector2(-450, 0)
 
 [node name="Vent5" type="Area2D" parent="Obstacles"]
 position = Vector2(8600, 60)

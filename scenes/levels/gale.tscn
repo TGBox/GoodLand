@@ -214,7 +214,7 @@ polygon = PackedVector2Array(9730, 52.84, 9800, 63.33, 9870, 60.65, 9940, 59.07,
 position = Vector2(1850, 440)
 script = ExtResource("wind")
 size = Vector2(1100, 820)
-force = Vector2(0, -1100)
+force = Vector2(0, -600)
 
 [node name="Saw1" type="Area2D" parent="Obstacles"]
 position = Vector2(1600, 190)
@@ -230,7 +230,7 @@ radius = 46.0
 position = Vector2(3000, 345)
 script = ExtResource("wind")
 size = Vector2(500, 570)
-force = Vector2(-350, 0)
+force = Vector2(-250, 0)
 
 [node name="Rock1" type="RigidBody2D" parent="Obstacles"]
 position = Vector2(3250, 580)
@@ -246,13 +246,13 @@ radius = 30.0
 position = Vector2(4900, 440)
 script = ExtResource("wind")
 size = Vector2(500, 820)
-force = Vector2(0, -1300)
+force = Vector2(0, -800)
 
 [node name="Wind4" type="Area2D" parent="Obstacles"]
 position = Vector2(5450, 345)
 script = ExtResource("wind")
 size = Vector2(500, 800)
-force = Vector2(0, 700)
+force = Vector2(0, 350)
 
 [node name="Spikes1" type="Area2D" parent="Obstacles"]
 position = Vector2(5450, 895)
@@ -269,7 +269,7 @@ radius = 34.0
 position = Vector2(7600, 430)
 script = ExtResource("wind")
 size = Vector2(600, 400)
-force = Vector2(500, 0)
+force = Vector2(300, 0)
 
 [node name="Spikes2" type="Area2D" parent="Obstacles"]
 position = Vector2(7600, 240)
