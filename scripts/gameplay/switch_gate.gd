@@ -9,6 +9,9 @@ const PANEL_COLOR: Color = Color(0.1, 0.12, 0.15)
 const CLOSED_COLOR: Color = Color(0.95, 0.45, 0.25)
 const OPEN_COLOR: Color = Color(0.45, 0.95, 0.65)
 const SWITCH_RADIUS: float = 26.0
+## Much larger than the drawing, so flying close by is enough.
+const TRIGGER_RADIUS: float = 70.0
+const CABLE_DASH: float = 14.0
 const OPENING_TIME: float = 0.7
 
 @export var size: Vector2 = Vector2(60.0, 560.0):
@@ -24,6 +27,7 @@ const OPENING_TIME: float = 0.7
 
 var _is_open: bool = false
 var _body: AnimatableBody2D
+var _time: float = 0.0
 
 
 func _ready() -> void:
@@ -40,7 +44,7 @@ func _ready() -> void:
 	button.collision_layer = 0
 	button.collision_mask = 2
 	var circle: CircleShape2D = CircleShape2D.new()
-	circle.radius = SWITCH_RADIUS
+	circle.radius = TRIGGER_RADIUS
 	_add_shape(button, circle)
 	button.body_entered.connect(_open)
 	add_child(button)
@@ -61,7 +65,8 @@ func _open(_flyer: Node2D) -> void:
 	tween.tween_property(_body, "position", travel, OPENING_TIME).set_trans(Tween.TRANS_SINE)
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	_time += delta
 	queue_redraw()
 
 
@@ -71,7 +76,11 @@ func _draw() -> void:
 	draw_rect(gate, COLOR)
 	draw_rect(gate.grow(-9.0), PANEL_COLOR)
 	draw_line(gate.get_center() - Vector2(0.0, size.y * 0.4), gate.get_center() + Vector2(0.0, size.y * 0.4), color, 4.0)
-	for ring: int in 3:
-		draw_circle(switch_offset, SWITCH_RADIUS + 6.0 + ring * 8.0, Color(color, 0.12))
+	# The cable shows from afar which gate the switch belongs to.
+	draw_dashed_line(switch_offset, gate.get_center(), Color(color, 0.7), 3.0, CABLE_DASH)
+	draw_circle(switch_offset, TRIGGER_RADIUS, Color(color, 0.1))
+	if not _is_open:
+		var pulse: float = fposmod(_time, 1.2) / 1.2
+		draw_arc(switch_offset, lerpf(SWITCH_RADIUS, TRIGGER_RADIUS, pulse), 0.0, TAU, 32, Color(color, 0.6 * (1.0 - pulse)), 3.0, true)
 	draw_circle(switch_offset, SWITCH_RADIUS, COLOR)
 	draw_circle(switch_offset, SWITCH_RADIUS * 0.65, color)
