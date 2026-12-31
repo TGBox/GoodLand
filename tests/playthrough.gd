@@ -2,6 +2,7 @@ extends Node
 
 ## Flies through every level along its route to prove that it can be finished.
 ## Run with: godot --headless --fixed-fps 60 --path . res://tests/playthrough.tscn [-- level_id ...]
+## Add a difficulty like "extreme" to play at its speed instead of the easy one.
 ## Add "solo" after the "--" to lose the swarm at every checkpoint and go on from there with one flyer.
 
 const SOLO_ARGUMENT: String = "solo"
@@ -25,6 +26,11 @@ func _run() -> void:
 	_is_solo = wanted.has(SOLO_ARGUMENT)
 	if _is_solo:
 		wanted.remove_at(wanted.find(SOLO_ARGUMENT))
+	GameManager.save.difficulty_id = GameManager.difficulties[0].id
+	for difficulty: Difficulty in GameManager.difficulties:
+		if wanted.has(difficulty.id):
+			GameManager.save.difficulty_id = difficulty.id
+			wanted.remove_at(wanted.find(difficulty.id))
 	var failed: int = 0
 	for i: int in GameManager.levels.size():
 		var info: LevelInfo = GameManager.levels[i]
