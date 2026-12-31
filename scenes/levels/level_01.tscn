@@ -1,6 +1,6 @@
 [gd_scene load_steps=7 format=3]
 
-[ext_resource type="Script" path="res://scripts/gameplay/greybox_block.gd" id="1_block"]
+[ext_resource type="Script" path="res://scripts/gameplay/terrain_block.gd" id="1_block"]
 [ext_resource type="PackedScene" path="res://scenes/objects/clone_pickup.tscn" id="2_pickup"]
 [ext_resource type="PackedScene" path="res://scenes/objects/power_up_pickup.tscn" id="3_power_up"]
 [ext_resource type="Script" path="res://scripts/gameplay/level.gd" id="4_level"]

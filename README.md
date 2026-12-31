@@ -73,7 +73,7 @@ GoodLand/
 │       ├── player_controller.gd  # Spielfigur: Eingabe & Platzhaltergrafik
 │       ├── flight_model.gd       # Reine Flugphysik (testbar)
 │       ├── flight_settings.gd    # Einstellbare Flugwerte
-│       └── greybox_block.gd      # Platzhalter-Hindernis
+│       └── terrain_block.gd      # Platzhalter-Hindernis
 ├── tests/
 │   ├── run_tests.gd              # Headless-SceneTree-Testrunner
 │   ├── test_game_state.gd        # Unit-Tests für GameState

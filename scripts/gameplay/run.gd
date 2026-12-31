@@ -12,8 +12,8 @@ const CAMERA_LEAD: float = 240.0
 
 var _time_since_end: float = 0.0
 var _snapshot: RunSnapshot
+var _level: Level
 
-@onready var _level: Level = $Level
 @onready var _swarm: Swarm = $Swarm
 @onready var _camera: Camera2D = $Camera2D
 @onready var _status_label: Label = $HUD/MarginContainer/StatusLabel
@@ -21,6 +21,10 @@ var _snapshot: RunSnapshot
 
 
 func _ready() -> void:
+	_level = (load(LevelCatalog.get_scene_path(GameManager.level_index)) as PackedScene).instantiate() as Level
+	add_child(_level)
+	# Behind the swarm, so wind and moving parts are up to date before the flyers move.
+	move_child(_level, _swarm.get_index())
 	GameManager.score_changed.connect(_on_score_changed)
 	GameManager.pause_toggled.connect(_on_pause_toggled)
 	for pickup: Pickup in _level.get_pickups():

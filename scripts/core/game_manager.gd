@@ -6,6 +6,8 @@ signal score_changed(new_score: int)
 signal pause_toggled(paused: bool)
 
 var state: GameState = GameState.new()
+## Index of the level that the run scene loads.
+var level_index: int = 0
 
 
 func _ready() -> void:

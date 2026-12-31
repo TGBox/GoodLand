@@ -3,6 +3,8 @@ extends Node2D
 
 ## Root of every level scene. Expects the children Start, Goal, Pickups and Checkpoints.
 
+@export var sky_top: Color = Color(0.32, 0.55, 0.58)
+@export var sky_bottom: Color = Color(0.72, 0.86, 0.74)
 @export var scroll_speed: float = 210.0
 ## Rescued clones needed for one, two and three stars.
 @export var star_goals: Array[int] = [1, 4, 7]
