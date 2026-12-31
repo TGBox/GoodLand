@@ -31,7 +31,10 @@ Oder im Godot Project Manager auf **Importieren** klicken und die Datei `project
 
 ### Direkt starten
 
+Nach dem Klonen oder einem Branch-Wechsel einmal importieren, sonst meldet Godot unbekannte Klassen:
+
 ```bash
+godot --path . --import
 godot --path .
 ```
 
