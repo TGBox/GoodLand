@@ -1,28 +1,29 @@
 class_name LevelCatalog
 extends RefCounted
 
-## Fixed order, titles and scene paths of all levels.
-
-const TITLES: Array[String] = [
-	"Aufbruch",
-	"Dornenpfad",
-	"Sägewerk",
-	"Windschacht",
-	"Stampfer",
-	"Nachtflug",
-	"Mühlental",
-	"Herz der Maschine",
-]
+## All levels in playing order. A level's id is also the name of its scene in scenes/levels.
 
 
-static func get_count() -> int:
-	return TITLES.size()
-
-
-## Stable key for the save file.
-static func get_id(index: int) -> String:
-	return "level_%02d" % (index + 1)
-
-
-static func get_scene_path(index: int) -> String:
-	return "res://scenes/levels/%s.tscn" % get_id(index)
+static func create_levels() -> Array[LevelInfo]:
+	return [
+		LevelInfo.new("awakening", "Erwachen", 0, 4, 7, Color(0.2, 0.42, 0.45), Color(0.93, 0.82, 0.6),
+			"Halten zum Fliegen, loslassen zum Fallen\nLeertaste, Maustaste oder Touch"),
+		LevelInfo.new("thorn_path", "Dornenpfad", 0, 4, 8, Color(0.24, 0.45, 0.33), Color(0.86, 0.9, 0.58),
+			"Dornen sind tödlich\nBring möglichst viele Klone ans Ziel"),
+		LevelInfo.new("small_and_big", "Klein und groß", 0, 5, 9, Color(0.33, 0.33, 0.52), Color(0.96, 0.75, 0.62),
+			"Minus macht klein, Plus macht groß"),
+		LevelInfo.new("sawmill", "Sägewerk", 0, 5, 8, Color(0.42, 0.26, 0.26), Color(0.98, 0.72, 0.42),
+			"Achte auf den Takt der Sägen"),
+		LevelInfo.new("updraft", "Aufwind", 1, 5, 9, Color(0.2, 0.42, 0.62), Color(0.8, 0.93, 0.95),
+			"Der Wind trägt oder drückt dich"),
+		LevelInfo.new("rockfall", "Steinschlag", 1, 5, 9, Color(0.36, 0.3, 0.38), Color(0.85, 0.72, 0.68),
+			"Warte, bis der Weg frei ist"),
+		LevelInfo.new("express", "Eilflug", 1, 5, 9, Color(0.5, 0.22, 0.35), Color(1.0, 0.7, 0.45),
+			"Pfeile ändern das Tempo"),
+		LevelInfo.new("mills", "Mühlen", 2, 5, 9, Color(0.13, 0.3, 0.36), Color(0.6, 0.85, 0.75),
+			"Flieg an den Flügeln vorbei"),
+		LevelInfo.new("narrows", "Engpass", 2, 6, 11, Color(0.2, 0.18, 0.4), Color(0.75, 0.6, 0.85),
+			"Klein bleiben hilft"),
+		LevelInfo.new("homeward", "Heimflug", 2, 7, 13, Color(0.12, 0.17, 0.35), Color(0.98, 0.62, 0.45),
+			"Alles Gelernte auf einem Weg"),
+	]

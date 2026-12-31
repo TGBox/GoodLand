@@ -1,3 +1,4 @@
+@tool
 class_name Pickup
 extends Area2D
 
@@ -5,25 +6,36 @@ extends Area2D
 
 signal collected(collector: PlayerController)
 
-var is_collected: bool = false:
-	set(value):
-		is_collected = value
-		visible = not value
+const BOB_HEIGHT: float = 5.0
+
+var _is_collected: bool = false
+var _time: float = 0.0
+var _origin: Vector2
 
 
 func _ready() -> void:
+	if Engine.is_editor_hint():
+		set_physics_process(false)
+		return
+	_origin = position
+	_time = position.x * 0.01
 	body_entered.connect(_on_body_entered)
 
 
-## Soft light behind the pickup. Subclasses draw their body on top.
-func _draw_glow(radius: float, color: Color) -> void:
-	for i: int in 3:
-		draw_circle(Vector2.ZERO, radius * (1.25 + 0.3 * i), Color(color, 0.12))
+func _physics_process(delta: float) -> void:
+	_time += delta
+	position = _origin + Vector2(0.0, sin(_time * 2.5) * BOB_HEIGHT)
+
+
+func draw_glow(color: Color, radius: float) -> void:
+	for ring: int in 4:
+		draw_circle(Vector2.ZERO, radius + 6.0 + ring * 7.0, Color(color, 0.12))
 
 
 func _on_body_entered(body: Node2D) -> void:
 	var collector: PlayerController = body as PlayerController
-	if is_collected or collector == null:
+	if _is_collected or collector == null:
 		return
-	is_collected = true
+	_is_collected = true
+	visible = false
 	collected.emit(collector)

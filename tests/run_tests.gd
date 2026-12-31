@@ -7,9 +7,10 @@ const TEST_SCRIPTS: Array[String] = [
 	"res://tests/test_flight.gd",
 	"res://tests/test_swarm.gd",
 	"res://tests/test_power_ups.gd",
-	"res://tests/test_path_motion.gd",
-	"res://tests/test_levels.gd",
+	"res://tests/test_oscillation.gd",
 	"res://tests/test_save_data.gd",
+	"res://tests/test_levels.gd",
+	"res://tests/test_sound_synth.gd",
 ]
 
 

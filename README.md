@@ -8,9 +8,15 @@ A Godot adaptation of the mobile game Badland.
 
 ## 🎮 Projektübersicht
 
-- **Engine:** Godot 4.4 (`config_version=5`)
-- **Skriptsprache:** GDScript (statisch typisiert)- **Dimension:** 2D
-- **Renderer:** Forward+ (Desktop Vulkan / D3D12 / Metal)- **Tests:** Eingebauter Headless-SceneTree-Testrunner (`tests/run_tests.gd`)
+Halte eine Taste, um zu fliegen, und bring möglichst viele Klone deines Schwarms durch zehn Level ins Ziel. Je mehr ankommen, desto mehr Sterne gibt es.
+
+- **Engine:** Godot 4.8 (`config_version=5`)
+- **Skriptsprache:** GDScript (statisch typisiert)
+- **Dimension:** 2D
+- **Renderer:** Forward+ (Desktop Vulkan / D3D12 / Metal)
+- **Grafik und Ton:** Vollständig im Code erzeugt, ohne fremde Dateien
+- **Tests:** Unit-Tests, Hindernisprüfung und automatischer Durchlauf aller Level
+
 ---
 
 ## 🚀 Schnellstart
@@ -25,7 +31,7 @@ Oder im Godot Project Manager auf **Importieren** klicken und die Datei `project
 
 ### Direkt starten
 
-Nach dem ersten Klonen und nach jedem Branch-Wechsel mit neuen Skripten einmal importieren, sonst kennt Godot die Klassen nicht:
+Nach dem Klonen oder einem Branch-Wechsel einmal importieren, sonst meldet Godot unbekannte Klassen:
 
 ```bash
 godot --path . --import
@@ -34,20 +40,22 @@ godot --path .
 
 ---
 
-## 🐾 Spielprinzip
-
-Ein Schwarm kleiner Flieger muss durch acht Level ins Licht. Gelbe Kugeln bringen Klone, lila Kugeln ändern die Größe, rote das Tempo. Sägen, Dornen, Stampfer, Mühlen und Wind stehen im Weg. Wer zurückbleibt, ist verloren. An Laternen geht es nach einem Fehlschlag weiter. Je mehr Klone das Ziel erreichen, desto mehr Sterne gibt es.
-
-Fortschritt und Einstellungen liegen in `user://save.cfg`. Alle Grafiken und Sounds entstehen im Code, es gibt keine Bild- oder Audiodateien.
-
----
-
 ## 🖥️ Steuerung & Fenster-/Vollbildmodus
 
-- **Fliegen:** `Leertaste`, `W`, `Pfeil hoch`, linke Maustaste, Touch oder Gamepad `A` halten; loslassen zum Fallen
-- **Ab letztem Checkpoint:** `R` oder Gamepad `Zurück`
-- **Pause:** `Esc`, Gamepad `Start` oder der Knopf oben rechts
+- **Fliegen:** `Leertaste`, `W`, `Pfeil hoch`, linke Maustaste oder Touch halten; loslassen zum Fallen
+- **Neustart am letzten Checkpoint:** `R`
+- **Pause und Einstellungen:** `Esc`
+- **Gamepad:** `A` fliegen, `Y` Neustart, `Start` Pause
 - **Vollbild ↔ Fenstermodus:** `F11` oder `Alt + Enter`
+
+### Spielelemente
+
+- **Gelbe Kapseln** fügen so viele Klone hinzu, wie sie Punkte zeigen.
+- **Violett (Plus und Minus)** ändert die Größe, **Blau (Pfeile)** das Tempo des ganzen Schwarms.
+- **Rot markiert Gefahr:** Sägen und Dornen töten bei Berührung, Stampfer zerquetschen.
+- **Laternen** sind Checkpoints: Sie merken sich Schwarmgröße und Power-ups.
+
+Der Fortschritt liegt in `user://save.cfg`.
 
 Der `ScreenModeController` merkt sich beim Wechsel in den Vollbildmodus automatisch die vorherige Fenstergröße (Standard: `1280x720`) und Position und stellt diese beim Zurückwechseln sauber wieder her.
 
@@ -57,48 +65,57 @@ Der `ScreenModeController` merkt sich beim Wechsel in den Vollbildmodus automati
 
 ```text
 GoodLand/
-├── assets/
-│   ├── materials/                # Shader
-│   ├── ui_theme.tres             # Aussehen der Menüs
-│   └── audio/, fonts/, sprites/  # Noch leer (.gitkeep)
 ├── scenes/
-│   ├── main.tscn                 # Hauptmenü (Startszene)
-│   ├── run.tscn                  # Spielablauf, lädt das gewählte Level
-│   ├── levels/                   # level_01.tscn bis level_08.tscn
-│   ├── objects/                  # Figur, Pickups, Fallen, Checkpoint, Ziel
-│   ├── ui/                       # Pause, Ergebnis, Einstellungen, Levelknopf
-│   └── visuals/                  # Hintergrund & Atmosphäre
+│   ├── main_menu.tscn            # Startszene: Menü und Levelauswahl
+│   ├── game.tscn                 # Spielablauf für jedes Level
+│   ├── levels/                   # Zehn Level, im Editor bearbeitbar
+│   ├── ui/                       # HUD, Pause, Ergebnis, Einstellungen, Theme
+│   ├── backdrop.tscn             # Himmel und Parallax-Hügel
+│   ├── player.tscn               # Eine Spielfigur (auch jeder Klon)
+│   └── *_pickup.tscn             # Klone und Power-ups zum Einsammeln
 ├── scripts/
-│   ├── core/                     # Autoloads, Speicherstand, Levelliste, Sounds
-│   ├── gameplay/                 # Ablauf, Schwarm, Flugphysik, Fallen, Pickups
-│   ├── ui/                       # Menüs
-│   ├── visuals/                  # Wald, Partikel, Kamerawackeln
-│   └── release.ps1               # Windows-Release bauen und veröffentlichen
-├── tests/                        # Headless-Testrunner & Unit-Tests
-├── docs/
-│   └── PLAN.md                   # Projektplan in vier Schritten
-├── .editorconfig                 # Einrückungs- und Zeilenendungs-Standards
-├── .gitattributes                # LF-Zeilenenden & Git-LFS-Regeln
-├── .gitignore                    # Godot-Ignores (.godot/, builds/, etc.)
-├── icon.svg                      # Projekt-Icon
+│   ├── game.gd                   # Start, Scrollen, Checkpoints, Rettung
+│   ├── core/                     # Zustand, Speicherstand, Levelliste, Autoloads
+│   ├── gameplay/                 # Flug, Schwarm, Hindernisse, Gelände
+│   ├── audio/                    # Klangsynthese und Wiedergabe
+│   ├── visuals/                  # Hintergrund und Partikel
+│   └── ui/                       # Skripte der Oberflächen
+├── tests/                        # Siehe „Tests ausführen“
+├── docs/PLAN.md                  # Projektplan in vier Schritten
 └── project.godot                 # Godot-4-Projektkonfiguration
 ```
-
----
-
-## 🗺️ Neues Level anlegen
-
-1. Ein Level aus `scenes/levels/` kopieren und fortlaufend benennen, zum Beispiel `level_09.tscn`.
-2. Gelände als `StaticBody2D` mit `terrain_block.gd` und einem `CollisionPolygon2D` bauen, Fallen und Pickups aus `scenes/objects/` hineinziehen.
-3. Himmel, Scrolltempo und Sternziele am Wurzelknoten einstellen.
-4. Den Titel in `scripts/core/level_catalog.gd` ergänzen. `tests/test_levels.gd` prüft das Level dann mit.
 
 ---
 
 ## 🧪 Tests ausführen
 
 ```bash
+# Unit-Tests
 godot --headless --path . --script res://tests/run_tests.gd
+# Hindernisse in der laufenden Physik
+godot --headless --fixed-fps 60 --path . res://tests/obstacle_check.tscn
+# Alle Level automatisch durchspielen, optional nur bestimmte: -- awakening mills
+godot --headless --fixed-fps 60 --path . res://tests/playthrough.tscn
+# Wie oben, aber ab jedem Checkpoint mit nur einer Figur weiter
+godot --headless --fixed-fps 60 --path . res://tests/playthrough.tscn -- solo
+```
+
+---
+
+## 🗺️ Level bearbeiten oder ergänzen
+
+1. Szene in `scenes/levels/` öffnen oder kopieren. Sie braucht `Start`, `Exit`, `Pickups` und `Checkpoints` (von links nach rechts).
+2. Neue Level in `scripts/core/level_catalog.gd` eintragen. Die ID ist der Dateiname.
+3. In `tests/level_routes.gd` einen sicheren Flugweg hinterlegen und den Durchlauf starten.
+
+---
+
+## 🪟 Windows-Export
+
+`export_presets.cfg.example` nach `export_presets.cfg` kopieren und im Editor die Export-Vorlagen für Godot 4.8 installieren. Danach:
+
+```bash
+godot --headless --path . --export-release "Windows Desktop"
 ```
 
 ---

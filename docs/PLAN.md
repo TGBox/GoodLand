@@ -12,7 +12,7 @@ GoodLand ist eine Adaption des Mobile Games BADLAND. Zielplattform ist zuerst Wi
 
 - Klone als Schwarm (umgesetzt): Einsammeln fügt Klone hinzu, der Versuch endet erst, wenn alle verloren sind.
 - Power-ups für Größe und Tempo (umgesetzt): Sie wirken auf den ganzen Schwarm, bis ein gegenteiliges Power-up sie aufhebt.
-- Fallen (umgesetzt): Sägen, Dornen, Stampfer, Mühlen und Wind.
+- Fallen (umgesetzt): Sägen, Dornen, Stampfer, Rotoren, Wind und lose Felsen.
 - **Fertig, wenn** man einen Schwarm durch einen Abschnitt retten kann.
 
 ## Schritt 3: Erstes echtes Level (abgeschlossen)
@@ -22,7 +22,8 @@ GoodLand ist eine Adaption des Mobile Games BADLAND. Zielplattform ist zuerst Wi
 - Eigene Figuren, Grafiken und Sounds, nicht die aus dem Original.
 - **Fertig, wenn** man es von Anfang bis Ende spielen kann.
 
-## Schritt 4: Ausbau und Release (umgesetzt, Praxistest offen)
+## Schritt 4: Ausbau und Release (in Arbeit)
 
-- Menü, Speicherstand, acht Level und Windows-Export.
+- Menü, Speicherstand, Einstellungen und zehn Level (umgesetzt).
+- Offen: Probespielen durch Menschen, Feinschliff der Schwierigkeit, Windows-Export und Release.
 - **Fertig, wenn** jemand anderes es ohne Hilfe spielen kann.

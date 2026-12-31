@@ -1,81 +1,114 @@
 extends Node
 
-## Central autoload for the current run, saved progress, settings and scene changes.
+## Global services: current level, progress, pause state and scene changes with a fade.
 
-signal score_changed(new_score: int)
 signal pause_toggled(paused: bool)
 
 const SAVE_PATH: String = "user://save.cfg"
-const MENU_SCENE: String = "res://scenes/main.tscn"
-const RUN_SCENE: String = "res://scenes/run.tscn"
+const MENU_SCENE: String = "res://scenes/main_menu.tscn"
+const GAME_SCENE: String = "res://scenes/game.tscn"
+const FADE_TIME: float = 0.25
 
 var state: GameState = GameState.new()
 var save: SaveData = SaveData.new()
-## Index of the level that the run scene loads.
+var levels: Array[LevelInfo] = LevelCatalog.create_levels()
 var level_index: int = 0
-## True after leaving a level, so the menu opens at the level selection.
-var returns_to_levels: bool = false
+## Turned off by automated runs, so they never touch the player's own save file.
+var is_saving_enabled: bool = true
+
+var _fade: ColorRect
+var _is_changing_scene: bool = false
 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	_create_fade()
 	save.load_from(SAVE_PATH)
-	# The other autoloads are not ready yet.
-	_apply_settings.call_deferred()
+	ScreenModeController.screen_mode_changed.connect(_on_screen_mode_changed)
+	if save.is_fullscreen and DisplayServer.get_name() != "headless":
+		ScreenModeController.set_fullscreen.call_deferred(true)
 
 
-func add_score(points: int) -> void:
-	var updated: int = state.add_score(points)
-	score_changed.emit(updated)
+func get_level() -> LevelInfo:
+	return levels[level_index]
 
 
-func reset_score() -> void:
-	state.reset_score()
-	score_changed.emit(state.score)
+func has_next_level() -> bool:
+	return level_index + 1 < levels.size()
+
+
+## The first level is always open, every other one after finishing its predecessor.
+func is_unlocked(index: int) -> bool:
+	return index == 0 or save.is_finished(levels[index - 1].id)
+
+
+## First level that is open but not finished, or the last one when all are done.
+func get_continue_index() -> int:
+	for i: int in levels.size():
+		if not save.is_finished(levels[i].id):
+			return i
+	return levels.size() - 1
+
+
+func start_level(index: int) -> void:
+	level_index = clampi(index, 0, levels.size() - 1)
+	_change_scene(GAME_SCENE)
+
+
+func go_to_menu() -> void:
+	_change_scene(MENU_SCENE)
 
 
 func set_paused(paused: bool) -> void:
 	if state.is_paused == paused:
 		return
-	state.toggle_pause()
+	state.is_paused = paused
 	get_tree().paused = paused
 	pause_toggled.emit(paused)
 
 
-func start_level(index: int) -> void:
-	set_paused(false)
-	level_index = index
-	get_tree().change_scene_to_file(RUN_SCENE)
+## Stores the result of the current level. Returns true for a new best.
+func record_result(rescued: int) -> bool:
+	var is_new_best: bool = save.record_result(get_level().id, rescued)
+	write_save()
+	return is_new_best
 
 
-func open_menu() -> void:
-	set_paused(false)
-	returns_to_levels = true
-	get_tree().change_scene_to_file(MENU_SCENE)
-
-
-## Stores the result of the current level and returns its stars.
-func finish_level(rescued: int, star_goals: Array[int]) -> int:
-	var stars: int = SaveData.compute_stars(rescued, star_goals)
-	save.record_result(LevelCatalog.get_id(level_index), rescued, stars)
-	store_save()
-	return stars
-
-
-func store_save() -> void:
+func write_save() -> void:
+	if not is_saving_enabled:
+		return
 	var error: Error = save.save_to(SAVE_PATH)
 	if error != OK:
-		push_warning("Speicherstand konnte nicht geschrieben werden: %s" % error_string(error))
+		push_error("Spielstand konnte nicht gespeichert werden: %s" % error_string(error))
 
 
-func _apply_settings() -> void:
-	AudioManager.set_volume(AudioManager.MUSIC_BUS, save.music_volume)
-	AudioManager.set_volume(AudioManager.EFFECTS_BUS, save.effects_volume)
-	if save.is_fullscreen:
-		ScreenModeController.set_fullscreen(true)
-	ScreenModeController.screen_mode_changed.connect(_on_screen_mode_changed)
+func _change_scene(path: String) -> void:
+	if _is_changing_scene:
+		return
+	_is_changing_scene = true
+	_fade.mouse_filter = Control.MOUSE_FILTER_STOP
+	var tween: Tween = create_tween()
+	tween.tween_property(_fade, "color:a", 1.0, FADE_TIME)
+	await tween.finished
+	set_paused(false)
+	get_tree().change_scene_to_file(path)
+	await get_tree().process_frame
+	_fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_is_changing_scene = false
+	create_tween().tween_property(_fade, "color:a", 0.0, FADE_TIME)
 
 
 func _on_screen_mode_changed(is_fullscreen: bool) -> void:
 	save.is_fullscreen = is_fullscreen
-	store_save()
+	write_save()
+
+
+func _create_fade() -> void:
+	var layer: CanvasLayer = CanvasLayer.new()
+	layer.layer = 100
+	add_child(layer)
+	_fade = ColorRect.new()
+	_fade.color = Color(0.03, 0.04, 0.06, 0.0)
+	_fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_fade.set_anchors_preset(Control.PRESET_FULL_RECT)
+	layer.add_child(_fade)

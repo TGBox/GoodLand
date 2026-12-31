@@ -10,7 +10,7 @@ jobs:
   godot-check-and-test:
     runs-on: ubuntu-latest
     container:
-      image: barichello/godot-ci:4.4
+      image: barichello/godot-ci:4.8
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -22,3 +22,12 @@ jobs:
 
       - name: Run headless tests
         run: godot --headless --path . --script res://tests/run_tests.gd
+
+      - name: Check obstacles
+        run: godot --headless --fixed-fps 60 --path . res://tests/obstacle_check.tscn
+
+      - name: Play through all levels
+        run: godot --headless --fixed-fps 60 --path . res://tests/playthrough.tscn
+
+      - name: Continue alone from every checkpoint
+        run: godot --headless --fixed-fps 60 --path . res://tests/playthrough.tscn -- solo

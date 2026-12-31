@@ -2,31 +2,40 @@
 class_name WindZone
 extends Area2D
 
-## Constant air stream that accelerates every flyer inside.
+## Air current that accelerates every flyer inside it.
 
-const STREAK_COLOR: Color = Color(1.0, 1.0, 1.0, 0.28)
-const STREAK_SPEED: float = 420.0
+const STREAK_COLOR: Color = Color(1.0, 1.0, 1.0, 0.35)
+const STREAK_AREA: float = 9000.0
 
-@export var size: Vector2 = Vector2(300, 600):
+@export var size: Vector2 = Vector2(300.0, 500.0):
 	set(value):
 		size = value
-		_update_shape()
-## Gravity is 1400, so an upward stream needs more than that to lift a flyer without flapping.
-@export var acceleration: Vector2 = Vector2(0, -1900)
+		queue_redraw()
+## Acceleration in pixels per second squared. Gravity is 1400.
+@export var force: Vector2 = Vector2(0.0, -900.0)
 
 var _time: float = 0.0
 
 
 func _ready() -> void:
-	_update_shape()
-	set_physics_process(not Engine.is_editor_hint())
+	if Engine.is_editor_hint():
+		set_process(false)
+		return
+	collision_layer = 0
+	collision_mask = 2
+	var rectangle: RectangleShape2D = RectangleShape2D.new()
+	rectangle.size = size
+	var shape: CollisionShape2D = CollisionShape2D.new()
+	shape.shape = rectangle
+	add_child(shape)
+	body_entered.connect(_change_wind.bind(1.0))
+	body_exited.connect(_change_wind.bind(-1.0))
 
 
-func _physics_process(_delta: float) -> void:
-	for body: Node2D in get_overlapping_bodies():
-		var player: PlayerController = body as PlayerController
-		if player != null:
-			player.wind += acceleration
+func _change_wind(body: Node2D, factor: float) -> void:
+	var flyer: PlayerController = body as PlayerController
+	if flyer != null:
+		flyer.wind += force * factor
 
 
 func _process(delta: float) -> void:
@@ -34,22 +43,13 @@ func _process(delta: float) -> void:
 	queue_redraw()
 
 
-func _update_shape() -> void:
-	if is_inside_tree():
-		($CollisionShape2D.shape as RectangleShape2D).size = size
-	queue_redraw()
-
-
-## Streaks drift through the zone in wind direction and fade at both ends.
+## Streaks drift along the force and wrap around inside the zone.
 func _draw() -> void:
-	var direction: Vector2 = acceleration.normalized()
-	var length: float = absf(direction.dot(size))
-	var side: Vector2 = direction.orthogonal()
-	var width: float = absf(side.dot(size))
-	var count: int = maxi(roundi(size.x * size.y / 9000.0), 4)
+	var count: int = roundi(size.x * size.y / STREAK_AREA)
+	var direction: Vector2 = force.normalized()
 	for i: int in count:
-		var lane: float = fposmod(i * 0.618, 1.0) - 0.5
-		var progress: float = fposmod(i * 0.377 + _time * STREAK_SPEED / length, 1.0)
-		var start: Vector2 = side * lane * width + direction * (progress - 0.5) * (length - 50.0)
-		var color: Color = Color(STREAK_COLOR, STREAK_COLOR.a * sin(progress * PI))
-		draw_line(start - direction * 25.0, start + direction * 25.0, color, 3.0)
+		var speed: float = 0.35 + 0.3 * fposmod(i * 0.37, 1.0)
+		var cell: Vector2 = Vector2(fposmod(i * 0.618, 1.0), fposmod(i * 0.414, 1.0)) + direction * _time * speed
+		var spot: Vector2 = (cell.posmod(1.0) - Vector2(0.5, 0.5)) * size
+		var tail: Vector2 = (spot - direction * 34.0).clamp(-size / 2.0, size / 2.0)
+		draw_line(tail, spot, STREAK_COLOR, 2.0, true)
