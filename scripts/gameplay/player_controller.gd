@@ -12,6 +12,8 @@ const RESIZE_SPEED: float = 80.0
 const CRUSH_DEPTH: float = 0.45
 ## Surfaces at most this steep count as ground.
 const GROUND_NORMAL_Y: float = -0.7
+## Seconds for one beat of the wings. Only visible, the lift itself is steady.
+const FLAP_TIME: float = 0.22
 const PUSH_IMPULSE: float = 26.0
 const BODY_COLOR: Color = Color(0.03, 0.04, 0.06)
 const EYE_COLORS: Array[Color] = [Color(1.0, 0.95, 0.8), Color(1.0, 0.85, 0.45), Color(0.75, 1.0, 0.85), Color(0.8, 0.92, 1.0)]
@@ -98,7 +100,7 @@ func _set_radius(value: float) -> void:
 
 func _process(delta: float) -> void:
 	if is_active and Input.is_action_pressed("fly"):
-		_wing_phase += TAU * delta / settings.flap_interval
+		_wing_phase += TAU * delta / FLAP_TIME
 	else:
 		_wing_phase = lerp_angle(_wing_phase, 0.0, minf(10.0 * delta, 1.0))
 	queue_redraw()
