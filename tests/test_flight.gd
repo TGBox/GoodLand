@@ -47,6 +47,16 @@ func test_pressing_and_releasing_never_jerks() -> bool:
 	return _assert_true(largest_change < 60.0, "Vertical speed must change gradually, but jumped by %.0f" % largest_change)
 
 
+func test_only_hard_impacts_bounce() -> bool:
+	var model: FlightModel = FlightModel.new(FlightSettings.new())
+	var hard: Vector2 = model.bounce(Vector2(200.0, 0.0), Vector2(200.0, 400.0), Vector2.UP)
+	var soft: Vector2 = model.bounce(Vector2(200.0, 0.0), Vector2(200.0, 40.0), Vector2.UP)
+	return (
+		_assert_true(hard.y < 0.0 and hard.y > -400.0, "A hard landing must bounce with less speed than it had")
+		and _assert_true(soft == Vector2(200.0, 0.0), "A soft landing must stay on the ground")
+	)
+
+
 func test_airborne_keeps_up_and_ground_lags() -> bool:
 	var settings: FlightSettings = FlightSettings.new()
 	var scroll_speed: float = 210.0

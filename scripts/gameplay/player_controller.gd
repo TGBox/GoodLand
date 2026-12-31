@@ -67,8 +67,9 @@ func _physics_process(delta: float) -> void:
 	_set_radius(move_toward(radius, BODY_RADIUS * size_scale, RESIZE_SPEED * delta))
 	_flight.tempo_scale = tempo_scale
 	velocity = _flight.step(velocity, Input.is_action_pressed("fly"), _is_grounded, delta) + wind * delta
+	var incoming: Vector2 = velocity
 	move_and_slide()
-	_handle_collisions()
+	_handle_collisions(incoming)
 	# Moved separately so the push never changes the flight velocity.
 	if not separation.is_zero_approx():
 		move_and_collide(separation * delta)
@@ -77,11 +78,12 @@ func _physics_process(delta: float) -> void:
 
 
 ## The floating motion mode slides along every slope but knows no floor, so it is detected here.
-func _handle_collisions() -> void:
+func _handle_collisions(incoming: Vector2) -> void:
 	_is_grounded = false
 	for i: int in get_slide_collision_count():
 		var collision: KinematicCollision2D = get_slide_collision(i)
 		_is_grounded = _is_grounded or collision.get_normal().y < GROUND_NORMAL_Y
+		velocity = _flight.bounce(velocity, incoming, collision.get_normal())
 		var body: RigidBody2D = collision.get_collider() as RigidBody2D
 		if body != null:
 			body.apply_impulse(-collision.get_normal() * PUSH_IMPULSE * size_scale, collision.get_position() - body.global_position)

@@ -33,3 +33,11 @@ func step(velocity: Vector2, is_flying: bool, is_grounded: bool, delta: float) -
 		target_speed = settings.ground_speed
 	next.x = move_toward(next.x, target_speed * tempo_scale, settings.forward_acceleration * tempo_scale * delta)
 	return next
+
+
+## Adds the rebound from a surface to a velocity that has already been slid along it.
+func bounce(velocity: Vector2, incoming: Vector2, normal: Vector2) -> Vector2:
+	var impact: float = -incoming.dot(normal)
+	if impact < settings.min_bounce_speed:
+		return velocity
+	return velocity + normal * impact * settings.bounciness

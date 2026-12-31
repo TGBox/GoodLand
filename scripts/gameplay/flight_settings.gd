@@ -15,5 +15,11 @@ extends Resource
 @export_group("Forward")
 @export var flying_speed: float = 340.0
 @export var falling_speed: float = 240.0
-@export var ground_speed: float = 60.0
+@export var ground_speed: float = 150.0
 @export var forward_acceleration: float = 600.0
+
+@export_group("Contact")
+## Share of the impact speed that is returned when a flyer bumps into something solid.
+@export_range(0.0, 1.0) var bounciness: float = 0.35
+## Softer contacts do not bounce, so flyers come to rest.
+@export var min_bounce_speed: float = 110.0
