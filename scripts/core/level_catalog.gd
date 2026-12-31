@@ -30,4 +30,6 @@ static func create_levels() -> Array[LevelInfo]:
 			"Pilze schleudern dich nach oben"),
 		LevelInfo.new("floodgates", "Schleusen", 3, 7, 13, Color(0.32, 0.2, 0.44), Color(0.95, 0.66, 0.72),
 			"Berühre den Schalter, bevor du am Tor bist"),
+		LevelInfo.new("blackout", "Finsternis", 3, 6, 11, Color(0.12, 0.2, 0.42), Color(0.5, 0.75, 0.95),
+			"Du siehst nur, was nah bei dir ist"),
 	]
