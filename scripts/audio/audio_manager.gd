@@ -1,6 +1,6 @@
 extends Node
 
-## Plays effects and per-world music. Everything is computed by SoundSynth at runtime.
+## Plays effects and per-world music. Everything is computed at runtime.
 
 const MUSIC_BUS: StringName = &"Music"
 const EFFECT_BUS: StringName = &"Effects"
@@ -97,7 +97,7 @@ func _create_effects() -> void:
 
 ## Runs on a worker thread.
 func _compute_music(world: int) -> void:
-	_on_music_ready.call_deferred(world, SoundSynth.create_music(world))
+	_on_music_ready.call_deferred(world, MusicComposer.create_music(world))
 
 
 func _on_music_ready(world: int, stream: AudioStreamWAV) -> void:
