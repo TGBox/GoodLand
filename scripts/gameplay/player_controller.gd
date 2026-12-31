@@ -30,6 +30,9 @@ var tempo_scale: float = 1.0
 var radius: float = BODY_RADIUS
 
 var _flight: FlightModel
+var _squash: SquashSpring = SquashSpring.new()
+## Turn of the body while it rolls over the ground.
+var _roll: float = 0.0
 var _wing_phase: float = 0.0
 var _is_dead: bool = false
 var _is_grounded: bool = false
@@ -49,6 +52,8 @@ func reset_to(start_position: Vector2, start_velocity: Vector2 = Vector2.ZERO) -
 	position = start_position
 	velocity = start_velocity
 	_flight.reset()
+	_squash.reset()
+	_roll = 0.0
 	_set_radius(BODY_RADIUS * size_scale)
 	reset_physics_interpolation()
 
@@ -73,6 +78,8 @@ func _physics_process(delta: float) -> void:
 	# Moved separately so the push never changes the flight velocity.
 	if not separation.is_zero_approx():
 		move_and_collide(separation * delta)
+	_squash.step(delta)
+	_update_roll(delta)
 	if _is_crushed():
 		die()
 
@@ -83,10 +90,19 @@ func _handle_collisions(incoming: Vector2) -> void:
 	for i: int in get_slide_collision_count():
 		var collision: KinematicCollision2D = get_slide_collision(i)
 		_is_grounded = _is_grounded or collision.get_normal().y < GROUND_NORMAL_Y
+		_squash.hit(collision.get_normal(), -incoming.dot(collision.get_normal()))
 		velocity = _flight.bounce(velocity, incoming, collision.get_normal())
 		var body: RigidBody2D = collision.get_collider() as RigidBody2D
 		if body != null:
 			body.apply_impulse(-collision.get_normal() * PUSH_IMPULSE * size_scale, collision.get_position() - body.global_position)
+
+
+## Rolls like a ball on the ground and turns upright again in the air.
+func _update_roll(delta: float) -> void:
+	if _is_grounded and not Input.is_action_pressed("fly"):
+		_roll = wrapf(_roll + velocity.x / radius * delta, -PI, PI)
+	else:
+		_roll = lerp_angle(_roll, 0.0, minf(9.0 * delta, 1.0))
 
 
 ## Normal contact is resolved by the slide, so deep overlap means there is no room left.
@@ -110,7 +126,7 @@ func _process(delta: float) -> void:
 
 func _draw() -> void:
 	var tilt: float = clampf(velocity.y / 1400.0, -0.35, 0.45)
-	draw_set_transform(Vector2.ZERO, tilt, Vector2.ONE * radius / BODY_RADIUS)
+	draw_set_transform_matrix(_squash.get_transform() * Transform2D(tilt + _roll, Vector2.ONE * radius / BODY_RADIUS, 0.0, Vector2.ZERO))
 	# A faint halo keeps the dark body readable in front of dark terrain.
 	draw_circle(Vector2.ZERO, BODY_RADIUS + 5.0, Color(1.0, 1.0, 1.0, 0.13))
 	var wing_y: float = -14.0 - 20.0 * cos(_wing_phase)
