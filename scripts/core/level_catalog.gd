@@ -44,4 +44,6 @@ static func create_levels() -> Array[LevelInfo]:
 			"Viele Wege führen zum Ziel"),
 		LevelInfo.new("night_shift", "Nachtschicht", 4, 7, 12, Color(0.2, 0.12, 0.26), Color(0.95, 0.55, 0.4),
 			"Dunkel, heiß und verschlossen"),
+		LevelInfo.new("daybreak", "Morgenröte", 4, 9, 16, Color(0.34, 0.24, 0.46), Color(1.0, 0.74, 0.55),
+			"Bring sie alle nach Hause"),
 	]
