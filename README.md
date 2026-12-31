@@ -8,9 +8,15 @@ A Godot adaptation of the mobile game Badland.
 
 ## 🎮 Projektübersicht
 
-- **Engine:** Godot 4.4 (`config_version=5`)
-- **Skriptsprache:** GDScript (statisch typisiert)- **Dimension:** 2D
-- **Renderer:** Forward+ (Desktop Vulkan / D3D12 / Metal)- **Tests:** Eingebauter Headless-SceneTree-Testrunner (`tests/run_tests.gd`)
+Halte eine Taste, um zu fliegen, und bring möglichst viele Klone deines Schwarms durch zehn Level ins Ziel. Je mehr ankommen, desto mehr Sterne gibt es.
+
+- **Engine:** Godot 4.8 (`config_version=5`)
+- **Skriptsprache:** GDScript (statisch typisiert)
+- **Dimension:** 2D
+- **Renderer:** Forward+ (Desktop Vulkan / D3D12 / Metal)
+- **Grafik und Ton:** Vollständig im Code erzeugt, ohne fremde Dateien
+- **Tests:** Unit-Tests, Hindernisprüfung und automatischer Durchlauf aller Level
+
 ---
 
 ## 🚀 Schnellstart
@@ -34,9 +40,19 @@ godot --path .
 ## 🖥️ Steuerung & Fenster-/Vollbildmodus
 
 - **Fliegen:** `Leertaste`, `W`, `Pfeil hoch`, linke Maustaste oder Touch halten; loslassen zum Fallen
-- **Neustart:** `R`
-- **Pause:** `Esc`
+- **Neustart am letzten Checkpoint:** `R`
+- **Pause und Einstellungen:** `Esc`
+- **Gamepad:** `A` fliegen, `Y` Neustart, `Start` Pause
 - **Vollbild ↔ Fenstermodus:** `F11` oder `Alt + Enter`
+
+### Spielelemente
+
+- **Gelbe Kapseln** fügen so viele Klone hinzu, wie sie Punkte zeigen.
+- **Violett (Plus und Minus)** ändert die Größe, **Blau (Pfeile)** das Tempo des ganzen Schwarms.
+- **Rot markiert Gefahr:** Sägen und Dornen töten bei Berührung, Stampfer zerquetschen.
+- **Laternen** sind Checkpoints: Sie merken sich Schwarmgröße und Power-ups.
+
+Der Fortschritt liegt in `user://save.cfg`.
 
 Der `ScreenModeController` merkt sich beim Wechsel in den Vollbildmodus automatisch die vorherige Fenstergröße (Standard: `1280x720`) und Position und stellt diese beim Zurückwechseln sauber wieder her.
 
@@ -46,46 +62,23 @@ Der `ScreenModeController` merkt sich beim Wechsel in den Vollbildmodus automati
 
 ```text
 GoodLand/
-├── assets/
-│   ├── audio/                    # Soundeffekte & Musik (.gitkeep)
-│   ├── fonts/                    # Schriftarten (.gitkeep)
-│   ├── materials/                # Materialien & Shader (.gitkeep)
-│   └── sprites/                  # 2D-Texturen & Sprites (.gitkeep)
 ├── scenes/
-│   ├── main.tscn                 # Hauptszene (2D)
+│   ├── main_menu.tscn            # Startszene: Menü und Levelauswahl
+│   ├── game.tscn                 # Spielablauf für jedes Level
+│   ├── levels/                   # Zehn Level, im Editor bearbeitbar
+│   ├── ui/                       # HUD, Pause, Ergebnis, Einstellungen, Theme
+│   ├── backdrop.tscn             # Himmel und Parallax-Hügel
 │   ├── player.tscn               # Eine Spielfigur (auch jeder Klon)
-│   ├── clone_pickup.tscn         # Einsammelbare Klone
-│   ├── power_up_pickup.tscn      # Power-up für Größe oder Tempo
-│   └── test_course.tscn          # Teststrecke aus einfachen Formen
+│   └── *_pickup.tscn             # Klone und Power-ups zum Einsammeln
 ├── scripts/
-│   ├── main.gd                   # Ablauf eines Versuchs & HUD
-│   ├── core/
-│   │   ├── game_state.gd         # Entkoppelte Spiellogik (RefCounted)
-│   │   ├── game_manager.gd       # Zentrales Autoload (Pause, Punkte)
-│   │   └── screen_mode_controller.gd # F11 / Alt+Enter Vollbild-Toggle
-│   └── gameplay/
-│       ├── swarm.gd              # Alle lebenden Figuren als Schwarm
-│       ├── swarm_model.gd        # Reine Abstandsberechnung (testbar)
-│       ├── pickup.gd             # Gemeinsame Basis zum Einsammeln
-│       ├── clone_pickup.gd       # Platzhalter zum Einsammeln von Klonen
-│       ├── power_up_pickup.gd    # Platzhalter für Power-ups
-│       ├── power_up_state.gd     # Reine Größen- und Tempostufen (testbar)
-│       ├── player_controller.gd  # Spielfigur: Eingabe & Platzhaltergrafik
-│       ├── flight_model.gd       # Reine Flugphysik (testbar)
-│       ├── flight_settings.gd    # Einstellbare Flugwerte
-│       └── greybox_block.gd      # Platzhalter-Hindernis
-├── tests/
-│   ├── run_tests.gd              # Headless-SceneTree-Testrunner
-│   ├── test_game_state.gd        # Unit-Tests für GameState
-│   ├── test_flight.gd            # Unit-Tests für Flug & Kamera
-│   ├── test_swarm.gd             # Unit-Tests für den Schwarm
-│   └── test_power_ups.gd         # Unit-Tests für Power-ups
-├── docs/
-│   └── PLAN.md                   # Projektplan in vier Schritten
-├── .editorconfig                 # Einrückungs- und Zeilenendungs-Standards
-├── .gitattributes                # LF-Zeilenenden & Git-LFS-Regeln
-├── .gitignore                    # Godot-Ignores (.godot/, builds/, etc.)
-├── icon.svg                      # Projekt-Icon
+│   ├── game.gd                   # Start, Scrollen, Checkpoints, Rettung
+│   ├── core/                     # Zustand, Speicherstand, Levelliste, Autoloads
+│   ├── gameplay/                 # Flug, Schwarm, Hindernisse, Gelände
+│   ├── audio/                    # Klangsynthese und Wiedergabe
+│   ├── visuals/                  # Hintergrund und Partikel
+│   └── ui/                       # Skripte der Oberflächen
+├── tests/                        # Siehe „Tests ausführen“
+├── docs/PLAN.md                  # Projektplan in vier Schritten
 └── project.godot                 # Godot-4-Projektkonfiguration
 ```
 
@@ -94,7 +87,30 @@ GoodLand/
 ## 🧪 Tests ausführen
 
 ```bash
+# Unit-Tests
 godot --headless --path . --script res://tests/run_tests.gd
+# Hindernisse in der laufenden Physik
+godot --headless --fixed-fps 60 --path . res://tests/obstacle_check.tscn
+# Alle Level automatisch durchspielen, optional nur bestimmte: -- awakening mills
+godot --headless --fixed-fps 60 --path . res://tests/playthrough.tscn
+```
+
+---
+
+## 🗺️ Level bearbeiten oder ergänzen
+
+1. Szene in `scenes/levels/` öffnen oder kopieren. Sie braucht `Start`, `Exit`, `Pickups` und `Checkpoints` (von links nach rechts).
+2. Neue Level in `scripts/core/level_catalog.gd` eintragen. Die ID ist der Dateiname.
+3. In `tests/level_routes.gd` einen sicheren Flugweg hinterlegen und den Durchlauf starten.
+
+---
+
+## 🪟 Windows-Export
+
+`export_presets.cfg.example` nach `export_presets.cfg` kopieren und im Editor die Export-Vorlagen für Godot 4.8 installieren. Danach:
+
+```bash
+godot --headless --path . --export-release "Windows Desktop"
 ```
 
 ---
