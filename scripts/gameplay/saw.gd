@@ -5,7 +5,7 @@ extends Hazard
 ## Spinning saw blade that can also travel back and forth.
 
 const BLADE_COLOR: Color = Color(0.05, 0.07, 0.09)
-const EDGE_COLOR: Color = Color(0.85, 0.3, 0.2)
+const EDGE_COLOR: Color = Color(0.86, 0.87, 0.82)
 const SPIN_SPEED: float = 5.0
 
 @export var radius: float = 60.0:

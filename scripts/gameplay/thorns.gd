@@ -5,7 +5,7 @@ extends Hazard
 ## Deadly thorn bush. Edit the points of its CollisionPolygon2D child in the editor.
 
 const COLOR: Color = Color(0.05, 0.07, 0.09)
-const TIP_COLOR: Color = Color(0.85, 0.3, 0.2)
+const TIP_COLOR: Color = Color(1.0, 0.5, 0.32)
 const THORN_LENGTH: float = 20.0
 const THORN_WIDTH: float = 13.0
 
