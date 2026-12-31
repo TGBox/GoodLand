@@ -12,22 +12,25 @@ const RESTART_DELAY: float = 0.4
 
 var _best_distance: int = 0
 var _time_since_end: float = 0.0
-var _start_position: Vector2
 var _camera_start: Vector2
 
-@onready var _player: CharacterBody2D = $Player
+@onready var _swarm: Swarm = $Swarm
+@onready var _start: Marker2D = $Start
 @onready var _camera: Camera2D = $Camera2D
 @onready var _finish_line: Node2D = $TestCourse/FinishLine
+@onready var _pickups: Node2D = $TestCourse/Pickups
 @onready var _status_label: Label = $HUD/MarginContainer/StatusLabel
 @onready var _message_label: Label = $HUD/MessageLabel
 
 
 func _ready() -> void:
-	_start_position = _player.position
 	_camera_start = _camera.position
 	GameManager.score_changed.connect(_on_score_changed)
 	GameManager.pause_toggled.connect(_on_pause_toggled)
 	ScreenModeController.screen_mode_changed.connect(_on_screen_mode_changed)
+	for pickup: ClonePickup in _pickups.get_children():
+		pickup.collected.connect(_on_pickup_collected)
+	_swarm.reset_to(_start.position)
 	GameManager.reset_score()
 	_set_phase(GameState.Phase.READY)
 
@@ -49,20 +52,24 @@ func _physics_process(delta: float) -> void:
 		_time_since_end += delta
 		return
 
-	_camera.position.x = GameState.compute_scroll_x(_camera.position.x, _player.position.x, scroll_speed, max_lead, delta)
+	var lead_x: float = _swarm.get_lead_x()
+	_camera.position.x = GameState.compute_scroll_x(_camera.position.x, lead_x, scroll_speed, max_lead, delta)
 
-	var distance: int = int((_player.position.x - _start_position.x) / PIXELS_PER_METER)
+	var distance: int = int((lead_x - _start.position.x) / PIXELS_PER_METER)
 	GameManager.add_score(distance - GameManager.state.score)
 
 	var half_view: Vector2 = get_viewport_rect().size / 2.0
-	if _player.position.x >= _finish_line.position.x:
+	_swarm.remove_lost(_camera.position.x - half_view.x, _camera.position.y + half_view.y)
+	if lead_x >= _finish_line.position.x:
 		_end_run(GameState.Phase.FINISHED)
-	elif GameState.is_out_of_view(_player.position, _player.BODY_RADIUS, _camera.position.x - half_view.x, _camera.position.y + half_view.y):
+	elif _swarm.get_count() == 0:
 		_end_run(GameState.Phase.FAILED)
 
 
 func _start_run() -> void:
-	_player.reset_to(_start_position)
+	_swarm.reset_to(_start.position)
+	for pickup: ClonePickup in _pickups.get_children():
+		pickup.reset()
 	_camera.position = _camera_start
 	_camera.reset_physics_interpolation()
 	GameManager.reset_score()
@@ -77,8 +84,13 @@ func _end_run(result: GameState.Phase) -> void:
 
 func _set_phase(phase: GameState.Phase) -> void:
 	GameManager.state.phase = phase
-	_player.is_active = phase == GameState.Phase.RUNNING
+	_swarm.is_active = phase == GameState.Phase.RUNNING
 	_update_hud()
+
+
+func _on_pickup_collected(clone_count: int, collector: PlayerController) -> void:
+	# Bodies must not be added while the physics server reports collisions.
+	_swarm.spawn.call_deferred(clone_count, collector.position, collector.velocity)
 
 
 func _on_score_changed(_new_score: int) -> void:
@@ -95,7 +107,7 @@ func _on_screen_mode_changed(_is_fullscreen: bool) -> void:
 
 func _update_hud() -> void:
 	_status_label.text = (
-		"Strecke: %d m | Bestwert: %d m\n" % [GameManager.state.score, _best_distance]
+		"Strecke: %d m | Bestwert: %d m | Schwarm: %d\n" % [GameManager.state.score, _best_distance, _swarm.get_count()]
 		+ "Neustart: R | Pause: Esc | Vollbild: F11"
 	)
 	_message_label.text = _get_message()
@@ -110,5 +122,5 @@ func _get_message() -> String:
 		GameState.Phase.FAILED:
 			return "Ausgeschieden nach %d m\nDrücken für einen neuen Versuch" % GameManager.state.score
 		GameState.Phase.FINISHED:
-			return "Geschafft!\nDrücken für einen neuen Versuch"
+			return "Geschafft! Gerettet: %d\nDrücken für einen neuen Versuch" % _swarm.get_count()
 	return ""

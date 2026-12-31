@@ -1,7 +1,7 @@
 class_name FlightSettings
 extends Resource
 
-## Tunable flight feel values, editable in the inspector on the Player node.
+## Tunable flight feel values, editable in the inspector in player.tscn.
 
 @export_group("Vertical")
 @export var gravity: float = 1400.0

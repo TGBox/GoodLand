@@ -53,6 +53,8 @@ GoodLand/
 │   └── sprites/                  # 2D-Texturen & Sprites (.gitkeep)
 ├── scenes/
 │   ├── main.tscn                 # Hauptszene (2D)
+│   ├── player.tscn               # Eine Spielfigur (auch jeder Klon)
+│   ├── clone_pickup.tscn         # Einsammelbare Klone
 │   └── test_course.tscn          # Teststrecke aus einfachen Formen
 ├── scripts/
 │   ├── main.gd                   # Ablauf eines Versuchs & HUD
@@ -61,6 +63,9 @@ GoodLand/
 │   │   ├── game_manager.gd       # Zentrales Autoload (Pause, Punkte)
 │   │   └── screen_mode_controller.gd # F11 / Alt+Enter Vollbild-Toggle
 │   └── gameplay/
+│       ├── swarm.gd              # Alle lebenden Figuren als Schwarm
+│       ├── swarm_model.gd        # Reine Abstandsberechnung (testbar)
+│       ├── clone_pickup.gd       # Platzhalter zum Einsammeln von Klonen
 │       ├── player_controller.gd  # Spielfigur: Eingabe & Platzhaltergrafik
 │       ├── flight_model.gd       # Reine Flugphysik (testbar)
 │       ├── flight_settings.gd    # Einstellbare Flugwerte
@@ -68,7 +73,8 @@ GoodLand/
 ├── tests/
 │   ├── run_tests.gd              # Headless-SceneTree-Testrunner
 │   ├── test_game_state.gd        # Unit-Tests für GameState
-│   └── test_flight.gd            # Unit-Tests für Flug & Kamera
+│   ├── test_flight.gd            # Unit-Tests für Flug & Kamera
+│   └── test_swarm.gd             # Unit-Tests für den Schwarm
 ├── docs/
 │   └── PLAN.md                   # Projektplan in vier Schritten
 ├── .editorconfig                 # Einrückungs- und Zeilenendungs-Standards
