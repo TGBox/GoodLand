@@ -3,7 +3,7 @@ extends Node2D
 
 ## One strip of hills and trees that repeats seamlessly while it scrolls.
 
-enum Scenery { FOREST, PINES, MUSHROOMS, CRYSTALS }
+enum Scenery { FOREST, PINES, MUSHROOMS, CRYSTALS, RUINS }
 
 const TILE_WIDTH: float = 1600.0
 const POINT_COUNT: int = 80
@@ -63,6 +63,8 @@ func _draw_plants() -> void:
 				_draw_mushroom(root, height, random)
 			Scenery.CRYSTALS:
 				_draw_crystals(root, height, random)
+			Scenery.RUINS:
+				_draw_ruin(root, height, random)
 
 
 func _draw_trunk(root: Vector2, top: Vector2) -> void:
@@ -111,3 +113,27 @@ func _draw_crystals(root: Vector2, height: float, random: RandomNumberGenerator)
 		var shoulder: Vector2 = foot + direction * length * 0.75
 		draw_colored_polygon(PackedVector2Array([foot - side * 0.7, shoulder - side, foot + direction * length, shoulder + side, foot + side * 0.7]), _color)
 		draw_line(foot, foot + direction * length, _color.lightened(0.14), 2.0)
+
+
+## Broken columns, some of them still joined by an arch.
+func _draw_ruin(root: Vector2, height: float, random: RandomNumberGenerator) -> void:
+	var half_width: float = height * 0.09
+	var foot: Vector2 = root + Vector2(0.0, 40.0)
+	_draw_column(foot, height + 40.0, half_width, random)
+	if random.randf() > 0.4:
+		return
+	var span: float = height * 0.8
+	_draw_column(foot + Vector2(span, 0.0), height + 40.0, half_width, random)
+	draw_arc(foot + Vector2(span / 2.0, -height - 34.0), span / 2.0, PI, TAU, 16, _color, half_width * 1.3)
+
+
+func _draw_column(foot: Vector2, height: float, half_width: float, random: RandomNumberGenerator) -> void:
+	var broken: float = random.randf_range(0.0, half_width * 1.5)
+	draw_colored_polygon(
+		PackedVector2Array([
+			foot + Vector2(-half_width, 0.0), foot + Vector2(-half_width, -height), foot + Vector2(0.0, -height + broken * 0.5),
+			foot + Vector2(half_width, -height + broken), foot + Vector2(half_width, 0.0),
+		]), _color
+	)
+	draw_line(foot + Vector2(-half_width * 1.5, -height * 0.93), foot + Vector2(half_width * 1.5, -height * 0.93), _color, half_width * 0.6)
+	draw_line(foot + Vector2(0.0, -10.0), foot + Vector2(0.0, -height * 0.85), _color.darkened(0.12), half_width * 0.25)
