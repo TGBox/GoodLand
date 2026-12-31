@@ -40,4 +40,6 @@ static func create_levels() -> Array[LevelInfo]:
 			"Halte gegen den Wind"),
 		LevelInfo.new("clockwork", "Uhrwerk", 4, 7, 12, Color(0.3, 0.22, 0.16), Color(0.94, 0.8, 0.5),
 			"Alles hier hat seinen Takt"),
+		LevelInfo.new("labyrinth", "Irrgarten", 4, 7, 13, Color(0.16, 0.3, 0.24), Color(0.82, 0.88, 0.56),
+			"Viele Wege führen zum Ziel"),
 	]
