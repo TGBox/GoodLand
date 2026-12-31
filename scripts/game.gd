@@ -38,7 +38,7 @@ var _shake: float = 0.0
 
 func _ready() -> void:
 	var info: LevelInfo = GameManager.get_level()
-	_backdrop.setup(info.sky_top, info.sky_bottom, GameManager.level_index)
+	_backdrop.setup(info.sky_top, info.sky_bottom, GameManager.level_index, info.get_scenery())
 	_swarm.flyer_lost.connect(_on_flyer_lost)
 	_swarm.flyer_rescued.connect(_on_flyer_rescued)
 	AudioManager.play_music(info.world)

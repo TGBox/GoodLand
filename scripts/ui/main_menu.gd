@@ -20,7 +20,7 @@ var _drift: float = 0.0
 
 
 func _ready() -> void:
-	_backdrop.setup(SKY_TOP, SKY_BOTTOM, 0)
+	_backdrop.setup(SKY_TOP, SKY_BOTTOM, 0, BackdropLayer.Scenery.FOREST)
 	AudioManager.play_music(0)
 	_play_button.pressed.connect(func() -> void: GameManager.start_level(GameManager.get_continue_index()))
 	(%LevelsButton as Button).pressed.connect(_show_page.bind(_level_page))

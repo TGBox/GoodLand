@@ -12,7 +12,7 @@ var two_star_count: int
 var three_star_count: int
 var sky_top: Color
 var sky_bottom: Color
-## Selects the musical mood, shared by all levels of one world.
+## Selects the music and the scenery, shared by all levels of one world.
 var world: int
 
 
@@ -31,6 +31,10 @@ func _init(
 
 func get_scene_path() -> String:
 	return "res://scenes/levels/%s.tscn" % id
+
+
+func get_scenery() -> BackdropLayer.Scenery:
+	return (world % BackdropLayer.Scenery.size()) as BackdropLayer.Scenery
 
 
 func get_stars(rescued: int) -> int:
