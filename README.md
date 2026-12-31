@@ -96,6 +96,8 @@ godot --headless --path . --script res://tests/run_tests.gd
 godot --headless --fixed-fps 60 --path . res://tests/obstacle_check.tscn
 # Alle Level automatisch durchspielen, optional nur bestimmte: -- awakening mills
 godot --headless --fixed-fps 60 --path . res://tests/playthrough.tscn
+# Wie oben, aber ab jedem Checkpoint mit nur einer Figur weiter
+godot --headless --fixed-fps 60 --path . res://tests/playthrough.tscn -- solo
 ```
 
 ---
