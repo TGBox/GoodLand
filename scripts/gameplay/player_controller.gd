@@ -8,6 +8,8 @@ signal died
 const BODY_RADIUS: float = 26.0
 ## Pixels per second by which the body grows or shrinks towards its new size.
 const RESIZE_SPEED: float = 80.0
+## Share of the body radius that no wall may enter.
+const CRUSH_CORE: float = 0.6
 const BODY_COLOR: Color = Color(0.05, 0.07, 0.09)
 
 @export var settings: FlightSettings
@@ -16,12 +18,15 @@ var is_active: bool = false
 var is_dead: bool = false
 ## Extra velocity that keeps clones apart. Set by the swarm every physics step.
 var separation: Vector2 = Vector2.ZERO
+## Acceleration from wind zones, collected anew every physics step.
+var wind: Vector2 = Vector2.ZERO
 var size_scale: float = 1.0
 var tempo_scale: float = 1.0
 var radius: float = BODY_RADIUS
 
 var _flight: FlightModel
 var _wing_phase: float = 0.0
+var _crush_query: PhysicsShapeQueryParameters2D = PhysicsShapeQueryParameters2D.new()
 
 @onready var _shape: CircleShape2D = $CollisionShape2D.shape
 
@@ -30,6 +35,8 @@ func _ready() -> void:
 	if settings == null:
 		settings = FlightSettings.new()
 	_flight = FlightModel.new(settings)
+	_crush_query.shape = CircleShape2D.new()
+	_crush_query.collision_mask = collision_mask
 
 
 func reset_to(start_position: Vector2, start_velocity: Vector2 = Vector2.ZERO) -> void:
@@ -45,11 +52,21 @@ func _physics_process(delta: float) -> void:
 		return
 	_set_radius(move_toward(radius, BODY_RADIUS * size_scale, RESIZE_SPEED * delta))
 	_flight.tempo_scale = tempo_scale
-	velocity = _flight.step(velocity, Input.is_action_pressed("fly"), is_on_floor(), delta)
+	velocity = _flight.step(velocity + wind * delta, Input.is_action_pressed("fly"), is_on_floor(), delta)
+	wind = Vector2.ZERO
 	move_and_slide()
 	# Moved separately so the push never changes the flight velocity.
 	if not separation.is_zero_approx():
 		move_and_collide(separation * delta)
+	if _is_crushed():
+		die()
+
+
+## True when a wall reaches deep into the body, which only happens between moving parts.
+func _is_crushed() -> bool:
+	(_crush_query.shape as CircleShape2D).radius = radius * CRUSH_CORE
+	_crush_query.transform = global_transform
+	return not get_world_2d().direct_space_state.intersect_shape(_crush_query, 1).is_empty()
 
 
 ## Called by hazards. The swarm removes the flyer in response.
