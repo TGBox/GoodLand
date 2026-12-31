@@ -2,13 +2,16 @@ extends Node
 
 ## Flies through every level along its route to prove that it can be finished.
 ## Run with: godot --headless --fixed-fps 60 --path . res://tests/playthrough.tscn [-- level_id ...]
+## Add "solo" after the "--" to lose the swarm at every checkpoint and go on from there with one flyer.
 
+const SOLO_ARGUMENT: String = "solo"
 const MAX_ATTEMPTS: int = 25
 const MAX_FRAMES: int = 60 * 60 * 12
 ## Seconds the pilot looks ahead on the route.
 const LOOK_AHEAD: float = 0.12
 
 var _game: Game
+var _is_solo: bool = false
 
 
 func _ready() -> void:
@@ -19,6 +22,9 @@ func _run() -> void:
 	GameManager.is_saving_enabled = false
 	GameManager.save = SaveData.new()
 	var wanted: PackedStringArray = OS.get_cmdline_user_args()
+	_is_solo = wanted.has(SOLO_ARGUMENT)
+	if _is_solo:
+		wanted.remove_at(wanted.find(SOLO_ARGUMENT))
 	var failed: int = 0
 	for i: int in GameManager.levels.size():
 		var info: LevelInfo = GameManager.levels[i]
@@ -42,6 +48,7 @@ func _play_level(index: int, info: LevelInfo) -> bool:
 	var losses: PackedStringArray = PackedStringArray()
 	_game.get_swarm().flyer_lost.connect(func(spot: Vector2) -> void: losses.append("%d/%d" % [spot.x, spot.y]))
 	var frames: int = 0
+	var last_checkpoint: int = -1
 	while frames < MAX_FRAMES and state.attempts <= MAX_ATTEMPTS and state.phase != GameState.Phase.FINISHED:
 		await get_tree().physics_frame
 		frames += 1
@@ -53,7 +60,11 @@ func _play_level(index: int, info: LevelInfo) -> bool:
 					_press_start()
 			GameState.Phase.RUNNING:
 				wait_frames = random.randi_range(1, 200)
-				if _game.get_swarm().get_count() > 0:
+				if _is_solo and state.checkpoint_index > last_checkpoint:
+					last_checkpoint = state.checkpoint_index
+					state.checkpoint_count = 1
+					_game.get_swarm().lose_all()
+				elif _game.get_swarm().get_count() > 0:
 					_steer(LevelRoutes.ROUTES[info.id])
 	Input.action_release("fly")
 	var is_finished: bool = state.phase == GameState.Phase.FINISHED
