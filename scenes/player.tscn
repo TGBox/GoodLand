@@ -12,6 +12,8 @@ script = ExtResource("2_settings")
 
 [node name="Player" type="CharacterBody2D"]
 collision_layer = 2
+motion_mode = 1
+platform_on_leave = 2
 script = ExtResource("1_player")
 settings = SubResource("Resource_flight")
 
