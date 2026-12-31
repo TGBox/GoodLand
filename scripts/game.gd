@@ -190,7 +190,7 @@ func _on_flyer_entered_exit(flyer: PlayerController) -> void:
 
 func _on_flyer_rescued(_at_position: Vector2) -> void:
 	_state.rescued += 1
-	AudioManager.play(&"rescued")
+	AudioManager.play_rescue(_state.rescued)
 	_update_counts()
 
 

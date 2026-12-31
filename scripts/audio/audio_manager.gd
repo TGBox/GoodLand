@@ -7,6 +7,8 @@ const EFFECT_BUS: StringName = &"Effects"
 const VOICE_COUNT: int = 10
 const MUSIC_FADE_TIME: float = 1.5
 const SILENT_DB: float = -60.0
+## Steps of a pentatonic scale, so a whole swarm entering the exit plays a small tune.
+const RESCUE_PITCHES: Array[float] = [1.0, 1.122, 1.26, 1.498, 1.682]
 ## Shortest gap between two plays of the same effect, so a swarm does not stack up.
 const MIN_REPEAT_MSEC: int = 60
 
@@ -39,7 +41,7 @@ func _exit_tree() -> void:
 		WorkerThreadPool.wait_for_task_completion(_music_tasks[world])
 
 
-func play(effect: StringName) -> void:
+func play(effect: StringName, pitch: float = 1.0) -> void:
 	if _is_silent:
 		return
 	var now: int = Time.get_ticks_msec()
@@ -49,9 +51,13 @@ func play(effect: StringName) -> void:
 	for voice: AudioStreamPlayer in _voices:
 		if not voice.playing:
 			voice.stream = _effects[effect]
-			voice.pitch_scale = randf_range(0.94, 1.06)
+			voice.pitch_scale = pitch * randf_range(0.97, 1.03)
 			voice.play()
 			return
+
+
+func play_rescue(rescued: int) -> void:
+	play(&"rescued", RESCUE_PITCHES[(rescued - 1) % RESCUE_PITCHES.size()])
 
 
 ## Fades to the music of a world as soon as it has been computed.
@@ -85,13 +91,13 @@ func _create_player(bus: StringName) -> AudioStreamPlayer:
 
 func _create_effects() -> void:
 	_effects[&"flap"] = SoundSynth.create_tone(210.0, 120.0, 0.11, 0.16, 0.8)
-	_effects[&"clone"] = SoundSynth.create_chime([523.25, 783.99], 0.07, 0.3)
+	_effects[&"clone"] = SoundSynth.create_chime([329.63, 493.88], 0.07, 0.26)
 	_effects[&"power_up"] = SoundSynth.create_chime([392.0, 493.88, 587.33], 0.06, 0.28)
 	_effects[&"lost"] = SoundSynth.create_tone(320.0, 70.0, 0.28, 0.35, 0.45)
 	_effects[&"failed"] = SoundSynth.create_chime([293.66, 233.08, 174.61], 0.16, 0.3)
 	_effects[&"checkpoint"] = SoundSynth.create_chime([440.0, 659.25], 0.12, 0.28)
-	_effects[&"rescued"] = SoundSynth.create_chime([880.0], 0.05, 0.2)
-	_effects[&"finished"] = SoundSynth.create_chime([392.0, 523.25, 659.25, 783.99, 1046.5], 0.12, 0.28)
+	_effects[&"rescued"] = SoundSynth.create_tone(200.0, 310.0, 0.2, 0.2)
+	_effects[&"finished"] = SoundSynth.create_chime([196.0, 261.63, 329.63, 392.0], 0.13, 0.24)
 	_effects[&"click"] = SoundSynth.create_tone(480.0, 380.0, 0.07, 0.25)
 
 
