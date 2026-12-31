@@ -1,12 +1,12 @@
 [gd_scene load_steps=5 format=3]
 
-[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="Script" path="res://scripts/gameplay/run.gd" id="1_run"]
 [ext_resource type="Script" path="res://scripts/gameplay/swarm.gd" id="2_swarm"]
-[ext_resource type="PackedScene" path="res://scenes/test_course.tscn" id="3_course"]
-[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="4_player"]
+[ext_resource type="PackedScene" path="res://scenes/levels/level_01.tscn" id="3_level"]
+[ext_resource type="PackedScene" path="res://scenes/objects/player.tscn" id="4_player"]
 
-[node name="Main" type="Node2D"]
-script = ExtResource("1_main")
+[node name="Run" type="Node2D"]
+script = ExtResource("1_run")
 
 [node name="Background" type="CanvasLayer" parent="."]
 layer = -1
@@ -18,10 +18,7 @@ anchor_bottom = 1.0
 mouse_filter = 2
 color = Color(0.45, 0.68, 0.66, 1)
 
-[node name="TestCourse" parent="." instance=ExtResource("3_course")]
-
-[node name="Start" type="Marker2D" parent="."]
-position = Vector2(400, 340)
+[node name="Level" parent="." instance=ExtResource("3_level")]
 
 [node name="Swarm" type="Node2D" parent="."]
 script = ExtResource("2_swarm")

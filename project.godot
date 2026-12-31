@@ -13,7 +13,7 @@ config_version=5
 config/name="GoodLand"
 config/description="A Godot adaptation of the mobile game Badland."
 config/version="0.2.0"
-run/main_scene="res://scenes/main.tscn"
+run/main_scene="res://scenes/run.tscn"
 config/features=PackedStringArray("4.4", "Forward Plus")
 config/icon="res://icon.svg"
 

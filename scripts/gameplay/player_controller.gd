@@ -3,6 +3,8 @@ extends CharacterBody2D
 
 ## One-button flyer: reads the "fly" action and draws a simple placeholder body.
 
+signal died
+
 const BODY_RADIUS: float = 26.0
 ## Pixels per second by which the body grows or shrinks towards its new size.
 const RESIZE_SPEED: float = 80.0
@@ -11,6 +13,7 @@ const BODY_COLOR: Color = Color(0.05, 0.07, 0.09)
 @export var settings: FlightSettings
 
 var is_active: bool = false
+var is_dead: bool = false
 ## Extra velocity that keeps clones apart. Set by the swarm every physics step.
 var separation: Vector2 = Vector2.ZERO
 var size_scale: float = 1.0
@@ -47,6 +50,13 @@ func _physics_process(delta: float) -> void:
 	# Moved separately so the push never changes the flight velocity.
 	if not separation.is_zero_approx():
 		move_and_collide(separation * delta)
+
+
+## Called by hazards. The swarm removes the flyer in response.
+func die() -> void:
+	if is_active and not is_dead:
+		is_dead = true
+		died.emit()
 
 
 func _set_radius(value: float) -> void:

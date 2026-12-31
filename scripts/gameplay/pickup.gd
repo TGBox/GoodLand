@@ -5,22 +5,19 @@ extends Area2D
 
 signal collected(collector: PlayerController)
 
-var _is_collected: bool = false
+var is_collected: bool = false:
+	set(value):
+		is_collected = value
+		visible = not value
 
 
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 
 
-func reset() -> void:
-	_is_collected = false
-	visible = true
-
-
 func _on_body_entered(body: Node2D) -> void:
 	var collector: PlayerController = body as PlayerController
-	if _is_collected or collector == null:
+	if is_collected or collector == null:
 		return
-	_is_collected = true
-	visible = false
+	is_collected = true
 	collected.emit(collector)
