@@ -220,3 +220,7 @@ pause={
 [physics]
 
 common/physics_interpolation=true
+
+[rendering]
+
+anti_aliasing/quality/msaa_2d=2

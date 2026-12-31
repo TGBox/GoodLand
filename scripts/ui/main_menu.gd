@@ -29,7 +29,7 @@ func _ready() -> void:
 	(%QuitButton as Button).visible = not OS.has_feature("mobile") and not OS.has_feature("web")
 	(%LevelBackButton as Button).pressed.connect(_show_page.bind(_home_page))
 	_settings_panel.closed.connect(_show_page.bind(_home_page))
-	_reset_button.pressed.connect(_reset_dialog.popup_centered)
+	_reset_button.pressed.connect(_on_reset_pressed)
 	_reset_dialog.confirmed.connect(_on_reset_confirmed)
 	_refresh()
 	_show_page(_home_page)
@@ -72,7 +72,7 @@ func _refresh() -> void:
 func _create_level_button(index: int) -> Button:
 	var info: LevelInfo = GameManager.levels[index]
 	var button: Button = Button.new()
-	button.custom_minimum_size = Vector2(200.0, 130.0)
+	button.custom_minimum_size = Vector2(222.0, 130.0)
 	button.disabled = not GameManager.is_unlocked(index)
 	button.text = "%d\n%s\n" % [index + 1, info.title]
 	button.pressed.connect(GameManager.start_level.bind(index))
@@ -86,7 +86,14 @@ func _create_level_button(index: int) -> Button:
 	return button
 
 
+## Preselects the harmless answer.
+func _on_reset_pressed() -> void:
+	_reset_dialog.popup_centered()
+	_reset_dialog.get_cancel_button().grab_focus()
+
+
 func _on_reset_confirmed() -> void:
 	GameManager.save.clear_progress()
 	GameManager.write_save()
 	_refresh()
+	(_level_grid.get_child(0) as Control).grab_focus()
