@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://scripts/game.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/gameplay/swarm.gd" id="2"]
@@ -7,6 +7,10 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="5"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="6"]
 [ext_resource type="PackedScene" path="res://scenes/ui/result_screen.tscn" id="7"]
+[ext_resource type="Shader" path="res://assets/materials/vignette.gdshader" id="8"]
+
+[sub_resource type="ShaderMaterial" id="vignette"]
+shader = ExtResource("8")
 
 [node name="Game" type="Node2D"]
 script = ExtResource("1")
@@ -22,6 +26,15 @@ player_scene = ExtResource("3")
 [node name="Camera2D" type="Camera2D" parent="."]
 position = Vector2(640, 360)
 process_callback = 0
+
+[node name="Vignette" type="CanvasLayer" parent="."]
+
+[node name="Shade" type="ColorRect" parent="Vignette"]
+material = SubResource("vignette")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
 
 [node name="Hud" parent="." instance=ExtResource("5")]
 
