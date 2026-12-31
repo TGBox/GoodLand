@@ -1,0 +1,63 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/gameplay/run.gd" id="1_run"]
+[ext_resource type="Script" path="res://scripts/gameplay/swarm.gd" id="2_swarm"]
+[ext_resource type="PackedScene" path="res://scenes/objects/player.tscn" id="4_player"]
+[ext_resource type="PackedScene" path="res://scenes/visuals/background.tscn" id="5_background"]
+[ext_resource type="PackedScene" path="res://scenes/visuals/atmosphere.tscn" id="6_atmosphere"]
+[ext_resource type="Script" path="res://scripts/visuals/shake_camera.gd" id="7_camera"]
+[ext_resource type="PackedScene" path="res://scenes/ui/result_panel.tscn" id="8_result"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="9_pause"]
+
+[node name="Run" type="Node2D"]
+script = ExtResource("1_run")
+
+[node name="Background" parent="." instance=ExtResource("5_background")]
+
+[node name="Swarm" type="Node2D" parent="."]
+script = ExtResource("2_swarm")
+player_scene = ExtResource("4_player")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(640, 360)
+process_callback = 0
+script = ExtResource("7_camera")
+
+[node name="Atmosphere" parent="." instance=ExtResource("6_atmosphere")]
+
+[node name="HUD" type="CanvasLayer" parent="."]
+layer = 2
+
+[node name="StatusLabel" type="Label" parent="HUD"]
+offset_left = 20.0
+offset_top = 14.0
+offset_right = 620.0
+offset_bottom = 48.0
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0.05, 0.07, 0.09, 1)
+theme_override_constants/outline_size = 8
+
+[node name="PauseButton" type="Button" parent="HUD"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -76.0
+offset_top = 12.0
+offset_right = -16.0
+offset_bottom = 60.0
+focus_mode = 0
+text = "II"
+
+[node name="MessageLabel" type="Label" parent="HUD"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 96.0
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0.05, 0.07, 0.09, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 36
+horizontal_alignment = 1
+
+[node name="ResultPanel" parent="HUD" instance=ExtResource("8_result")]
+
+[node name="PauseMenu" parent="HUD" instance=ExtResource("9_pause")]
