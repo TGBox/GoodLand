@@ -168,3 +168,50 @@ position = Vector2(3560, 300)
 
 [node name="BeforeChannel" parent="Checkpoints" instance=ExtResource("5_checkpoint")]
 position = Vector2(6900, 330)
+
+[node name="Hints" type="Node2D" parent="."]
+
+[node name="Hint1" type="Label" parent="Hints"]
+offset_left = 1330.0
+offset_top = 130.0
+offset_right = 1790.0
+offset_bottom = 170.0
+theme_override_colors/font_color = Color(1, 1, 1, 0.85)
+theme_override_font_sizes/font_size = 24
+text = "Gelbe Kugeln bringen Klone"
+
+[node name="Hint2" type="Label" parent="Hints"]
+offset_left = 2130.0
+offset_top = 120.0
+offset_right = 2590.0
+offset_bottom = 160.0
+theme_override_colors/font_color = Color(1, 1, 1, 0.85)
+theme_override_font_sizes/font_size = 24
+text = "Plus macht groß, Minus macht klein"
+
+[node name="Hint3" type="Label" parent="Hints"]
+offset_left = 3420.0
+offset_top = 150.0
+offset_right = 3880.0
+offset_bottom = 190.0
+theme_override_colors/font_color = Color(1, 1, 1, 0.85)
+theme_override_font_sizes/font_size = 24
+text = "Laternen sind Checkpoints"
+
+[node name="Hint4" type="Label" parent="Hints"]
+offset_left = 6960.0
+offset_top = 130.0
+offset_right = 7420.0
+offset_bottom = 170.0
+theme_override_colors/font_color = Color(1, 1, 1, 0.85)
+theme_override_font_sizes/font_size = 24
+text = "Pfeile ändern das Tempo"
+
+[node name="Hint5" type="Label" parent="Hints"]
+offset_left = 8560.0
+offset_top = 130.0
+offset_right = 9020.0
+offset_bottom = 170.0
+theme_override_colors/font_color = Color(1, 1, 1, 0.85)
+theme_override_font_sizes/font_size = 24
+text = "Bring viele Klone ins Licht"
