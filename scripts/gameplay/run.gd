@@ -15,7 +15,8 @@ var _snapshot: RunSnapshot
 var _level: Level
 
 @onready var _swarm: Swarm = $Swarm
-@onready var _camera: Camera2D = $Camera2D
+@onready var _camera: ShakeCamera = $Camera2D
+@onready var _background: Background = $Background
 @onready var _status_label: Label = $HUD/MarginContainer/StatusLabel
 @onready var _message_label: Label = $HUD/MessageLabel
 
@@ -25,11 +26,13 @@ func _ready() -> void:
 	add_child(_level)
 	# Behind the swarm, so wind and moving parts are up to date before the flyers move.
 	move_child(_level, _swarm.get_index())
+	_background.setup(_level.sky_top, _level.sky_bottom)
 	GameManager.score_changed.connect(_on_score_changed)
 	GameManager.pause_toggled.connect(_on_pause_toggled)
 	for pickup: Pickup in _level.get_pickups():
 		pickup.collected.connect(_on_pickup_collected.bind(pickup))
 	_swarm.flyer_lost.connect(_on_flyer_lost)
+	_swarm.flyer_rescued.connect(_on_flyer_rescued)
 	_restart_level()
 	_set_phase(GameState.Phase.READY)
 
@@ -109,10 +112,17 @@ func _on_pickup_collected(collector: PlayerController, pickup: Pickup) -> void:
 		_swarm.spawn.call_deferred((pickup as ClonePickup).clone_count, collector.position, collector.velocity)
 	elif pickup is PowerUpPickup:
 		_swarm.power_ups.apply((pickup as PowerUpPickup).type)
+	add_child(Burst.create(pickup.position, ClonePickup.COLOR, 14))
 	_update_hud.call_deferred()
 
 
-func _on_flyer_lost(_at_position: Vector2) -> void:
+func _on_flyer_rescued(at_position: Vector2) -> void:
+	add_child(Burst.create(at_position, Goal.COLOR, 14))
+
+
+func _on_flyer_lost(at_position: Vector2) -> void:
+	add_child(Burst.create(at_position, PlayerController.BODY_COLOR, 24))
+	_camera.shake(0.7)
 	_update_hud()
 
 
