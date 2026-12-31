@@ -75,7 +75,7 @@ func _create_level_button(index: int) -> Button:
 	var button: Button = Button.new()
 	button.custom_minimum_size = Vector2(222.0, 104.0)
 	button.disabled = not GameManager.is_unlocked(index)
-	button.text = "%d\n%s\n" % [index + 1, info.title]
+	button.text = "%d. %s\n" % [index + 1, info.title]
 	button.pressed.connect(GameManager.start_level.bind(index))
 	var stars: StarRow = StarRow.new()
 	stars.star_size = 11.0
