@@ -52,6 +52,9 @@ func _draw() -> void:
 		draw_circle(Vector2.ZERO, minf(half.x, half.y) * 0.6, MARK_COLOR)
 		return
 	if motion == Motion.SLAM:
+		# The chain shows where the block hangs. It is decoration and never collides.
+		var anchor: Vector2 = -travel.normalized() * (half.y + travel.length())
+		draw_line(Vector2.ZERO, anchor, COLOR, 6.0)
 		# Marks the striking side.
 		var side: float = signf(travel.y) if travel.y != 0.0 else 1.0
 		for x: float in range(int(-half.x) + 12, int(half.x) - 6, 24):
