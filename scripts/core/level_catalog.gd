@@ -36,4 +36,6 @@ static func create_levels() -> Array[LevelInfo]:
 			"Pilze, Tore, Sägen und enge Wege"),
 		LevelInfo.new("ember_gorge", "Glutschlucht", 4, 6, 11, Color(0.36, 0.12, 0.14), Color(1.0, 0.62, 0.32),
 			"Erst glüht der Schlot, dann kommt die Flamme"),
+		LevelInfo.new("gale", "Sturmflug", 4, 7, 12, Color(0.18, 0.28, 0.36), Color(0.8, 0.84, 0.78),
+			"Halte gegen den Wind"),
 	]
