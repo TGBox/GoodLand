@@ -1,7 +1,7 @@
 class_name PowerUpPickup
 extends Pickup
 
-## Placeholder pickup that changes the size or tempo of the whole swarm.
+## Pickup that changes the size or tempo of the whole swarm.
 
 const RADIUS: float = 24.0
 const SIZE_COLOR: Color = Color(0.55, 0.35, 0.75)
@@ -14,7 +14,9 @@ const SYMBOL_COLOR: Color = Color.WHITE
 ## Plus and minus stand for size, arrows to the right and left for tempo.
 func _draw() -> void:
 	var is_size: bool = type == PowerUpState.Type.GROW or type == PowerUpState.Type.SHRINK
-	draw_circle(Vector2.ZERO, RADIUS, SIZE_COLOR if is_size else TEMPO_COLOR)
+	var color: Color = SIZE_COLOR if is_size else TEMPO_COLOR
+	_draw_glow(RADIUS, color)
+	draw_circle(Vector2.ZERO, RADIUS, color)
 	if is_size:
 		draw_line(Vector2(-12, 0), Vector2(12, 0), SYMBOL_COLOR, 6.0)
 		if type == PowerUpState.Type.GROW:

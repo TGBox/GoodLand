@@ -15,6 +15,6 @@ func _process(delta: float) -> void:
 
 
 func _draw() -> void:
-	for i: int in 6:
-		var width: float = 30.0 + i * 34.0 + 8.0 * sin(_time * 1.7 + i)
-		draw_rect(Rect2(-width / 2.0, -HEIGHT / 2.0, width, HEIGHT), Color(COLOR, 0.13))
+	for i: int in 16:
+		var width: float = 24.0 + i * 13.0 + 8.0 * sin(_time * 1.7 + i * 0.4)
+		draw_rect(Rect2(-width / 2.0, -HEIGHT / 2.0, width, HEIGHT), Color(COLOR, 0.055))
