@@ -4,6 +4,7 @@
 [ext_resource type="Script" path="res://scripts/gameplay/flight_settings.gd" id="2_settings"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_player"]
+resource_local_to_scene = true
 radius = 26.0
 
 [sub_resource type="Resource" id="Resource_flight"]

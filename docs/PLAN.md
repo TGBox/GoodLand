@@ -11,7 +11,7 @@ GoodLand ist eine Adaption des Mobile Games BADLAND. Zielplattform ist zuerst Wi
 ## Schritt 2: Badland-Kern (in Arbeit)
 
 - Klone als Schwarm (umgesetzt): Einsammeln fügt Klone hinzu, der Versuch endet erst, wenn alle verloren sind.
-- Power-ups für Größe und Tempo.
+- Power-ups für Größe und Tempo (umgesetzt): Sie wirken auf den ganzen Schwarm, bis ein gegenteiliges Power-up sie aufhebt.
 - Fallen wie Sägen und bewegliche Hindernisse.
 - **Fertig, wenn** man einen Schwarm durch einen Abschnitt retten kann.
 

@@ -55,6 +55,7 @@ GoodLand/
 │   ├── main.tscn                 # Hauptszene (2D)
 │   ├── player.tscn               # Eine Spielfigur (auch jeder Klon)
 │   ├── clone_pickup.tscn         # Einsammelbare Klone
+│   ├── power_up_pickup.tscn      # Power-up für Größe oder Tempo
 │   └── test_course.tscn          # Teststrecke aus einfachen Formen
 ├── scripts/
 │   ├── main.gd                   # Ablauf eines Versuchs & HUD
@@ -65,7 +66,10 @@ GoodLand/
 │   └── gameplay/
 │       ├── swarm.gd              # Alle lebenden Figuren als Schwarm
 │       ├── swarm_model.gd        # Reine Abstandsberechnung (testbar)
+│       ├── pickup.gd             # Gemeinsame Basis zum Einsammeln
 │       ├── clone_pickup.gd       # Platzhalter zum Einsammeln von Klonen
+│       ├── power_up_pickup.gd    # Platzhalter für Power-ups
+│       ├── power_up_state.gd     # Reine Größen- und Tempostufen (testbar)
 │       ├── player_controller.gd  # Spielfigur: Eingabe & Platzhaltergrafik
 │       ├── flight_model.gd       # Reine Flugphysik (testbar)
 │       ├── flight_settings.gd    # Einstellbare Flugwerte
@@ -74,7 +78,8 @@ GoodLand/
 │   ├── run_tests.gd              # Headless-SceneTree-Testrunner
 │   ├── test_game_state.gd        # Unit-Tests für GameState
 │   ├── test_flight.gd            # Unit-Tests für Flug & Kamera
-│   └── test_swarm.gd             # Unit-Tests für den Schwarm
+│   ├── test_swarm.gd             # Unit-Tests für den Schwarm
+│   └── test_power_ups.gd         # Unit-Tests für Power-ups
 ├── docs/
 │   └── PLAN.md                   # Projektplan in vier Schritten
 ├── .editorconfig                 # Einrückungs- und Zeilenendungs-Standards

@@ -28,8 +28,8 @@ func _ready() -> void:
 	GameManager.score_changed.connect(_on_score_changed)
 	GameManager.pause_toggled.connect(_on_pause_toggled)
 	ScreenModeController.screen_mode_changed.connect(_on_screen_mode_changed)
-	for pickup: ClonePickup in _pickups.get_children():
-		pickup.collected.connect(_on_pickup_collected)
+	for pickup: Pickup in _pickups.get_children():
+		pickup.collected.connect(_on_pickup_collected.bind(pickup))
 	_swarm.reset_to(_start.position)
 	GameManager.reset_score()
 	_set_phase(GameState.Phase.READY)
@@ -53,7 +53,7 @@ func _physics_process(delta: float) -> void:
 		return
 
 	var lead_x: float = _swarm.get_lead_x()
-	_camera.position.x = GameState.compute_scroll_x(_camera.position.x, lead_x, scroll_speed, max_lead, delta)
+	_camera.position.x = GameState.compute_scroll_x(_camera.position.x, lead_x, scroll_speed * _swarm.power_ups.get_tempo_scale(), max_lead, delta)
 
 	var distance: int = int((lead_x - _start.position.x) / PIXELS_PER_METER)
 	GameManager.add_score(distance - GameManager.state.score)
@@ -68,7 +68,7 @@ func _physics_process(delta: float) -> void:
 
 func _start_run() -> void:
 	_swarm.reset_to(_start.position)
-	for pickup: ClonePickup in _pickups.get_children():
+	for pickup: Pickup in _pickups.get_children():
 		pickup.reset()
 	_camera.position = _camera_start
 	_camera.reset_physics_interpolation()
@@ -88,9 +88,12 @@ func _set_phase(phase: GameState.Phase) -> void:
 	_update_hud()
 
 
-func _on_pickup_collected(clone_count: int, collector: PlayerController) -> void:
-	# Bodies must not be added while the physics server reports collisions.
-	_swarm.spawn.call_deferred(clone_count, collector.position, collector.velocity)
+func _on_pickup_collected(collector: PlayerController, pickup: Pickup) -> void:
+	if pickup is ClonePickup:
+		# Bodies must not be added while the physics server reports collisions.
+		_swarm.spawn.call_deferred((pickup as ClonePickup).clone_count, collector.position, collector.velocity)
+	elif pickup is PowerUpPickup:
+		_swarm.power_ups.apply((pickup as PowerUpPickup).type)
 
 
 func _on_score_changed(_new_score: int) -> void:

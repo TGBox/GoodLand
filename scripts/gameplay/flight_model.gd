@@ -4,6 +4,8 @@ extends RefCounted
 ## Pure one-button flight math: hold to flap and rise, release to fall.
 
 var settings: FlightSettings
+## Scales all forward motion. The vertical feel stays the same.
+var tempo_scale: float = 1.0
 var _time_to_next_flap: float = 0.0
 
 
@@ -32,5 +34,5 @@ func step(velocity: Vector2, is_flying: bool, is_grounded: bool, delta: float) -
 		target_speed = settings.flying_speed
 	elif is_grounded:
 		target_speed = settings.ground_speed
-	next.x = move_toward(next.x, target_speed, settings.forward_acceleration * delta)
+	next.x = move_toward(next.x, target_speed * tempo_scale, settings.forward_acceleration * tempo_scale * delta)
 	return next
