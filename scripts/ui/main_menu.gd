@@ -31,6 +31,7 @@ func _ready() -> void:
 	_settings_panel.closed.connect(_show_page.bind(_home_page))
 	_reset_button.pressed.connect(_on_reset_pressed)
 	_reset_dialog.confirmed.connect(_on_reset_confirmed)
+	GameManager.difficulty_changed.connect(_refresh)
 	_refresh()
 	_show_page(_home_page)
 
@@ -78,7 +79,7 @@ func _create_level_button(index: int) -> Button:
 	button.pressed.connect(GameManager.start_level.bind(index))
 	var stars: StarRow = StarRow.new()
 	stars.star_size = 11.0
-	stars.count = info.get_stars(GameManager.save.get_best(info.id))
+	stars.count = info.get_stars(GameManager.save.get_best(info.id, GameManager.get_difficulty().id))
 	stars.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	stars.visible = not button.disabled
 	button.add_child(stars)

@@ -42,7 +42,12 @@ func _ready() -> void:
 	_swarm.flyer_lost.connect(_on_flyer_lost)
 	_swarm.flyer_rescued.connect(_on_flyer_rescued)
 	AudioManager.play_music(info.world)
+	Engine.time_scale = GameManager.get_difficulty().speed
 	restart_level()
+
+
+func _exit_tree() -> void:
+	Engine.time_scale = 1.0
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -173,7 +178,8 @@ func _spawn_clones(count: int, at_position: Vector2, start_velocity: Vector2) ->
 
 func _on_checkpoint_reached(index: int) -> void:
 	var power_ups: PowerUpState = _swarm.power_ups
-	if _state.reach_checkpoint(index, _swarm.get_count(), power_ups.size_level, power_ups.tempo_level):
+	var returning_count: int = GameManager.get_difficulty().get_checkpoint_count(_swarm.get_count())
+	if _state.reach_checkpoint(index, returning_count, power_ups.size_level, power_ups.tempo_level):
 		AudioManager.play(&"checkpoint")
 		_hud.show_notice("Checkpoint erreicht")
 

@@ -3,6 +3,7 @@ extends Node
 ## Global services: current level, progress, pause state and scene changes with a fade.
 
 signal pause_toggled(paused: bool)
+signal difficulty_changed
 
 const SAVE_PATH: String = "user://save.cfg"
 const MENU_SCENE: String = "res://scenes/main_menu.tscn"
@@ -12,6 +13,7 @@ const FADE_TIME: float = 0.25
 var state: GameState = GameState.new()
 var save: SaveData = SaveData.new()
 var levels: Array[LevelInfo] = LevelCatalog.create_levels()
+var difficulties: Array[Difficulty] = Difficulty.create_all()
 var level_index: int = 0
 ## Turned off by automated runs, so they never touch the player's own save file.
 var is_saving_enabled: bool = true
@@ -31,6 +33,23 @@ func _ready() -> void:
 
 func get_level() -> LevelInfo:
 	return levels[level_index]
+
+
+## Falls back to the default if the save names an unknown difficulty.
+func get_difficulty() -> Difficulty:
+	var fallback: Difficulty = difficulties[0]
+	for difficulty: Difficulty in difficulties:
+		if difficulty.id == save.difficulty_id:
+			return difficulty
+		if difficulty.id == Difficulty.DEFAULT_ID:
+			fallback = difficulty
+	return fallback
+
+
+func select_next_difficulty() -> void:
+	save.difficulty_id = difficulties[(difficulties.find(get_difficulty()) + 1) % difficulties.size()].id
+	write_save()
+	difficulty_changed.emit()
 
 
 func has_next_level() -> bool:
@@ -69,7 +88,7 @@ func set_paused(paused: bool) -> void:
 
 ## Stores the result of the current level. Returns true for a new best.
 func record_result(rescued: int) -> bool:
-	var is_new_best: bool = save.record_result(get_level().id, rescued)
+	var is_new_best: bool = save.record_result(get_level().id, get_difficulty().id, rescued)
 	write_save()
 	return is_new_best
 
