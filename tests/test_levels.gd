@@ -48,6 +48,20 @@ func test_power_ups_can_be_avoided() -> bool:
 	return true
 
 
+## The switch must come early enough to react, and the gate must already be in view by then.
+func test_switches_leave_time_to_react() -> bool:
+	for info: LevelInfo in LevelCatalog.create_levels():
+		var level: Level = (load(info.get_scene_path()) as PackedScene).instantiate() as Level
+		var is_fair: bool = true
+		for gate: Node in level.find_children("Gate*", "", true, false):
+			var distance: float = -(gate as SwitchGate).switch_offset.x
+			is_fair = is_fair and distance >= 350.0 and distance <= 700.0
+		level.free()
+		if not _assert_true(is_fair, "A switch is too close to or too far from its gate: %s" % info.id):
+			return false
+	return true
+
+
 ## A gate is closed again after a restart, so the way back in must lie before its switch.
 func test_no_checkpoint_between_switch_and_gate() -> bool:
 	for info: LevelInfo in LevelCatalog.create_levels():

@@ -263,7 +263,7 @@ position = Vector2(3150, 280)
 script = ExtResource("gate")
 size = Vector2(56, 500)
 travel = Vector2(0, -460)
-switch_offset = Vector2(-500, -100)
+switch_offset = Vector2(-370, 20)
 
 [node name="Saw1" type="Area2D" parent="Obstacles"]
 position = Vector2(4250, 470)
@@ -296,7 +296,7 @@ position = Vector2(7500, 345)
 script = ExtResource("gate")
 size = Vector2(56, 630)
 travel = Vector2(0, -590)
-switch_offset = Vector2(-550, 155)
+switch_offset = Vector2(-400, 0)
 
 [node name="Gate5" type="Node2D" parent="Obstacles"]
 position = Vector2(8650, 250)
