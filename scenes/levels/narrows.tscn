@@ -216,9 +216,9 @@ polygon = PackedVector2Array(12570, -100, 13500, -100, 13500, 900, 12570, 900)
 [node name="Obstacles" type="Node2D" parent="."]
 
 [node name="Saw1" type="Area2D" parent="Obstacles"]
-position = Vector2(1870, 250)
+position = Vector2(1870, 312)
 script = ExtResource("saw")
-radius = 40
+radius = 36
 travel = Vector2(0, 0)
 period = 3
 phase = 0
