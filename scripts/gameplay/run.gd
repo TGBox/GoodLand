@@ -96,6 +96,7 @@ func _update_checkpoints() -> void:
 	for checkpoint: Checkpoint in _level.get_checkpoints():
 		if not checkpoint.is_reached and _swarm.get_lead_x() >= checkpoint.position.x:
 			checkpoint.is_reached = true
+			AudioManager.play(&"checkpoint")
 			_snapshot = RunSnapshot.capture(checkpoint.position, _swarm.get_count(), _swarm.power_ups, _level.get_pickups())
 
 
@@ -103,10 +104,15 @@ func _set_phase(phase: GameState.Phase) -> void:
 	GameManager.state.phase = phase
 	_time_since_end = 0.0
 	_swarm.is_active = phase == GameState.Phase.RUNNING
+	if phase == GameState.Phase.FINISHED:
+		AudioManager.play(&"finished")
+	elif phase == GameState.Phase.FAILED:
+		AudioManager.play(&"failed")
 	_update_hud()
 
 
 func _on_pickup_collected(collector: PlayerController, pickup: Pickup) -> void:
+	AudioManager.play(&"collect" if pickup is ClonePickup else &"power_up")
 	if pickup is ClonePickup:
 		# Bodies must not be added while the physics server reports collisions.
 		_swarm.spawn.call_deferred((pickup as ClonePickup).clone_count, collector.position, collector.velocity)
@@ -117,12 +123,14 @@ func _on_pickup_collected(collector: PlayerController, pickup: Pickup) -> void:
 
 
 func _on_flyer_rescued(at_position: Vector2) -> void:
+	AudioManager.play(&"rescued", randf_range(0.95, 1.1))
 	add_child(Burst.create(at_position, Goal.COLOR, 14))
 
 
 func _on_flyer_lost(at_position: Vector2) -> void:
 	add_child(Burst.create(at_position, PlayerController.BODY_COLOR, 24))
 	_camera.shake(0.7)
+	AudioManager.play(&"lost", randf_range(0.9, 1.2))
 	_update_hud()
 
 

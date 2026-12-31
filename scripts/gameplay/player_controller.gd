@@ -60,6 +60,8 @@ func _physics_process(delta: float) -> void:
 	_flight.tempo_scale = tempo_scale
 	velocity = _flight.step(velocity + wind * delta, Input.is_action_pressed("fly"), is_on_floor(), delta)
 	wind = Vector2.ZERO
+	if _flight.has_flapped:
+		AudioManager.play(&"flap", randf_range(0.9, 1.15))
 	move_and_slide()
 	# Moved separately so the push never changes the flight velocity.
 	if not separation.is_zero_approx():
