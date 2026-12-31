@@ -7,6 +7,9 @@ signal flyer_lost(at_position: Vector2)
 signal flyer_rescued(at_position: Vector2)
 
 const RESCUE_TIME: float = 0.35
+const FLYER_LAYER: int = 2
+## Distance between flyers that enter one after another.
+const ENTRY_SPACING: float = 45.0
 
 @export var player_scene: PackedScene
 ## Distance below which clones of normal size push each other apart.
@@ -23,7 +26,11 @@ var is_active: bool = false:
 
 var power_ups: PowerUpState = PowerUpState.new()
 
+## True while the flyers glide in from the left. They cannot be steered or hurt until they arrive.
+var is_entering: bool = false
+
 var _players: Array[PlayerController] = []
+var _entry_tween: Tween
 
 
 func _physics_process(_delta: float) -> void:
@@ -40,6 +47,9 @@ func _physics_process(_delta: float) -> void:
 
 ## Removes everyone and starts over with the given number of flyers and power-up levels.
 func reset_to(start_position: Vector2, count: int = 1, size_level: int = 0, tempo_level: int = 0) -> void:
+	if _entry_tween != null:
+		_entry_tween.kill()
+	is_entering = false
 	for player: PlayerController in _players:
 		player.queue_free()
 	_players.clear()
@@ -47,6 +57,28 @@ func reset_to(start_position: Vector2, count: int = 1, size_level: int = 0, temp
 	power_ups.size_level = size_level
 	power_ups.tempo_level = tempo_level
 	spawn(count, start_position, Vector2.ZERO)
+
+
+## Lets the waiting flyers glide from outside the view to their places and then starts the flight.
+func enter_from(left_x: float, seconds: float) -> void:
+	is_entering = true
+	visible = true
+	_entry_tween = create_tween().set_parallel().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	for i: int in _players.size():
+		var player: PlayerController = _players[i]
+		var target: Vector2 = player.position
+		player.collision_layer = 0
+		player.position = Vector2(left_x - ENTRY_SPACING * i, target.y)
+		player.reset_physics_interpolation()
+		_entry_tween.tween_property(player, "position", target, seconds).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	_entry_tween.chain().tween_callback(_finish_entry)
+
+
+func _finish_entry() -> void:
+	for player: PlayerController in _players:
+		player.collision_layer = FLYER_LAYER
+	is_entering = false
+	is_active = true
 
 
 ## Adds flyers on one spot that is known to be free. Separation then spreads them out.

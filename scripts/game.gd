@@ -10,6 +10,9 @@ const SPAWN_OFFSET: float = 240.0
 ## How far the camera centre stops before the exit.
 const EXIT_OFFSET: float = 330.0
 const RESPAWN_DELAY: float = 1.0
+## Seconds the swarm takes to glide into the level after the first press.
+const ENTRY_TIME: float = 0.55
+const ENTRY_MARGIN: float = 60.0
 const RESULT_DELAY: float = 0.8
 ## Time for stragglers after the first rescue.
 const STRAGGLER_TIME: float = 6.0
@@ -104,6 +107,8 @@ func _follow_with_light(delta: float) -> void:
 
 
 func _update_run(delta: float) -> void:
+	if _swarm.is_entering:
+		return
 	if _state.rescued > 0:
 		_time_since_rescue += delta
 		if _time_since_rescue >= STRAGGLER_TIME:
@@ -151,6 +156,8 @@ func _load_level() -> void:
 
 	var spawn_position: Vector2 = level.get_spawn_position(_state.checkpoint_index)
 	_swarm.reset_to(spawn_position, _state.checkpoint_count, _state.checkpoint_size_level, _state.checkpoint_tempo_level)
+	# The level waits empty. The swarm only flies in with the first press.
+	_swarm.visible = false
 	_camera.position = Vector2(spawn_position.x + SPAWN_OFFSET, get_viewport_rect().size.y / 2.0)
 	_camera.reset_physics_interpolation()
 	_time_since_rescue = 0.0
@@ -161,7 +168,9 @@ func _load_level() -> void:
 func _set_phase(phase: GameState.Phase) -> void:
 	_state.phase = phase
 	_time_in_phase = 0.0
-	_swarm.is_active = phase == GameState.Phase.RUNNING
+	_swarm.is_active = false
+	if phase == GameState.Phase.RUNNING:
+		_swarm.enter_from(_camera.position.x - get_viewport_rect().size.x / 2.0 - ENTRY_MARGIN, ENTRY_TIME)
 	_hud.show_phase(phase, GameManager.get_level(), GameManager.level_index + 1, _state.checkpoint_index >= 0)
 	_update_counts()
 	phase_changed.emit(phase)
