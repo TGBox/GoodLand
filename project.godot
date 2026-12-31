@@ -15,7 +15,7 @@ config/description="A Godot adaptation of the mobile game Badland."
 config/version="0.2.0"
 run/main_scene="res://scenes/main.tscn"
 config/features=PackedStringArray("4.4", "Forward Plus")
-config/icon="res://assets/GoodLand.png"
+config/icon="res://icon.svg"
 
 [autoload]
 
