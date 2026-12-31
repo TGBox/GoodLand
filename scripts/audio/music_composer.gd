@@ -10,10 +10,10 @@ const BAR_COUNT: int = 16
 const STEPS_PER_BAR: int = 16
 
 ## Speed, root pitch, chord roots per bar and scale of each world.
-const TEMPOS: Array[float] = [112.0, 120.0, 126.0]
-const ROOTS: Array[float] = [55.0, 49.0, 51.91]
-const CHORD_ROOTS: Array[Array] = [[0, 0, -4, -2], [0, 3, -4, -2], [0, 1, 0, -2]]
-const SCALES: Array[Array] = [[0, 3, 5, 7, 10], [0, 2, 3, 7, 10], [0, 1, 5, 7, 8]]
+const TEMPOS: Array[float] = [112.0, 120.0, 126.0, 116.0]
+const ROOTS: Array[float] = [55.0, 49.0, 51.91, 46.25]
+const CHORD_ROOTS: Array[Array] = [[0, 0, -4, -2], [0, 3, -4, -2], [0, 1, 0, -2], [0, 5, 3, -2]]
+const SCALES: Array[Array] = [[0, 3, 5, 7, 10], [0, 2, 3, 7, 10], [0, 1, 5, 7, 8], [0, 3, 5, 7, 10]]
 
 ## Sixteenth steps of one bar. A digit is a volume, a dot is silence.
 const KICK: String = "9.....7.9..5...."
@@ -26,6 +26,7 @@ const MELODIES: Array[Array] = [
 	["0..2..3...2.4...", "3..2..0.........", "0..2..3...4.5...", "4..3..2...0....."],
 	["4.2...0.2...3...", "4.2...5...4.....", "3.2...0.2...3...", "2.0...-........."],
 	["0.0.1...0.0.3...", "0.0.1...4...3...", "0.0.1...0.0.3...", "5...4.3.1......."],
+	["0...4...3.2.0...", "2...4...5.......", "0...4...3.2.0...", "5.4.3.2.0......."],
 ]
 
 var _samples: PackedFloat32Array = PackedFloat32Array()
