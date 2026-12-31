@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=12 format=3]
 
 [ext_resource type="Script" path="res://scripts/game.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/gameplay/swarm.gd" id="2"]
@@ -8,9 +8,13 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="6"]
 [ext_resource type="PackedScene" path="res://scenes/ui/result_screen.tscn" id="7"]
 [ext_resource type="Shader" path="res://assets/materials/vignette.gdshader" id="8"]
+[ext_resource type="Shader" path="res://assets/materials/darkness.gdshader" id="9"]
 
 [sub_resource type="ShaderMaterial" id="vignette"]
 shader = ExtResource("8")
+
+[sub_resource type="ShaderMaterial" id="darkness"]
+shader = ExtResource("9")
 
 [node name="Game" type="Node2D"]
 script = ExtResource("1")
@@ -28,6 +32,15 @@ position = Vector2(640, 360)
 process_callback = 0
 
 [node name="Vignette" type="CanvasLayer" parent="."]
+
+[node name="Darkness" type="ColorRect" parent="Vignette"]
+unique_name_in_owner = true
+visible = false
+material = SubResource("darkness")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
 
 [node name="Shade" type="ColorRect" parent="Vignette"]
 material = SubResource("vignette")

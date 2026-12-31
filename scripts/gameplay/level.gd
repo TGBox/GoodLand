@@ -7,6 +7,9 @@ signal pickup_collected(pickup: Pickup, collector: PlayerController)
 signal checkpoint_reached(index: int)
 signal flyer_entered_exit(flyer: PlayerController)
 
+## Dark levels only show what is close to the swarm.
+@export var is_dark: bool = false
+
 @onready var _start: Marker2D = $Start
 @onready var _exit: LevelExit = $Exit
 @onready var _pickups: Node2D = $Pickups
