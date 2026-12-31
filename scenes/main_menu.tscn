@@ -101,6 +101,21 @@ unique_name_in_owner = true
 visible = false
 layout_mode = 2
 
+[node name="DevLabel" type="Label" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -44.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.03, 0.04, 0.06, 1)
+text = "Entwicklermodus: alle Level offen"
+horizontal_alignment = 1
+
 [node name="ResetDialog" type="ConfirmationDialog" parent="."]
 unique_name_in_owner = true
 title = "Fortschritt löschen"

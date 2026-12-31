@@ -6,8 +6,11 @@ extends Control
 const SKY_TOP: Color = Color(0.16, 0.36, 0.42)
 const SKY_BOTTOM: Color = Color(0.95, 0.75, 0.5)
 const DRIFT_SPEED: float = 60.0
+## Typing this word anywhere in the menu switches the developer mode on or off.
+const DEV_MODE_CODE: String = "goodland"
 
 var _drift: float = 0.0
+var _cheat: CheatCode = CheatCode.new(DEV_MODE_CODE)
 
 @onready var _backdrop: Backdrop = $Backdrop
 @onready var _home_page: Control = %HomePage
@@ -16,6 +19,7 @@ var _drift: float = 0.0
 @onready var _level_grid: GridContainer = %LevelGrid
 @onready var _play_button: Button = %PlayButton
 @onready var _reset_button: Button = %ResetButton
+@onready var _dev_label: Label = %DevLabel
 @onready var _reset_dialog: ConfirmationDialog = %ResetDialog
 
 
@@ -32,6 +36,7 @@ func _ready() -> void:
 	_reset_button.pressed.connect(_on_reset_pressed)
 	_reset_dialog.confirmed.connect(_on_reset_confirmed)
 	GameManager.difficulty_changed.connect(_refresh)
+	GameManager.dev_mode_changed.connect(_refresh)
 	_refresh()
 	_show_page(_home_page)
 
@@ -39,6 +44,14 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	_drift += DRIFT_SPEED * delta
 	_backdrop.scroll_to(_drift)
+
+
+## Reads along without taking the keys away from the buttons.
+func _input(event: InputEvent) -> void:
+	var key: InputEventKey = event as InputEventKey
+	if key != null and key.pressed and not key.echo and key.unicode > 0 and _cheat.feed(String.chr(key.unicode)):
+		GameManager.toggle_dev_mode()
+		AudioManager.play(&"checkpoint")
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -63,6 +76,7 @@ func _refresh() -> void:
 	var has_progress: bool = GameManager.save.is_finished(GameManager.levels[0].id)
 	_play_button.text = "Weiter spielen" if has_progress else "Spielen"
 	_reset_button.disabled = not has_progress
+	_dev_label.visible = GameManager.save.is_dev_mode
 	for child: Node in _level_grid.get_children():
 		_level_grid.remove_child(child)
 		child.queue_free()
