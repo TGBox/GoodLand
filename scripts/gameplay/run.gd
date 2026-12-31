@@ -11,14 +11,17 @@ const CAMERA_LEAD: float = 240.0
 @export var max_lead: float = 160.0
 
 var _time_since_end: float = 0.0
+var _attempts: int = 0
 var _snapshot: RunSnapshot
 var _level: Level
 
 @onready var _swarm: Swarm = $Swarm
 @onready var _camera: ShakeCamera = $Camera2D
 @onready var _background: Background = $Background
-@onready var _status_label: Label = $HUD/MarginContainer/StatusLabel
+@onready var _status_label: Label = $HUD/StatusLabel
 @onready var _message_label: Label = $HUD/MessageLabel
+@onready var _result_panel: ResultPanel = $HUD/ResultPanel
+@onready var _pause_menu: PauseMenu = $HUD/PauseMenu
 
 
 func _ready() -> void:
@@ -28,7 +31,10 @@ func _ready() -> void:
 	move_child(_level, _swarm.get_index())
 	_background.setup(_level.sky_top, _level.sky_bottom)
 	GameManager.score_changed.connect(_on_score_changed)
-	GameManager.pause_toggled.connect(_on_pause_toggled)
+	_pause_menu.checkpoint_requested.connect(_start_run)
+	_pause_menu.restart_requested.connect(_on_restart_requested)
+	_result_panel.retry_requested.connect(_on_restart_requested)
+	($HUD/PauseButton as Button).pressed.connect(_pause_menu.open)
 	for pickup: Pickup in _level.get_pickups():
 		pickup.collected.connect(_on_pickup_collected.bind(pickup))
 	_swarm.flyer_lost.connect(_on_flyer_lost)
@@ -38,7 +44,7 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("restart"):
+	if event.is_action_pressed("restart") and GameManager.state.phase != GameState.Phase.FINISHED:
 		_start_run()
 	elif event.is_action_pressed("fly"):
 		match GameManager.state.phase:
@@ -46,10 +52,6 @@ func _unhandled_input(event: InputEvent) -> void:
 				_start_run()
 			GameState.Phase.FAILED:
 				if _time_since_end >= RESTART_DELAY:
-					_start_run()
-			GameState.Phase.FINISHED:
-				if _time_since_end >= RESTART_DELAY:
-					_restart_level()
 					_start_run()
 
 
@@ -74,11 +76,13 @@ func _physics_process(delta: float) -> void:
 func _restart_level() -> void:
 	for checkpoint: Checkpoint in _level.get_checkpoints():
 		checkpoint.is_reached = false
+	_attempts = 0
 	_snapshot = RunSnapshot.at_start(_level.start.position)
 	_restore_snapshot()
 
 
 func _start_run() -> void:
+	_attempts += 1
 	_restore_snapshot()
 	_set_phase(GameState.Phase.RUNNING)
 
@@ -106,6 +110,8 @@ func _set_phase(phase: GameState.Phase) -> void:
 	_swarm.is_active = phase == GameState.Phase.RUNNING
 	if phase == GameState.Phase.FINISHED:
 		AudioManager.play(&"finished")
+		var stars: int = GameManager.finish_level(GameManager.state.score, _level.star_goals)
+		_result_panel.open(GameManager.state.score, stars, _level.star_goals, _attempts)
 	elif phase == GameState.Phase.FAILED:
 		AudioManager.play(&"failed")
 	_update_hud()
@@ -138,26 +144,20 @@ func _on_score_changed(_new_score: int) -> void:
 	_update_hud()
 
 
-func _on_pause_toggled(_paused: bool) -> void:
-	_update_hud()
+func _on_restart_requested() -> void:
+	_restart_level()
+	_start_run()
 
 
 func _update_hud() -> void:
-	_status_label.text = (
-		"Schwarm: %d | Gerettet: %d\n" % [_swarm.get_count(), GameManager.state.score]
-		+ "Neustart: R | Pause: Esc | Vollbild: F11"
-	)
+	_status_label.text = "Schwarm: %d    Gerettet: %d" % [_swarm.get_count(), GameManager.state.score]
 	_message_label.text = _get_message()
 
 
 func _get_message() -> String:
-	if GameManager.state.is_paused:
-		return "Pausiert\nWeiter mit Esc"
 	match GameManager.state.phase:
 		GameState.Phase.READY:
-			return "Halten zum Fliegen, loslassen zum Fallen\nLeertaste, Maustaste oder Touch"
+			return "%d. %s\n" % [GameManager.level_index + 1, LevelCatalog.TITLES[GameManager.level_index]] + "Halten zum Fliegen, loslassen zum Fallen\nLeertaste, Maustaste oder Touch"
 		GameState.Phase.FAILED:
 			return "Schwarm verloren\nDrücken für einen neuen Versuch"
-		GameState.Phase.FINISHED:
-			return "Geschafft! Gerettet: %d\nDrücken für einen neuen Versuch" % GameManager.state.score
 	return ""

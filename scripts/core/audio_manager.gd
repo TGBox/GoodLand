@@ -29,6 +29,8 @@ func _ready() -> void:
 
 
 func _exit_tree() -> void:
+	for player: AudioStreamPlayer in _voices + [_music_player]:
+		player.stop()
 	if _music_task >= 0:
 		WorkerThreadPool.wait_for_task_completion(_music_task)
 		_music_task = -1

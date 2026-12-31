@@ -23,3 +23,11 @@ func setup(sky_top: Color, sky_bottom: Color) -> void:
 	add_child(ForestLayer.create(0.1, sky_bottom.lerp(sky_top, 0.45).lerp(SHADOW, 0.1), 520.0, 0.8, 3))
 	add_child(ForestLayer.create(0.25, haze.lerp(SHADOW, 0.22), 590.0, 1.15, 7))
 	add_child(ForestLayer.create(0.5, haze.lerp(SHADOW, 0.45), 660.0, 1.6, 12))
+
+
+## Lets the forest pass by without a moving camera, for the main menu.
+func drift(speed: float) -> void:
+	for child: Node in get_children():
+		if child is ForestLayer:
+			var layer: ForestLayer = child as ForestLayer
+			layer.autoscroll = Vector2(speed * layer.scroll_scale.x * 2.0, 0.0)
