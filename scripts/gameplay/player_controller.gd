@@ -88,7 +88,12 @@ func _handle_collisions(incoming: Vector2) -> void:
 		var collision: KinematicCollision2D = get_slide_collision(i)
 		_is_grounded = _is_grounded or collision.get_normal().y < GROUND_NORMAL_Y
 		_squash.hit(collision.get_normal(), -incoming.dot(collision.get_normal()))
-		velocity = _flight.bounce(velocity, incoming, collision.get_normal())
+		var cap: BounceCap = collision.get_collider() as BounceCap
+		if cap != null:
+			velocity = cap.launch(velocity, collision.get_normal())
+			AudioManager.play(&"bounce")
+		else:
+			velocity = _flight.bounce(velocity, incoming, collision.get_normal())
 		var body: RigidBody2D = collision.get_collider() as RigidBody2D
 		if body != null:
 			body.apply_impulse(-collision.get_normal() * PUSH_IMPULSE * size_scale, collision.get_position() - body.global_position)

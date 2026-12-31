@@ -98,6 +98,7 @@ func _create_effects() -> void:
 	_effects[&"checkpoint"] = SoundSynth.create_chime([440.0, 659.25], 0.12, 0.28)
 	_effects[&"rescued"] = SoundSynth.create_tone(200.0, 310.0, 0.2, 0.2)
 	_effects[&"finished"] = SoundSynth.create_chime([196.0, 261.63, 329.63, 392.0], 0.13, 0.24)
+	_effects[&"bounce"] = SoundSynth.create_tone(120.0, 260.0, 0.18, 0.26)
 	_effects[&"click"] = SoundSynth.create_tone(480.0, 380.0, 0.07, 0.25)
 
 
