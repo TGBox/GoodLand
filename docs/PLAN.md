@@ -24,7 +24,7 @@ GoodLand ist eine Adaption des Mobile Games BADLAND. Zielplattform ist zuerst Wi
 
 ## Schritt 4: Ausbau und Release (in Arbeit)
 
-- Menü, Speicherstand, Einstellungen und 14 Level in vier Welten (umgesetzt).
+- Menü, Speicherstand, Einstellungen und 20 Level in fünf Welten (umgesetzt).
 - Vier Schwierigkeitsstufen (umgesetzt).
 - Erste Rückmeldung aus dem Probespielen zu Flug, Musik, Klängen und Engstellen (umgesetzt).
 - Offen: erneutes Probespielen, Feinschliff der Schwierigkeit, Windows-Export und Release.

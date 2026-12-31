@@ -73,9 +73,9 @@ func _refresh() -> void:
 func _create_level_button(index: int) -> Button:
 	var info: LevelInfo = GameManager.levels[index]
 	var button: Button = Button.new()
-	button.custom_minimum_size = Vector2(222.0, 130.0)
+	button.custom_minimum_size = Vector2(222.0, 104.0)
 	button.disabled = not GameManager.is_unlocked(index)
-	button.text = "%d\n%s\n" % [index + 1, info.title]
+	button.text = "%d. %s\n" % [index + 1, info.title]
 	button.pressed.connect(GameManager.start_level.bind(index))
 	var stars: StarRow = StarRow.new()
 	stars.star_size = 11.0
@@ -83,7 +83,7 @@ func _create_level_button(index: int) -> Button:
 	stars.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	stars.visible = not button.disabled
 	button.add_child(stars)
-	stars.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM, Control.PRESET_MODE_MINSIZE, 12)
+	stars.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM, Control.PRESET_MODE_MINSIZE, 8)
 	return button
 
 
