@@ -261,16 +261,12 @@ position = Vector2(720, 340)
 clone_count = 3
 
 [node name="PowerUp1" parent="Pickups" instance=ExtResource("power")]
-position = Vector2(960, 180)
+position = Vector2(960, 205)
 type = 1
 
 [node name="PowerUp2" parent="Pickups" instance=ExtResource("power")]
-position = Vector2(960, 335)
-type = 1
-
-[node name="PowerUp3" parent="Pickups" instance=ExtResource("power")]
-position = Vector2(960, 490)
-type = 1
+position = Vector2(960, 485)
+type = 0
 
 [node name="Clones2" parent="Pickups" instance=ExtResource("pod")]
 position = Vector2(2420, 340)
@@ -288,8 +284,8 @@ clone_count = 2
 position = Vector2(9310, 340)
 clone_count = 2
 
-[node name="PowerUp4" parent="Pickups" instance=ExtResource("power")]
-position = Vector2(10850, 340)
+[node name="PowerUp3" parent="Pickups" instance=ExtResource("power")]
+position = Vector2(10850, 480)
 type = 0
 
 [node name="Clones6" parent="Pickups" instance=ExtResource("pod")]
