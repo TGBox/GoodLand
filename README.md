@@ -8,7 +8,7 @@ A Godot adaptation of the mobile game Badland.
 
 ## 🎮 Projektübersicht
 
-Halte eine Taste, um zu fliegen, und bring möglichst viele Klone deines Schwarms durch 14 Level ins Ziel. Je mehr ankommen, desto mehr Sterne gibt es.
+Halte eine Taste, um zu fliegen, und bring möglichst viele Klone deines Schwarms durch 20 Level ins Ziel. Je mehr ankommen, desto mehr Sterne gibt es.
 
 - **Engine:** Godot 4.8 (`config_version=5`)
 - **Skriptsprache:** GDScript (statisch typisiert)
@@ -61,6 +61,7 @@ Im Hauptmenü und in der Levelauswahl wählbar. Das ganze Spiel läuft schneller
 
 ### Spielelemente
 
+- **Flammen** kündigen sich durch Glühen an und schlagen im festen Takt aus dem Schlot.
 - **Pilze** schleudern den Schwarm weg.
 - **Tore** öffnen sich, sobald eine Figur den Schalter davor berührt.
 - **Enge Wege** sind für große Figuren zu schmal.
@@ -82,7 +83,7 @@ GoodLand/
 ├── scenes/
 │   ├── main_menu.tscn            # Startszene: Menü und Levelauswahl
 │   ├── game.tscn                 # Spielablauf für jedes Level
-│   ├── levels/                   # 14 Level, im Editor bearbeitbar
+│   ├── levels/                   # 20 Level, im Editor bearbeitbar
 │   ├── ui/                       # HUD, Pause, Ergebnis, Einstellungen, Theme
 │   ├── backdrop.tscn             # Himmel und Parallax-Hügel
 │   ├── player.tscn               # Eine Spielfigur (auch jeder Klon)
