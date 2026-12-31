@@ -239,22 +239,16 @@ polygon = PackedVector2Array(5380, 290, 5465, 245.81, 5550, 254.83, 5635, 251.52
 [node name="Obstacles" type="Node2D" parent="."]
 
 [node name="Cap1" type="StaticBody2D" parent="Obstacles"]
-position = Vector2(1080, 635)
-script = ExtResource("cap")
-radius = 90.0
-launch_speed = 620.0
-
-[node name="Cap2" type="StaticBody2D" parent="Obstacles"]
 position = Vector2(1740, 600)
 script = ExtResource("cap")
 radius = 85.0
-launch_speed = 620.0
+launch_speed = 520.0
 
-[node name="Cap3" type="StaticBody2D" parent="Obstacles"]
+[node name="Cap2" type="StaticBody2D" parent="Obstacles"]
 position = Vector2(2100, 600)
 script = ExtResource("cap")
 radius = 85.0
-launch_speed = 620.0
+launch_speed = 520.0
 
 [node name="Spikes1" type="Area2D" parent="Obstacles"]
 position = Vector2(2750, 630)
@@ -262,35 +256,29 @@ script = ExtResource("spikes")
 width = 240.0
 height = 38.0
 
+[node name="Cap3" type="StaticBody2D" parent="Obstacles"]
+position = Vector2(4920, 610)
+script = ExtResource("cap")
+radius = 80.0
+launch_speed = 520.0
+
 [node name="Cap4" type="StaticBody2D" parent="Obstacles"]
-position = Vector2(3500, 635)
+position = Vector2(5250, 560)
 script = ExtResource("cap")
 radius = 80.0
 launch_speed = 520.0
 
 [node name="Cap5" type="StaticBody2D" parent="Obstacles"]
-position = Vector2(4920, 610)
-script = ExtResource("cap")
-radius = 80.0
-launch_speed = 620.0
-
-[node name="Cap6" type="StaticBody2D" parent="Obstacles"]
-position = Vector2(5250, 560)
-script = ExtResource("cap")
-radius = 80.0
-launch_speed = 620.0
-
-[node name="Cap7" type="StaticBody2D" parent="Obstacles"]
 position = Vector2(5560, 610)
 script = ExtResource("cap")
 radius = 80.0
-launch_speed = 620.0
+launch_speed = 520.0
 
-[node name="Cap8" type="StaticBody2D" parent="Obstacles"]
+[node name="Cap6" type="StaticBody2D" parent="Obstacles"]
 position = Vector2(5880, 600)
 script = ExtResource("cap")
 radius = 80.0
-launch_speed = 620.0
+launch_speed = 520.0
 
 [node name="Spikes2" type="Area2D" parent="Obstacles"]
 position = Vector2(6500, 630)
@@ -305,12 +293,6 @@ script = ExtResource("spikes")
 width = 220.0
 height = 38.0
 
-[node name="Cap9" type="StaticBody2D" parent="Obstacles"]
-position = Vector2(7400, 435)
-script = ExtResource("cap")
-radius = 90.0
-launch_speed = 480.0
-
 [node name="Saw1" type="Area2D" parent="Obstacles"]
 position = Vector2(8800, 300)
 script = ExtResource("saw")
@@ -318,17 +300,17 @@ radius = 48.0
 travel = Vector2(0, -150)
 period = 2.6
 
-[node name="Cap10" type="StaticBody2D" parent="Obstacles"]
+[node name="Cap7" type="StaticBody2D" parent="Obstacles"]
 position = Vector2(8720, 600)
 script = ExtResource("cap")
 radius = 85.0
-launch_speed = 620.0
+launch_speed = 520.0
 
-[node name="Cap11" type="StaticBody2D" parent="Obstacles"]
+[node name="Cap8" type="StaticBody2D" parent="Obstacles"]
 position = Vector2(9250, 600)
 script = ExtResource("cap")
 radius = 85.0
-launch_speed = 620.0
+launch_speed = 520.0
 
 [node name="Saw2" type="Area2D" parent="Obstacles"]
 position = Vector2(9150, 480)
