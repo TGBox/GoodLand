@@ -3,6 +3,9 @@ extends RefCounted
 
 ## Pure game state and movement math decoupled from Godot scene nodes.
 
+enum Phase { READY, RUNNING, FAILED, FINISHED }
+
+var phase: Phase = Phase.READY
 var score: int = 0
 var is_paused: bool = false
 
@@ -46,3 +49,13 @@ static func clamp_position_2d(position: Vector2, min_bounds: Vector2, max_bounds
 		clampf(position.x, min_bounds.x, max_bounds.x),
 		clampf(position.y, min_bounds.y, max_bounds.y)
 	)
+
+
+## Scrolls right at a constant speed, faster only when the player runs ahead of the lead distance.
+static func compute_scroll_x(current_x: float, player_x: float, scroll_speed: float, max_lead: float, delta: float) -> float:
+	return maxf(current_x + scroll_speed * delta, player_x - max_lead)
+
+
+## True once the player has fully left the view at the left or bottom edge.
+static func is_out_of_view(player_position: Vector2, radius: float, view_left: float, view_bottom: float) -> bool:
+	return player_position.x + radius < view_left or player_position.y - radius > view_bottom

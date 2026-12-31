@@ -1,6 +1,6 @@
 # GoodLand
 
-![Version](https://img.shields.io/badge/version-0.1.0-blue?style=flat)
+![Version](https://img.shields.io/badge/version-0.2.0-blue?style=flat)
 
 A Godot adaptation of the mobile game Badland.
 
@@ -33,7 +33,8 @@ godot --path .
 
 ## 🖥️ Steuerung & Fenster-/Vollbildmodus
 
-- **Bewegung:** `WASD` oder **Pfeiltasten**
+- **Fliegen:** `Leertaste`, `W`, `Pfeil hoch`, linke Maustaste oder Touch halten; loslassen zum Fallen
+- **Neustart:** `R`
 - **Pause:** `Esc`
 - **Vollbild ↔ Fenstermodus:** `F11` oder `Alt + Enter`
 
@@ -51,18 +52,25 @@ GoodLand/
 │   ├── materials/                # Materialien & Shader (.gitkeep)
 │   └── sprites/                  # 2D-Texturen & Sprites (.gitkeep)
 ├── scenes/
-│   └── main.tscn                 # Hauptszene (2D)
+│   ├── main.tscn                 # Hauptszene (2D)
+│   └── test_course.tscn          # Teststrecke aus einfachen Formen
 ├── scripts/
-│   ├── main.gd                   # HUD-Verbindung
+│   ├── main.gd                   # Ablauf eines Versuchs & HUD
 │   ├── core/
 │   │   ├── game_state.gd         # Entkoppelte Spiellogik (RefCounted)
 │   │   ├── game_manager.gd       # Zentrales Autoload (Pause, Punkte)
 │   │   └── screen_mode_controller.gd # F11 / Alt+Enter Vollbild-Toggle
 │   └── gameplay/
-│       └── player_controller.gd  # Spielerbewegung mit Delta-Time
+│       ├── player_controller.gd  # Spielfigur: Eingabe & Platzhaltergrafik
+│       ├── flight_model.gd       # Reine Flugphysik (testbar)
+│       ├── flight_settings.gd    # Einstellbare Flugwerte
+│       └── greybox_block.gd      # Platzhalter-Hindernis
 ├── tests/
 │   ├── run_tests.gd              # Headless-SceneTree-Testrunner
-│   └── test_game_state.gd        # Unit-Tests für GameState
+│   ├── test_game_state.gd        # Unit-Tests für GameState
+│   └── test_flight.gd            # Unit-Tests für Flug & Kamera
+├── docs/
+│   └── PLAN.md                   # Projektplan in vier Schritten
 ├── .editorconfig                 # Einrückungs- und Zeilenendungs-Standards
 ├── .gitattributes                # LF-Zeilenenden & Git-LFS-Regeln
 ├── .gitignore                    # Godot-Ignores (.godot/, builds/, etc.)
