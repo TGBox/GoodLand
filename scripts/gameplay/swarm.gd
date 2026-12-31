@@ -3,10 +3,17 @@ extends Node2D
 
 ## Holds all living flyers. They share one input and count as one player.
 
+signal flyer_lost(at_position: Vector2)
+signal flyer_rescued(at_position: Vector2)
+
+const RESCUE_TIME: float = 0.35
+
 @export var player_scene: PackedScene
 ## Distance below which clones of normal size push each other apart.
 @export var spacing: float = 50.0
 @export var push_speed: float = 160.0
+## Keeps the pairwise separation cheap and the screen readable.
+@export var max_count: int = 40
 
 var is_active: bool = false:
 	set(value):
@@ -31,32 +38,53 @@ func _physics_process(_delta: float) -> void:
 		_apply_power_ups(_players[i])
 
 
-## Removes all clones and starts over with a single flyer.
-func reset_to(start_position: Vector2) -> void:
+## Removes everyone and starts over with the given number of flyers and power-up levels.
+func reset_to(start_position: Vector2, count: int = 1, size_level: int = 0, tempo_level: int = 0) -> void:
 	for player: PlayerController in _players:
 		player.queue_free()
 	_players.clear()
 	power_ups.reset()
-	spawn(1, start_position, Vector2.ZERO)
+	power_ups.size_level = size_level
+	power_ups.tempo_level = tempo_level
+	spawn(count, start_position, Vector2.ZERO)
 
 
 ## Adds flyers on one spot that is known to be free. Separation then spreads them out.
 func spawn(count: int, at_position: Vector2, start_velocity: Vector2) -> void:
-	for i: int in count:
+	for i: int in mini(count, max_count - _players.size()):
 		var player: PlayerController = player_scene.instantiate() as PlayerController
 		add_child(player)
 		_apply_power_ups(player)
 		player.reset_to(at_position, start_velocity)
 		player.is_active = is_active
+		player.died.connect(_lose)
 		_players.append(player)
 
 
 ## Drops every flyer that has left the view at the left or bottom edge.
 func remove_lost(view_left: float, view_bottom: float) -> void:
-	for i: int in range(_players.size() - 1, -1, -1):
-		if GameState.is_out_of_view(_players[i].position, _players[i].radius, view_left, view_bottom):
-			_players[i].queue_free()
-			_players.remove_at(i)
+	for player: PlayerController in _players.duplicate():
+		if GameState.is_out_of_view(player.position, player.radius, view_left, view_bottom):
+			player.die()
+
+
+func lose_all() -> void:
+	for player: PlayerController in _players.duplicate():
+		player.die()
+
+
+## Takes a flyer out of play and lets it glide into the exit.
+func rescue(player: PlayerController, target: Vector2) -> void:
+	if not _players.has(player):
+		return
+	_players.erase(player)
+	player.is_active = false
+	player.set_deferred("collision_layer", 0)
+	var tween: Tween = player.create_tween().set_parallel()
+	tween.tween_property(player, "position", target, RESCUE_TIME)
+	tween.tween_property(player, "scale", Vector2.ONE * 0.1, RESCUE_TIME)
+	tween.chain().tween_callback(player.queue_free)
+	flyer_rescued.emit(target)
 
 
 func get_count() -> int:
@@ -65,10 +93,21 @@ func get_count() -> int:
 
 ## Horizontal position of the foremost flyer. Only valid while the swarm is not empty.
 func get_lead_x() -> float:
-	var lead_x: float = -INF
+	return get_lead_position().x
+
+
+func get_lead_position() -> Vector2:
+	var lead: Vector2 = Vector2(-INF, 0.0)
 	for player: PlayerController in _players:
-		lead_x = maxf(lead_x, player.position.x)
-	return lead_x
+		if player.position.x > lead.x:
+			lead = player.position
+	return lead
+
+
+func _lose(player: PlayerController) -> void:
+	_players.erase(player)
+	player.queue_free()
+	flyer_lost.emit(player.position)
 
 
 func _apply_power_ups(player: PlayerController) -> void:
