@@ -5,6 +5,8 @@ extends Node
 
 const PLAYER_SCENE: PackedScene = preload("res://scenes/player.tscn")
 
+const TIGHT_GAP: float = 74.0
+
 var _failed: int = 0
 
 
@@ -15,6 +17,11 @@ func _ready() -> void:
 	await _check("Stampfer ohne Gegenstück tötet nicht", _create_slammer(false), 60, false)
 	await _check("Ruhender Boden tötet nicht", [_create_floor()], 180, false)
 	await _check_wind()
+	await _check_bounce_cap()
+	await _check_gate()
+	await _check_gap("Kleine Figur passt durch die Engstelle", 0.6, true)
+	await _check_gap("Normale Figur passt durch die Engstelle", 1.0, true)
+	await _check_gap("Große Figur passt nicht durch die Engstelle", 1.6, false)
 	print("Hindernisse: %s" % ("alles in Ordnung" if _failed == 0 else "%d Fehler" % _failed))
 	get_tree().quit(0 if _failed == 0 else 1)
 
@@ -30,6 +37,58 @@ func _check_wind() -> void:
 	wind.force = Vector2(0.0, -2000.0)
 	var flyer: PlayerController = await _run([wind], 40)
 	_report("Aufwind trägt", flyer.position.y < 0.0, [wind], flyer)
+
+
+func _check_bounce_cap() -> void:
+	var cap: BounceCap = BounceCap.new()
+	cap.radius = 400.0
+	cap.position = Vector2(60.0, 420.0)
+	add_child(cap)
+	var flyer: PlayerController = PLAYER_SCENE.instantiate() as PlayerController
+	add_child(flyer)
+	flyer.reset_to(Vector2.ZERO)
+	flyer.is_active = true
+	var fastest_rise: float = 0.0
+	for i: int in 120:
+		await get_tree().physics_frame
+		fastest_rise = minf(fastest_rise, flyer.velocity.y)
+	_report("Pilz schleudert nach oben", fastest_rise < -400.0, [cap], flyer)
+
+
+func _check_gate() -> void:
+	for has_switch_in_reach: bool in [true, false]:
+		var gate: SwitchGate = SwitchGate.new()
+		gate.size = Vector2(60.0, 3000.0)
+		gate.position = Vector2(500.0, 0.0)
+		gate.travel = Vector2(0.0, -4000.0)
+		gate.switch_offset = Vector2(-460.0, 0.0 if has_switch_in_reach else -900.0)
+		var flyer: PlayerController = await _run([gate], 180)
+		var title: String = "Schalter öffnet das Tor" if has_switch_in_reach else "Tor bleibt ohne Schalter zu"
+		_report(title, (flyer.position.x > 520.0) == has_switch_in_reach, [gate], flyer)
+
+
+## The opening is as high as the tightest passages in the levels.
+func _check_gap(title: String, size_scale: float, should_fit: bool) -> void:
+	var walls: Array[Node2D] = []
+	for side: float in [-1.0, 1.0]:
+		var wall: MovingBlock = MovingBlock.new()
+		wall.size = Vector2(300.0, 1000.0)
+		wall.position = Vector2(250.0, side * (500.0 + TIGHT_GAP / 2.0))
+		add_child(wall)
+		walls.append(wall)
+	var flyer: PlayerController = PLAYER_SCENE.instantiate() as PlayerController
+	add_child(flyer)
+	flyer.size_scale = size_scale
+	flyer.reset_to(Vector2.ZERO)
+	flyer.is_active = true
+	for i: int in 240:
+		if flyer.position.y > 0.0:
+			Input.action_press("fly")
+		else:
+			Input.action_release("fly")
+		await get_tree().physics_frame
+	Input.action_release("fly")
+	_report(title, (flyer.position.x > 450.0) == should_fit, walls, flyer)
 
 
 func _run(obstacles: Array[Node2D], frames: int) -> PlayerController:

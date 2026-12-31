@@ -1,12 +1,13 @@
 class_name FlightModel
 extends RefCounted
 
-## Pure one-button flight math: hold to flap and rise, release to fall.
+## Pure one-button flight math: hold to rise, release to fall, both without jerks.
 
 var settings: FlightSettings
 ## Scales all forward motion. The vertical feel stays the same.
 var tempo_scale: float = 1.0
-var _time_to_next_flap: float = 0.0
+## Runs from 0 (falling) to 1 (full lift).
+var _lift: float = 0.0
 
 
 func _init(flight_settings: FlightSettings) -> void:
@@ -14,20 +15,16 @@ func _init(flight_settings: FlightSettings) -> void:
 
 
 func reset() -> void:
-	_time_to_next_flap = 0.0
+	_lift = 0.0
 
 
 ## Returns the velocity for the next physics step.
 func step(velocity: Vector2, is_flying: bool, is_grounded: bool, delta: float) -> Vector2:
 	var next: Vector2 = velocity
-	next.y += settings.gravity * delta
-
-	_time_to_next_flap = maxf(_time_to_next_flap - delta, 0.0)
-	if is_flying and _time_to_next_flap <= 0.0:
-		# Cancel any fall so the first flap always feels responsive.
-		next.y = minf(next.y, 0.0) - settings.flap_impulse
-		_time_to_next_flap = settings.flap_interval
-	next.y = clampf(next.y, -settings.max_rise_speed, settings.max_fall_speed)
+	_lift = move_toward(_lift, 1.0 if is_flying else 0.0, delta / settings.lift_blend_time)
+	var rise: float = (-settings.max_rise_speed - next.y) * settings.rise_response
+	var fall: float = (settings.max_fall_speed - next.y) * settings.fall_response
+	next.y += lerpf(fall, rise, _lift) * delta
 
 	var target_speed: float = settings.falling_speed
 	if is_flying:
@@ -36,3 +33,11 @@ func step(velocity: Vector2, is_flying: bool, is_grounded: bool, delta: float) -
 		target_speed = settings.ground_speed
 	next.x = move_toward(next.x, target_speed * tempo_scale, settings.forward_acceleration * tempo_scale * delta)
 	return next
+
+
+## Adds the rebound from a surface to a velocity that has already been slid along it.
+func bounce(velocity: Vector2, incoming: Vector2, normal: Vector2) -> Vector2:
+	var impact: float = -incoming.dot(normal)
+	if impact < settings.min_bounce_speed:
+		return velocity
+	return velocity + normal * impact * settings.bounciness

@@ -28,9 +28,33 @@ func test_holding_rises_and_releasing_falls() -> bool:
 	return _assert_true(rise.y < -100.0, "Holding must gain height") and _assert_true(fall.y > 100.0, "Releasing must lose height")
 
 
-func test_first_flap_stops_a_fall() -> bool:
-	var velocity: Vector2 = FlightModel.new(FlightSettings.new()).step(Vector2(0.0, 600.0), true, false, DELTA)
-	return _assert_true(velocity.y < 0.0, "The first flap must turn a fall into a rise at once")
+func test_pressing_soon_stops_a_fall() -> bool:
+	var velocity: Vector2 = Vector2(0.0, 600.0)
+	var model: FlightModel = FlightModel.new(FlightSettings.new())
+	for i: int in 18:
+		velocity = model.step(velocity, true, false, DELTA)
+	return _assert_true(velocity.y < 0.0, "Holding must turn a fast fall into a rise within 0.3 seconds")
+
+
+func test_pressing_and_releasing_never_jerks() -> bool:
+	var velocity: Vector2 = Vector2.ZERO
+	var model: FlightModel = FlightModel.new(FlightSettings.new())
+	var largest_change: float = 0.0
+	for i: int in 240:
+		var next: Vector2 = model.step(velocity, i / 30 % 2 == 0, false, DELTA)
+		largest_change = maxf(largest_change, absf(next.y - velocity.y))
+		velocity = next
+	return _assert_true(largest_change < 60.0, "Vertical speed must change gradually, but jumped by %.0f" % largest_change)
+
+
+func test_only_hard_impacts_bounce() -> bool:
+	var model: FlightModel = FlightModel.new(FlightSettings.new())
+	var hard: Vector2 = model.bounce(Vector2(200.0, 0.0), Vector2(200.0, 400.0), Vector2.UP)
+	var soft: Vector2 = model.bounce(Vector2(200.0, 0.0), Vector2(200.0, 40.0), Vector2.UP)
+	return (
+		_assert_true(hard.y < 0.0 and hard.y > -400.0, "A hard landing must bounce with less speed than it had")
+		and _assert_true(soft == Vector2(200.0, 0.0), "A soft landing must stay on the ground")
+	)
 
 
 func test_airborne_keeps_up_and_ground_lags() -> bool:
@@ -47,9 +71,9 @@ func test_vertical_speed_is_limited() -> bool:
 	var settings: FlightSettings = FlightSettings.new()
 	var velocity: Vector2 = Vector2.ZERO
 	var model: FlightModel = FlightModel.new(settings)
-	for i: int in 300:
+	for i: int in 600:
 		velocity = model.step(velocity, false, false, DELTA)
-	return _assert_true(is_equal_approx(velocity.y, settings.max_fall_speed), "Falling must reach the limit and stay there")
+	return _assert_true(absf(velocity.y - settings.max_fall_speed) < 1.0, "Falling must approach the limit and stay there")
 
 
 func test_scroll_is_constant_until_player_leads() -> bool:

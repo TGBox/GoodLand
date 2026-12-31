@@ -30,6 +30,38 @@ func test_every_level_is_complete() -> bool:
 	return true
 
 
+## Two pickups may offer a choice, but a whole column of them would block the way.
+func test_power_ups_can_be_avoided() -> bool:
+	for info: LevelInfo in LevelCatalog.create_levels():
+		var level: Level = (load(info.get_scene_path()) as PackedScene).instantiate() as Level
+		var spots: Array[Vector2] = []
+		for pickup: Node in level.get_node("Pickups").get_children():
+			if pickup is PowerUpPickup:
+				spots.append((pickup as PowerUpPickup).position)
+		level.free()
+		for spot: Vector2 in spots:
+			var neighbours: Array[Vector2] = spots.filter(func(other: Vector2) -> bool: return absf(other.x - spot.x) < 120.0)
+			if not _assert_true(neighbours.size() <= 2 and absf(spot.y - 345.0) > 100.0, "Power-up blocks the way in %s at %s" % [info.id, spot]):
+				return false
+	return true
+
+
+## A gate is closed again after a restart, so the way back in must lie before its switch.
+func test_no_checkpoint_between_switch_and_gate() -> bool:
+	for info: LevelInfo in LevelCatalog.create_levels():
+		var level: Level = (load(info.get_scene_path()) as PackedScene).instantiate() as Level
+		var is_trapped: bool = false
+		for gate: Node in level.find_children("Gate*", "", true, false):
+			var gate_x: float = (gate as SwitchGate).position.x
+			var switch_x: float = gate_x + (gate as SwitchGate).switch_offset.x
+			for checkpoint: Node2D in level.get_node("Checkpoints").get_children():
+				is_trapped = is_trapped or (checkpoint.position.x > switch_x - 100.0 and checkpoint.position.x < gate_x)
+		level.free()
+		if not _assert_true(not is_trapped, "A checkpoint would lock players in: %s" % info.id):
+			return false
+	return true
+
+
 func _check_scene(info: LevelInfo, scene: PackedScene) -> bool:
 	var level: Level = scene.instantiate() as Level
 	var start_x: float = (level.get_node("Start") as Node2D).position.x

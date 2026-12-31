@@ -29,5 +29,5 @@ jobs:
       - name: Play through all levels
         run: godot --headless --fixed-fps 60 --path . res://tests/playthrough.tscn
 
-      - name: Continue alone from every checkpoint
-        run: godot --headless --fixed-fps 60 --path . res://tests/playthrough.tscn -- solo
+      - name: Continue alone from every checkpoint at the highest speed
+        run: godot --headless --fixed-fps 60 --path . res://tests/playthrough.tscn -- solo extreme

@@ -5,6 +5,8 @@ extends Hazard
 ## Spinning blade that can travel back and forth.
 
 const COLOR: Color = Color(0.03, 0.04, 0.06)
+const BLADE_COLOR: Color = Color(0.13, 0.15, 0.19)
+const EDGE_COLOR: Color = Color(0.45, 0.48, 0.54)
 const HUB_COLOR: Color = Color(0.85, 0.25, 0.2)
 const TOOTH_SPACING: float = 22.0
 
@@ -51,5 +53,12 @@ func _draw() -> void:
 		outline.append(Vector2.from_angle(TAU * i / teeth) * radius * 0.8)
 		outline.append(Vector2.from_angle(TAU * (i + 0.75) / teeth) * radius * 1.05)
 	draw_colored_polygon(outline, COLOR)
+	outline.append(outline[0])
+	draw_polyline(outline, EDGE_COLOR, 1.5, true)
+	draw_circle(Vector2.ZERO, radius * 0.7, BLADE_COLOR)
+	# Slots in the blade make the rotation visible.
+	for i: int in 5:
+		var angle: float = TAU * i / 5.0
+		draw_arc(Vector2.ZERO, radius * 0.5, angle, angle + 0.7, 8, COLOR, radius * 0.12)
 	draw_circle(Vector2.ZERO, radius * 0.28, HUB_COLOR)
 	draw_circle(Vector2.ZERO, radius * 0.14, COLOR)

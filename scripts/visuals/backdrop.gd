@@ -13,7 +13,7 @@ var _layers: Array[BackdropLayer] = []
 @onready var _hills: Node2D = $Hills
 
 
-func setup(top: Color, bottom: Color, variation: int) -> void:
+func setup(top: Color, bottom: Color, variation: int, scenery: BackdropLayer.Scenery) -> void:
 	var gradient: Gradient = Gradient.new()
 	gradient.set_color(0, top)
 	gradient.set_color(1, bottom)
@@ -28,7 +28,7 @@ func setup(top: Color, bottom: Color, variation: int) -> void:
 	for i: int in LAYER_COUNT:
 		var depth: float = float(i + 1) / (LAYER_COUNT + 1)
 		var layer: BackdropLayer = BackdropLayer.new()
-		layer.setup(bottom.lerp(Color(0.03, 0.04, 0.06), 0.15 + 0.55 * depth), depth, variation * 10 + i)
+		layer.setup(bottom.lerp(Color(0.03, 0.04, 0.06), 0.15 + 0.55 * depth), depth, variation * 10 + i, scenery)
 		_hills.add_child(layer)
 		_layers.append(layer)
 

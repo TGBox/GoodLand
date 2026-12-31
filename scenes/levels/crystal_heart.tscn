@@ -1,0 +1,428 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scripts/gameplay/silhouette_block.gd" id="silh"]
+[ext_resource type="Script" path="res://scripts/gameplay/level.gd" id="level"]
+[ext_resource type="Script" path="res://scripts/gameplay/level_exit.gd" id="exit"]
+[ext_resource type="Script" path="res://scripts/gameplay/checkpoint.gd" id="check"]
+[ext_resource type="Script" path="res://scripts/gameplay/moving_block.gd" id="block"]
+[ext_resource type="Script" path="res://scripts/gameplay/bounce_cap.gd" id="cap"]
+[ext_resource type="Script" path="res://scripts/gameplay/switch_gate.gd" id="gate"]
+[ext_resource type="PackedScene" path="res://scenes/clone_pickup.tscn" id="pod"]
+[ext_resource type="PackedScene" path="res://scenes/power_up_pickup.tscn" id="power"]
+[ext_resource type="Script" path="res://scripts/gameplay/saw.gd" id="saw"]
+[ext_resource type="Script" path="res://scripts/gameplay/spikes.gd" id="spikes"]
+[ext_resource type="Script" path="res://scripts/gameplay/wind_zone.gd" id="wind"]
+
+[node name="CrystalHeart" type="Node2D"]
+script = ExtResource("level")
+
+[node name="Terrain" type="Node2D" parent="."]
+
+[node name="Floor1" type="StaticBody2D" parent="Terrain"]
+script = ExtResource("silh")
+
+[node name="Shape" type="CollisionPolygon2D" parent="Terrain/Floor1"]
+polygon = PackedVector2Array(-700, 630, -630, 625.25, -560, 622.86, -490, 628.13, -420, 623.79, -350, 622.2, -280, 628.23, -210, 637.52, -140, 635.41, -70, 634.77, 0, 624.99, 0, 1000, -700, 1000)
+
+[node name="Floor2" type="StaticBody2D" parent="Terrain"]
+script = ExtResource("silh")
+
+[node name="Shape" type="CollisionPolygon2D" parent="Terrain/Floor2"]
+polygon = PackedVector2Array(0, 624.99, 70, 630.66, 140, 625.98, 210, 624.11, 280, 622.91, 350, 624.86, 420, 637.69, 490, 635.92, 560, 635.52, 630, 635.41, 700, 624.48, 700, 1000, 0, 1000)
+
+[node name="Floor3" type="StaticBody2D" parent="Terrain"]
+script = ExtResource("silh")
+
+[node name="Shape" type="CollisionPolygon2D" parent="Terrain/Floor3"]
+polygon = PackedVector2Array(700, 624.48, 770, 626.58, 840, 632.29, 910, 634.17, 980, 636.38, 1050, 636.84, 1120, 622.56, 1190, 631.91, 1260, 633.09, 1330, 630.11, 1400, 624.2, 1400, 1000, 700, 1000)
+
+[node name="Floor4" type="StaticBody2D" parent="Terrain"]
+script = ExtResource("silh")
+
+[node name="Shape" type="CollisionPolygon2D" parent="Terrain/Floor4"]
+polygon = PackedVector2Array(1400, 624.2, 1500, 630, 1540, 900, 1610, 899.52, 1680, 892.61, 1750, 907.82, 1820, 906.58, 1890, 900.86, 1960, 896.4, 2030, 907.36, 2100, 901.3, 2100, 1000, 1400, 1000)
+
+[node name="Floor5" type="StaticBody2D" parent="Terrain"]
+script = ExtResource("silh")
+
+[node name="Shape" type="CollisionPolygon2D" parent="Terrain/Floor5"]
+polygon = PackedVector2Array(2100, 901.3, 2170, 906.88, 2240, 906.26, 2300, 900, 2340, 630, 2380, 630.15, 2450, 628.45, 2520, 631.78, 2590, 628.76, 2660, 623.9, 2730, 626.49, 2730, 1000, 2100, 1000)
+
+[node name="Floor6" type="StaticBody2D" parent="Terrain"]
+script = ExtResource("silh")
+
+[node name="Shape" type="CollisionPolygon2D" parent="Terrain/Floor6"]
+polygon = PackedVector2Array(2730, 626.49, 2800, 635.63, 2870, 621.78, 2940, 621.83, 3010, 632.27, 3080, 626.05, 3150, 630.62, 3220, 629.48, 3290, 627.17, 3360, 638.95, 3400, 630, 3400, 1000, 2730, 1000)
+
+[node name="Floor7" type="StaticBody2D" parent="Terrain"]
+script = ExtResource("silh")
+
+[node name="Shape" type="CollisionPolygon2D" parent="Terrain/Floor7"]
+polygon = PackedVector2Array(3400, 630, 3500, 539.19, 3570, 483.36, 3640, 419.85, 3700, 374, 3780, 376.39, 3850, 369.97, 3920, 371.4, 3990, 378.44, 4060, 370.77, 4130, 375.05, 4130, 1000, 3400, 1000)
+
+[node name="Floor8" type="StaticBody2D" parent="Terrain"]
+script = ExtResource("silh")
+
+[node name="Shape" type="CollisionPolygon2D" parent="Terrain/Floor8"]
+polygon = PackedVector2Array(4130, 375.05, 4200, 374, 4270, 441.01, 4340, 486.28, 4410, 545.31, 4500, 630, 4550, 625.12, 4620, 634.77, 4690, 632.08, 4760, 625.27, 4830, 626.96, 4830, 1000, 4130, 1000)
+
+[node name="Floor9" type="StaticBody2D" parent="Terrain"]
+script = ExtResource("silh")
+
+[node name="Shape" type="CollisionPolygon2D" parent="Terrain/Floor9"]
+polygon = PackedVector2Array(4830, 626.96, 4900, 624.2, 4970, 629.26, 5040, 621.77, 5110, 633.55, 5180, 637.13, 5250, 638.19, 5320, 634.23, 5390, 638.28, 5460, 621.33, 5530, 626.2, 5530, 1000, 4830, 1000)
+
+[node name="Floor10" type="StaticBody2D" parent="Terrain"]
+script = ExtResource("silh")
+
+[node name="Shape" type="CollisionPolygon2D" parent="Terrain/Floor10"]
+polygon = PackedVector2Array(5530, 626.2, 5600, 638.39, 5670, 634.95, 5740, 628.39, 5810, 637.98, 5880, 632.17, 5950, 635.72, 6020, 626.28, 6090, 624.45, 6160, 628.99, 6200, 630, 6200, 1000, 5530, 1000)
+
+[node name="Floor11" type="StaticBody2D" parent="Terrain"]
+script = ExtResource("silh")
+
+[node name="Shape" type="CollisionPolygon2D" parent="Terrain/Floor11"]
+polygon = PackedVector2Array(6200, 630, 6240, 900, 6300, 893.46, 6370, 897.87, 6440, 908.31, 6510, 896.96, 6580, 891.17, 6650, 891.81, 6720, 894.05, 6790, 905.11, 6860, 897.53, 6860, 1000, 6200, 1000)
+
+[node name="Floor12" type="StaticBody2D" parent="Terrain"]
+script = ExtResource("silh")
+
+[node name="Shape" type="CollisionPolygon2D" parent="Terrain/Floor12"]
+polygon = PackedVector2Array(6860, 897.53, 6930, 896.23, 7000, 892.75, 7070, 908.67, 7140, 898.63, 7210, 894.74, 7300, 900, 7340, 630, 7420, 622.07, 7490, 621.99, 7560, 624.04, 7560, 1000, 6860, 1000)
+
+[node name="Floor13" type="StaticBody2D" parent="Terrain"]
+script = ExtResource("silh")
+
+[node name="Shape" type="CollisionPolygon2D" parent="Terrain/Floor13"]
+polygon = PackedVector2Array(7560, 624.04, 7630, 633.18, 7700, 623.69, 7770, 621.74, 7840, 629.83, 7910, 625.48, 7980, 638.96, 8050, 623.2, 8120, 630.53, 8190, 634.93, 8260, 628.37, 8260, 1000, 7560, 1000)
+
+[node name="Floor14" type="StaticBody2D" parent="Terrain"]
+script = ExtResource("silh")
+
+[node name="Shape" type="CollisionPolygon2D" parent="Terrain/Floor14"]
+polygon = PackedVector2Array(8260, 628.37, 8330, 638.78, 8400, 629.6, 8470, 625.35, 8540, 628.39, 8600, 630, 8680, 560.33, 8750, 513.58, 8820, 456.81, 8900, 400, 8960, 407.01, 8960, 1000, 8260, 1000)
+
+[node name="Floor15" type="StaticBody2D" parent="Terrain"]
+script = ExtResource("silh")
+
+[node name="Shape" type="CollisionPolygon2D" parent="Terrain/Floor15"]
+polygon = PackedVector2Array(8960, 407.01, 9030, 405.96, 9100, 399.97, 9170, 391.57, 9240, 395.58, 9310, 395.36, 9400, 400, 9450, 433.08, 9520, 487.17, 9590, 552.32, 9660, 592.88, 9660, 1000, 8960, 1000)
+
+[node name="Floor16" type="StaticBody2D" parent="Terrain"]
+script = ExtResource("silh")
+
+[node name="Shape" type="CollisionPolygon2D" parent="Terrain/Floor16"]
+polygon = PackedVector2Array(9660, 592.88, 9700, 630, 9800, 621.92, 9870, 637.7, 9940, 631.18, 10010, 638.83, 10080, 628.25, 10150, 637.22, 10200, 630, 10290, 632.77, 10360, 635.24, 10360, 1000, 9660, 1000)
+
+[node name="Floor17" type="StaticBody2D" parent="Terrain"]
+script = ExtResource("silh")
+
+[node name="Shape" type="CollisionPolygon2D" parent="Terrain/Floor17"]
+polygon = PackedVector2Array(10360, 635.24, 10430, 634.41, 10500, 630, 10570, 629.9, 10640, 622.67, 10710, 624.8, 10780, 636.73, 10850, 637.2, 10920, 637.64, 10990, 627.06, 11060, 632.82, 11060, 1000, 10360, 1000)
+
+[node name="Floor18" type="StaticBody2D" parent="Terrain"]
+script = ExtResource("silh")
+
+[node name="Shape" type="CollisionPolygon2D" parent="Terrain/Floor18"]
+polygon = PackedVector2Array(11060, 632.82, 11130, 635.39, 11200, 632.56, 11270, 635.67, 11340, 630.5, 11410, 632.79, 11480, 633.35, 11550, 625.83, 11620, 637.61, 11690, 638.21, 11760, 622.34, 11760, 1000, 11060, 1000)
+
+[node name="Floor19" type="StaticBody2D" parent="Terrain"]
+script = ExtResource("silh")
+
+[node name="Shape" type="CollisionPolygon2D" parent="Terrain/Floor19"]
+polygon = PackedVector2Array(11760, 622.34, 11830, 638.48, 11900, 638.31, 11970, 633.03, 12040, 621.8, 12110, 637.18, 12180, 623.3, 12250, 638.43, 12320, 633.01, 12390, 622.09, 12460, 624.01, 12460, 1000, 11760, 1000)
+
+[node name="Floor20" type="StaticBody2D" parent="Terrain"]
+script = ExtResource("silh")
+
+[node name="Shape" type="CollisionPolygon2D" parent="Terrain/Floor20"]
+polygon = PackedVector2Array(12460, 624.01, 12530, 632.43, 12600, 631.25, 12670, 634.44, 12740, 637.69, 12810, 624.93, 12880, 621.06, 12950, 637.6, 13020, 621.24, 13090, 636.78, 13160, 623.09, 13160, 1000, 12460, 1000)
+
+[node name="Floor21" type="StaticBody2D" parent="Terrain"]
+script = ExtResource("silh")
+
+[node name="Shape" type="CollisionPolygon2D" parent="Terrain/Floor21"]
+polygon = PackedVector2Array(13160, 623.09, 13230, 635.58, 13300, 635.09, 13400, 630, 13400, 1000, 13160, 1000)
+
+[node name="Ceiling1" type="StaticBody2D" parent="Terrain"]
+script = ExtResource("silh")
+
+[node name="Shape" type="CollisionPolygon2D" parent="Terrain/Ceiling1"]
+polygon = PackedVector2Array(-700, 60, -630, 66.8, -560, 60.91, -490, 66.82, -420, 54.63, -350, 63.09, -280, 56.95, -210, 67.05, -140, 64.92, -70, 59.49, 0, 60.48, 0, -300, -700, -300)
+
+[node name="Ceiling2" type="StaticBody2D" parent="Terrain"]
+script = ExtResource("silh")
+
+[node name="Shape" type="CollisionPolygon2D" parent="Terrain/Ceiling2"]
+polygon = PackedVector2Array(0, 60.48, 70, 51.48, 140, 51.62, 210, 61.7, 280, 59.8, 350, 66.56, 420, 61.95, 490, 53.5, 560, 57.53, 630, 64.82, 700, 60.41, 700, -300, 0, -300)
+
+[node name="Ceiling3" type="StaticBody2D" parent="Terrain"]
+script = ExtResource("silh")
+
+[node name="Shape" type="CollisionPolygon2D" parent="Terrain/Ceiling3"]
+polygon = PackedVector2Array(700, 60.41, 770, 51.19, 840, 66.08, 910, 65.9, 980, 52.53, 1050, 60.78, 1120, 57.86, 1190, 65.17, 1260, 56.6, 1330, 55.21, 1400, 59.76, 1400, -300, 700, -300)
+
+[node name="Ceiling4" type="StaticBody2D" parent="Terrain"]
+script = ExtResource("silh")
+
+[node name="Shape" type="CollisionPolygon2D" parent="Terrain/Ceiling4"]
+polygon = PackedVector2Array(1400, 59.76, 1500, 60, 1540, 60, 1610, 68.39, 1680, 52.71, 1750, 53.06, 1820, 62.18, 1890, 66.94, 1960, 60.22, 2030, 58.81, 2100, 66.44, 2100, -300, 1400, -300)
+
+[node name="Ceiling5" type="StaticBody2D" parent="Terrain"]
+script = ExtResource("silh")
+
+[node name="Shape" type="CollisionPolygon2D" parent="Terrain/Ceiling5"]
+polygon = PackedVector2Array(2100, 66.44, 2170, 64.98, 2240, 52.2, 2300, 60, 2340, 60, 2380, 66.86, 2450, 54.53, 2520, 56.44, 2590, 66.06, 2660, 58.6, 2730, 65.37, 2730, -300, 2100, -300)
+
+[node name="Ceiling6" type="StaticBody2D" parent="Terrain"]
+script = ExtResource("silh")
+
+[node name="Shape" type="CollisionPolygon2D" parent="Terrain/Ceiling6"]
+polygon = PackedVector2Array(2730, 65.37, 2800, 54.01, 2870, 66.74, 2940, 54.17, 3010, 53.69, 3080, 59.9, 3150, 57.09, 3220, 60.75, 3290, 67.27, 3360, 63.79, 3400, 60, 3400, -300, 2730, -300)
+
+[node name="Ceiling7" type="StaticBody2D" parent="Terrain"]
+script = ExtResource("silh")
+
+[node name="Shape" type="CollisionPolygon2D" parent="Terrain/Ceiling7"]
+polygon = PackedVector2Array(3400, 60, 3500, 131.1, 3570, 192.61, 3640, 252.81, 3700, 300, 3780, 299.76, 3850, 303.88, 3920, 299.72, 3990, 292.36, 4060, 295.42, 4130, 306.26, 4130, -300, 3400, -300)
+
+[node name="Ceiling8" type="StaticBody2D" parent="Terrain"]
+script = ExtResource("silh")
+
+[node name="Shape" type="CollisionPolygon2D" parent="Terrain/Ceiling8"]
+polygon = PackedVector2Array(4130, 306.26, 4200, 300, 4270, 241.42, 4340, 192.8, 4410, 140.74, 4500, 60, 4550, 62.28, 4620, 63.18, 4690, 61.97, 4760, 56.64, 4830, 67.43, 4830, -300, 4130, -300)
+
+[node name="Ceiling9" type="StaticBody2D" parent="Terrain"]
+script = ExtResource("silh")
+
+[node name="Shape" type="CollisionPolygon2D" parent="Terrain/Ceiling9"]
+polygon = PackedVector2Array(4830, 67.43, 4900, 59.41, 4970, 67.41, 5040, 56.5, 5110, 66.62, 5180, 65.16, 5250, 62.03, 5320, 58.96, 5390, 53.53, 5460, 64.88, 5530, 57.52, 5530, -300, 4830, -300)
+
+[node name="Ceiling10" type="StaticBody2D" parent="Terrain"]
+script = ExtResource("silh")
+
+[node name="Shape" type="CollisionPolygon2D" parent="Terrain/Ceiling10"]
+polygon = PackedVector2Array(5530, 57.52, 5600, 62.92, 5670, 53.4, 5740, 52.49, 5810, 53.59, 5880, 65.56, 5950, 54.2, 6020, 67.23, 6090, 57.7, 6160, 61.37, 6200, 60, 6200, -300, 5530, -300)
+
+[node name="Ceiling11" type="StaticBody2D" parent="Terrain"]
+script = ExtResource("silh")
+
+[node name="Shape" type="CollisionPolygon2D" parent="Terrain/Ceiling11"]
+polygon = PackedVector2Array(6200, 60, 6240, 60, 6300, 57.31, 6370, 62.17, 6440, 52.68, 6510, 58.25, 6580, 67.85, 6650, 54.23, 6720, 62.78, 6790, 56.88, 6860, 56.41, 6860, -300, 6200, -300)
+
+[node name="Ceiling12" type="StaticBody2D" parent="Terrain"]
+script = ExtResource("silh")
+
+[node name="Shape" type="CollisionPolygon2D" parent="Terrain/Ceiling12"]
+polygon = PackedVector2Array(6860, 56.41, 6930, 51.42, 7000, 51.36, 7070, 68.09, 7140, 65.94, 7210, 65.42, 7300, 60, 7340, 60, 7420, 65.53, 7490, 68.16, 7560, 53.85, 7560, -300, 6860, -300)
+
+[node name="Ceiling13" type="StaticBody2D" parent="Terrain"]
+script = ExtResource("silh")
+
+[node name="Shape" type="CollisionPolygon2D" parent="Terrain/Ceiling13"]
+polygon = PackedVector2Array(7560, 53.85, 7630, 61.52, 7700, 59.91, 7770, 61.33, 7840, 67.88, 7910, 64.68, 7980, 68.43, 8050, 53.1, 8120, 62.73, 8190, 63.16, 8260, 64.41, 8260, -300, 7560, -300)
+
+[node name="Ceiling14" type="StaticBody2D" parent="Terrain"]
+script = ExtResource("silh")
+
+[node name="Shape" type="CollisionPolygon2D" parent="Terrain/Ceiling14"]
+polygon = PackedVector2Array(8260, 64.41, 8330, 62.12, 8400, 65.96, 8470, 56.45, 8540, 67.7, 8600, 60, 8680, 58.31, 8750, 61.78, 8820, 67.14, 8900, 60, 8960, 63.66, 8960, -300, 8260, -300)
+
+[node name="Ceiling15" type="StaticBody2D" parent="Terrain"]
+script = ExtResource("silh")
+
+[node name="Shape" type="CollisionPolygon2D" parent="Terrain/Ceiling15"]
+polygon = PackedVector2Array(8960, 63.66, 9030, 56.57, 9100, 55.15, 9170, 56.88, 9240, 62.28, 9310, 68.94, 9400, 60, 9450, 98.85, 9520, 134.2, 9590, 178.55, 9660, 230.38, 9660, -300, 8960, -300)
+
+[node name="Ceiling16" type="StaticBody2D" parent="Terrain"]
+script = ExtResource("silh")
+
+[node name="Shape" type="CollisionPolygon2D" parent="Terrain/Ceiling16"]
+polygon = PackedVector2Array(9660, 230.38, 9700, 250, 9800, 246.11, 9870, 248.41, 9940, 241.24, 10010, 244.31, 10080, 250.72, 10150, 253.48, 10200, 250, 10290, 195.07, 10360, 146.22, 10360, -300, 9660, -300)
+
+[node name="Ceiling17" type="StaticBody2D" parent="Terrain"]
+script = ExtResource("silh")
+
+[node name="Shape" type="CollisionPolygon2D" parent="Terrain/Ceiling17"]
+polygon = PackedVector2Array(10360, 146.22, 10430, 112.45, 10500, 60, 10570, 62.22, 10640, 53.81, 10710, 52.22, 10780, 68.53, 10850, 68.78, 10920, 67.56, 10990, 61.87, 11060, 56.62, 11060, -300, 10360, -300)
+
+[node name="Ceiling18" type="StaticBody2D" parent="Terrain"]
+script = ExtResource("silh")
+
+[node name="Shape" type="CollisionPolygon2D" parent="Terrain/Ceiling18"]
+polygon = PackedVector2Array(11060, 56.62, 11130, 52.64, 11200, 55.64, 11270, 55, 11340, 67.71, 11410, 67.07, 11480, 65, 11550, 53.68, 11620, 55.29, 11690, 56.39, 11760, 68.06, 11760, -300, 11060, -300)
+
+[node name="Ceiling19" type="StaticBody2D" parent="Terrain"]
+script = ExtResource("silh")
+
+[node name="Shape" type="CollisionPolygon2D" parent="Terrain/Ceiling19"]
+polygon = PackedVector2Array(11760, 68.06, 11830, 53.94, 11900, 65.23, 11970, 63.25, 12040, 60.85, 12110, 68.27, 12180, 55.72, 12250, 60.44, 12320, 53.84, 12390, 52.74, 12460, 51.57, 12460, -300, 11760, -300)
+
+[node name="Ceiling20" type="StaticBody2D" parent="Terrain"]
+script = ExtResource("silh")
+
+[node name="Shape" type="CollisionPolygon2D" parent="Terrain/Ceiling20"]
+polygon = PackedVector2Array(12460, 51.57, 12530, 56.7, 12600, 53.19, 12670, 52.1, 12740, 68.87, 12810, 56.2, 12880, 67.02, 12950, 63.64, 13020, 64.16, 13090, 62.79, 13160, 68.15, 13160, -300, 12460, -300)
+
+[node name="Ceiling21" type="StaticBody2D" parent="Terrain"]
+script = ExtResource("silh")
+
+[node name="Shape" type="CollisionPolygon2D" parent="Terrain/Ceiling21"]
+polygon = PackedVector2Array(13160, 68.15, 13230, 66.81, 13300, 63.95, 13400, 60, 13400, -300, 13160, -300)
+
+[node name="Island1" type="StaticBody2D" parent="Terrain"]
+script = ExtResource("silh")
+
+[node name="Shape" type="CollisionPolygon2D" parent="Terrain/Island1"]
+polygon = PackedVector2Array(7700, 340, 7785.71, 296.34, 7871.43, 292.24, 7957.14, 290.03, 8042.86, 293.44, 8128.57, 285.68, 8214.29, 299.49, 8300, 340, 8214.29, 381.82, 8128.57, 386.68, 8042.86, 389.84, 7957.14, 386.54, 7871.43, 390.52, 7785.71, 386.2)
+
+[node name="Obstacles" type="Node2D" parent="."]
+
+[node name="Saw1" type="Area2D" parent="Obstacles"]
+position = Vector2(1150, 150)
+script = ExtResource("saw")
+radius = 48.0
+travel = Vector2(0, 240)
+period = 3.0
+
+[node name="Cap1" type="StaticBody2D" parent="Obstacles"]
+position = Vector2(1720, 600)
+script = ExtResource("cap")
+radius = 85.0
+launch_speed = 620.0
+
+[node name="Cap2" type="StaticBody2D" parent="Obstacles"]
+position = Vector2(2080, 600)
+script = ExtResource("cap")
+radius = 85.0
+launch_speed = 620.0
+
+[node name="Block1" type="AnimatableBody2D" parent="Obstacles"]
+position = Vector2(1900, 300)
+script = ExtResource("block")
+size = Vector2(36, 260)
+spin_speed = 1.0
+
+[node name="Block2" type="AnimatableBody2D" parent="Obstacles"]
+position = Vector2(5700, 120)
+script = ExtResource("block")
+size = Vector2(110, 130)
+motion = 1
+travel = Vector2(0, 330)
+period = 2.8
+
+[node name="Wind1" type="Area2D" parent="Obstacles"]
+position = Vector2(6750, 420)
+script = ExtResource("wind")
+size = Vector2(900, 800)
+force = Vector2(0, -900)
+
+[node name="Saw2" type="Area2D" parent="Obstacles"]
+position = Vector2(6500, 200)
+script = ExtResource("saw")
+radius = 46.0
+
+[node name="Saw3" type="Area2D" parent="Obstacles"]
+position = Vector2(7000, 560)
+script = ExtResource("saw")
+radius = 46.0
+
+[node name="Gate1" type="Node2D" parent="Obstacles"]
+position = Vector2(8700, 306.667)
+script = ExtResource("gate")
+size = Vector2(56, 553.333)
+travel = Vector2(0, -513.333)
+switch_offset = Vector2(-280, -106.667)
+
+[node name="Spikes1" type="Area2D" parent="Obstacles"]
+position = Vector2(9150, 400)
+script = ExtResource("spikes")
+width = 240.0
+height = 38.0
+
+[node name="Spikes2" type="Area2D" parent="Obstacles"]
+position = Vector2(9950, 250)
+rotation = 3.14159
+script = ExtResource("spikes")
+width = 300.0
+height = 38.0
+
+[node name="Block3" type="AnimatableBody2D" parent="Obstacles"]
+position = Vector2(11500, 340)
+script = ExtResource("block")
+size = Vector2(40, 300)
+spin_speed = -1.2
+
+[node name="Saw4" type="Area2D" parent="Obstacles"]
+position = Vector2(12000, 140)
+script = ExtResource("saw")
+radius = 50.0
+travel = Vector2(0, 230)
+period = 2.8
+
+[node name="Pickups" type="Node2D" parent="."]
+
+[node name="Clones1" parent="Pickups" instance=ExtResource("pod")]
+position = Vector2(700, 330)
+clone_count = 3
+
+[node name="Clones2" parent="Pickups" instance=ExtResource("pod")]
+position = Vector2(2550, 330)
+clone_count = 2
+
+[node name="PowerUp1" parent="Pickups" instance=ExtResource("power")]
+position = Vector2(2950, 205)
+type = 1
+
+[node name="PowerUp2" parent="Pickups" instance=ExtResource("power")]
+position = Vector2(2950, 485)
+type = 0
+
+[node name="Clones3" parent="Pickups" instance=ExtResource("pod")]
+position = Vector2(4350, 337)
+clone_count = 2
+
+[node name="PowerUp3" parent="Pickups" instance=ExtResource("power")]
+position = Vector2(4900, 205)
+type = 0
+
+[node name="Clones4" parent="Pickups" instance=ExtResource("pod")]
+position = Vector2(6780, 340)
+clone_count = 3
+
+[node name="Clones5" parent="Pickups" instance=ExtResource("pod")]
+position = Vector2(8000, 190)
+clone_count = 2
+
+[node name="Clones6" parent="Pickups" instance=ExtResource("pod")]
+position = Vector2(10350, 350)
+clone_count = 2
+
+[node name="PowerUp4" parent="Pickups" instance=ExtResource("power")]
+position = Vector2(10700, 210)
+type = 2
+
+[node name="Clones7" parent="Pickups" instance=ExtResource("pod")]
+position = Vector2(12300, 330)
+clone_count = 2
+
+[node name="Checkpoints" type="Node2D" parent="."]
+
+[node name="Checkpoint1" type="Area2D" parent="Checkpoints"]
+position = Vector2(5300, 300)
+script = ExtResource("check")
+
+[node name="Checkpoint2" type="Area2D" parent="Checkpoints"]
+position = Vector2(7500, 300)
+script = ExtResource("check")
+
+[node name="Checkpoint3" type="Area2D" parent="Checkpoints"]
+position = Vector2(11000, 300)
+script = ExtResource("check")
+
+[node name="Start" type="Marker2D" parent="."]
+position = Vector2(200, 340)
+
+[node name="Exit" type="Area2D" parent="."]
+position = Vector2(12800, 340)
+script = ExtResource("exit")

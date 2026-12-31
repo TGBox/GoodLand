@@ -8,7 +8,7 @@ A Godot adaptation of the mobile game Badland.
 
 ## 🎮 Projektübersicht
 
-Halte eine Taste, um zu fliegen, und bring möglichst viele Klone deines Schwarms durch zehn Level ins Ziel. Je mehr ankommen, desto mehr Sterne gibt es.
+Halte eine Taste, um zu fliegen, und bring möglichst viele Klone deines Schwarms durch 14 Level ins Ziel. Je mehr ankommen, desto mehr Sterne gibt es.
 
 - **Engine:** Godot 4.8 (`config_version=5`)
 - **Skriptsprache:** GDScript (statisch typisiert)
@@ -48,8 +48,22 @@ godot --path .
 - **Gamepad:** `A` fliegen, `Y` Neustart, `Start` Pause
 - **Vollbild ↔ Fenstermodus:** `F11` oder `Alt + Enter`
 
+### Schwierigkeit
+
+Im Hauptmenü und in der Levelauswahl wählbar. Das ganze Spiel läuft schneller, Fallen eingeschlossen. Sterne zählen je Stufe.
+
+| Stufe | Tempo | Am Checkpoint kommt zurück |
+| --- | --- | --- |
+| Leicht | 100 % | der ganze Schwarm |
+| Normal | 120 % | der ganze Schwarm |
+| Schwer | 145 % | die Hälfte |
+| Extrem | 175 % | eine Figur |
+
 ### Spielelemente
 
+- **Pilze** schleudern den Schwarm weg.
+- **Tore** öffnen sich, sobald eine Figur den Schalter davor berührt.
+- **Enge Wege** sind für große Figuren zu schmal.
 - **Gelbe Kapseln** fügen so viele Klone hinzu, wie sie Punkte zeigen.
 - **Violett (Plus und Minus)** ändert die Größe, **Blau (Pfeile)** das Tempo des ganzen Schwarms.
 - **Rot markiert Gefahr:** Sägen und Dornen töten bei Berührung, Stampfer zerquetschen.
@@ -68,7 +82,7 @@ GoodLand/
 ├── scenes/
 │   ├── main_menu.tscn            # Startszene: Menü und Levelauswahl
 │   ├── game.tscn                 # Spielablauf für jedes Level
-│   ├── levels/                   # Zehn Level, im Editor bearbeitbar
+│   ├── levels/                   # 14 Level, im Editor bearbeitbar
 │   ├── ui/                       # HUD, Pause, Ergebnis, Einstellungen, Theme
 │   ├── backdrop.tscn             # Himmel und Parallax-Hügel
 │   ├── player.tscn               # Eine Spielfigur (auch jeder Klon)
@@ -98,6 +112,8 @@ godot --headless --fixed-fps 60 --path . res://tests/obstacle_check.tscn
 godot --headless --fixed-fps 60 --path . res://tests/playthrough.tscn
 # Wie oben, aber ab jedem Checkpoint mit nur einer Figur weiter
 godot --headless --fixed-fps 60 --path . res://tests/playthrough.tscn -- solo
+# Beides geht auch mit einer Schwierigkeit: easy, normal, hard, extreme
+godot --headless --fixed-fps 60 --path . res://tests/playthrough.tscn -- solo extreme
 ```
 
 ---

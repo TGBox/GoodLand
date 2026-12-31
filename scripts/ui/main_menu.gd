@@ -20,7 +20,7 @@ var _drift: float = 0.0
 
 
 func _ready() -> void:
-	_backdrop.setup(SKY_TOP, SKY_BOTTOM, 0)
+	_backdrop.setup(SKY_TOP, SKY_BOTTOM, 0, BackdropLayer.Scenery.FOREST)
 	AudioManager.play_music(0)
 	_play_button.pressed.connect(func() -> void: GameManager.start_level(GameManager.get_continue_index()))
 	(%LevelsButton as Button).pressed.connect(_show_page.bind(_level_page))
@@ -31,6 +31,7 @@ func _ready() -> void:
 	_settings_panel.closed.connect(_show_page.bind(_home_page))
 	_reset_button.pressed.connect(_on_reset_pressed)
 	_reset_dialog.confirmed.connect(_on_reset_confirmed)
+	GameManager.difficulty_changed.connect(_refresh)
 	_refresh()
 	_show_page(_home_page)
 
@@ -78,7 +79,7 @@ func _create_level_button(index: int) -> Button:
 	button.pressed.connect(GameManager.start_level.bind(index))
 	var stars: StarRow = StarRow.new()
 	stars.star_size = 11.0
-	stars.count = info.get_stars(GameManager.save.get_best(info.id))
+	stars.count = info.get_stars(GameManager.save.get_best(info.id, GameManager.get_difficulty().id))
 	stars.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	stars.visible = not button.disabled
 	button.add_child(stars)

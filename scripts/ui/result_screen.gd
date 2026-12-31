@@ -37,7 +37,7 @@ func open(info: LevelInfo, rescued: int, attempts: int, is_new_best: bool, has_n
 
 
 func _get_details(info: LevelInfo, rescued: int, attempts: int, is_new_best: bool, stars: int) -> String:
-	var lines: PackedStringArray = PackedStringArray(["Gerettet: %d   Versuche: %d" % [rescued, attempts]])
+	var lines: PackedStringArray = PackedStringArray(["Gerettet: %d   Versuche: %d   Stufe: %s" % [rescued, attempts, GameManager.get_difficulty().title]])
 	if is_new_best:
 		lines.append("Neuer Bestwert!")
 	if stars < LevelInfo.MAX_STARS:

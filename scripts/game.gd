@@ -15,6 +15,7 @@ const RESULT_DELAY: float = 0.8
 const STRAGGLER_TIME: float = 6.0
 const PLAYER_BURST_COLOR: Color = Color(0.03, 0.04, 0.06)
 const PICKUP_BURST_COLOR: Color = Color(1.0, 0.85, 0.35)
+const LIGHT_SPEED: float = 6.0
 const SHAKE_DECAY: float = 24.0
 
 @export var scroll_speed: float = 210.0
@@ -26,11 +27,13 @@ var level: Level
 var _time_in_phase: float = 0.0
 var _time_since_rescue: float = 0.0
 var _shake: float = 0.0
+var _light_position: Vector2 = Vector2(0.3, 0.5)
 
 @onready var _level_root: Node2D = $LevelRoot
 @onready var _swarm: Swarm = $Swarm
 @onready var _camera: Camera2D = $Camera2D
 @onready var _backdrop: Backdrop = $Backdrop
+@onready var _darkness: ColorRect = %Darkness
 @onready var _hud: Hud = $Hud
 @onready var _result_screen: ResultScreen = $ResultScreen
 @onready var _state: GameState = GameManager.state
@@ -38,11 +41,16 @@ var _shake: float = 0.0
 
 func _ready() -> void:
 	var info: LevelInfo = GameManager.get_level()
-	_backdrop.setup(info.sky_top, info.sky_bottom, GameManager.level_index)
+	_backdrop.setup(info.sky_top, info.sky_bottom, GameManager.level_index, info.get_scenery())
 	_swarm.flyer_lost.connect(_on_flyer_lost)
 	_swarm.flyer_rescued.connect(_on_flyer_rescued)
 	AudioManager.play_music(info.world)
+	Engine.time_scale = GameManager.get_difficulty().speed
 	restart_level()
+
+
+func _exit_tree() -> void:
+	Engine.time_scale = 1.0
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -83,7 +91,16 @@ func _physics_process(delta: float) -> void:
 func _process(delta: float) -> void:
 	_shake = maxf(_shake - SHAKE_DECAY * delta, 0.0)
 	_camera.offset = Vector2(randf_range(-_shake, _shake), randf_range(-_shake, _shake))
+	if _darkness.visible and _swarm.get_count() > 0:
+		_follow_with_light(delta)
 	_backdrop.scroll_to(_camera.get_screen_center_position().x)
+
+
+## The light glides after the first flyer, so losing it does not make the view jump.
+func _follow_with_light(delta: float) -> void:
+	var target: Vector2 = _swarm.get_lead_position() - _camera.position + get_viewport_rect().size / 2.0
+	_light_position = _light_position.lerp(target / get_viewport_rect().size, minf(LIGHT_SPEED * delta, 1.0))
+	(_darkness.material as ShaderMaterial).set_shader_parameter("light_position", _light_position)
 
 
 func _update_run(delta: float) -> void:
@@ -126,6 +143,7 @@ func _load_level() -> void:
 		level.queue_free()
 	level = (load(GameManager.get_level().get_scene_path()) as PackedScene).instantiate() as Level
 	_level_root.add_child(level)
+	_darkness.visible = level.is_dark
 	level.pickup_collected.connect(_on_pickup_collected)
 	level.checkpoint_reached.connect(_on_checkpoint_reached)
 	level.flyer_entered_exit.connect(_on_flyer_entered_exit)
@@ -173,7 +191,8 @@ func _spawn_clones(count: int, at_position: Vector2, start_velocity: Vector2) ->
 
 func _on_checkpoint_reached(index: int) -> void:
 	var power_ups: PowerUpState = _swarm.power_ups
-	if _state.reach_checkpoint(index, _swarm.get_count(), power_ups.size_level, power_ups.tempo_level):
+	var returning_count: int = GameManager.get_difficulty().get_checkpoint_count(_swarm.get_count())
+	if _state.reach_checkpoint(index, returning_count, power_ups.size_level, power_ups.tempo_level):
 		AudioManager.play(&"checkpoint")
 		_hud.show_notice("Checkpoint erreicht")
 
@@ -184,7 +203,7 @@ func _on_flyer_entered_exit(flyer: PlayerController) -> void:
 
 func _on_flyer_rescued(_at_position: Vector2) -> void:
 	_state.rescued += 1
-	AudioManager.play(&"rescued")
+	AudioManager.play_rescue(_state.rescued)
 	_update_counts()
 
 
