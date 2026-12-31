@@ -34,4 +34,6 @@ static func create_levels() -> Array[LevelInfo]:
 			"Du siehst nur, was nah bei dir ist"),
 		LevelInfo.new("crystal_heart", "Kristallherz", 3, 7, 13, Color(0.3, 0.12, 0.4), Color(0.6, 0.9, 1.0),
 			"Pilze, Tore, Sägen und enge Wege"),
+		LevelInfo.new("ember_gorge", "Glutschlucht", 4, 6, 11, Color(0.36, 0.12, 0.14), Color(1.0, 0.62, 0.32),
+			"Erst glüht der Schlot, dann kommt die Flamme"),
 	]
