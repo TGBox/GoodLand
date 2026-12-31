@@ -26,4 +26,6 @@ static func create_levels() -> Array[LevelInfo]:
 			"Klein bleiben hilft"),
 		LevelInfo.new("homeward", "Heimflug", 2, 7, 13, Color(0.12, 0.17, 0.35), Color(0.98, 0.62, 0.45),
 			"Alles Gelernte auf einem Weg"),
+		LevelInfo.new("mushroom_grove", "Pilzhain", 3, 6, 11, Color(0.1, 0.32, 0.4), Color(0.62, 0.92, 0.78),
+			"Pilze schleudern dich nach oben"),
 	]
