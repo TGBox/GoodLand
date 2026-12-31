@@ -38,4 +38,6 @@ static func create_levels() -> Array[LevelInfo]:
 			"Erst glüht der Schlot, dann kommt die Flamme"),
 		LevelInfo.new("gale", "Sturmflug", 4, 7, 12, Color(0.18, 0.28, 0.36), Color(0.8, 0.84, 0.78),
 			"Halte gegen den Wind"),
+		LevelInfo.new("clockwork", "Uhrwerk", 4, 7, 12, Color(0.3, 0.22, 0.16), Color(0.94, 0.8, 0.5),
+			"Alles hier hat seinen Takt"),
 	]
