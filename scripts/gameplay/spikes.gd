@@ -37,5 +37,9 @@ func _draw() -> void:
 		var left: float = -width / 2.0 + i * step
 		var tip: Vector2 = Vector2(left + step * 0.5, -height * (1.0 if i % 2 == 0 else 0.8))
 		# The base reaches into the ground, so uneven terrain leaves no gap.
-		draw_colored_polygon(PackedVector2Array([Vector2(left, 14.0), tip, Vector2(left + step, 14.0)]), COLOR)
-		draw_circle(tip, 2.5, TIP_COLOR)
+		var bend: Vector2 = Vector2(step * (0.25 if i % 3 == 0 else -0.2), 0.0)
+		draw_colored_polygon(
+			PackedVector2Array([Vector2(left - 2.0, 14.0), Vector2(left + step * 0.3, tip.y * 0.5) + bend, tip, Vector2(left + step * 0.7, tip.y * 0.5) + bend, Vector2(left + step + 2.0, 14.0)]), COLOR
+		)
+		# The red end reaches down a little, so the danger reads from afar.
+		draw_colored_polygon(PackedVector2Array([tip, tip + Vector2(3.0, height * 0.28), tip + Vector2(-3.0, height * 0.28)]), TIP_COLOR)
