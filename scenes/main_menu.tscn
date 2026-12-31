@@ -1,8 +1,9 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/main_menu.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/backdrop.tscn" id="2"]
 [ext_resource type="PackedScene" path="res://scenes/ui/settings_panel.tscn" id="3"]
+[ext_resource type="Script" path="res://scripts/ui/difficulty_button.gd" id="4"]
 
 [node name="MainMenu" type="Control"]
 layout_mode = 3
@@ -36,6 +37,10 @@ horizontal_alignment = 1
 unique_name_in_owner = true
 layout_mode = 2
 text = "Spielen"
+
+[node name="DifficultyButton" type="Button" parent="Center/HomePage"]
+layout_mode = 2
+script = ExtResource("4")
 
 [node name="LevelsButton" type="Button" parent="Center/HomePage"]
 unique_name_in_owner = true
@@ -81,6 +86,10 @@ alignment = 1
 unique_name_in_owner = true
 layout_mode = 2
 text = "Zurück"
+
+[node name="DifficultyButton" type="Button" parent="Center/LevelPage/Buttons"]
+layout_mode = 2
+script = ExtResource("4")
 
 [node name="ResetButton" type="Button" parent="Center/LevelPage/Buttons"]
 unique_name_in_owner = true
