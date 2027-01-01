@@ -1,6 +1,6 @@
 # GoodLand
 
-![Version](https://img.shields.io/badge/version-1.0.0-blue?style=flat)
+![Version](https://img.shields.io/badge/version-1.0.1-blue?style=flat)
 
 A Godot adaptation of the mobile game Badland.
 
