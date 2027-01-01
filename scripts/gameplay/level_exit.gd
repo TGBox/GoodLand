@@ -35,9 +35,7 @@ func _process(delta: float) -> void:
 
 
 func _draw() -> void:
-	for ring: int in 7:
-		var pulse: float = 1.0 + 0.05 * sin(_time * 2.0 + ring)
-		draw_circle(Vector2.ZERO, RADIUS * (2.4 - ring * 0.25) * pulse, Color(GLOW_COLOR, 0.1))
+	SoftGlow.draw(self, Vector2.ZERO, RADIUS * (2.5 + 0.1 * sin(_time * 2.0)), GLOW_COLOR)
 	draw_circle(Vector2.ZERO, RADIUS * 0.6, GLOW_COLOR)
 	for i: int in 3:
 		var start: float = _time * (0.8 + i * 0.3) + i * 2.0

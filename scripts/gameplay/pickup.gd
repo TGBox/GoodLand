@@ -28,8 +28,7 @@ func _physics_process(delta: float) -> void:
 
 
 func draw_glow(color: Color, radius: float) -> void:
-	for ring: int in 4:
-		draw_circle(Vector2.ZERO, radius + 6.0 + ring * 7.0, Color(color, 0.12))
+	SoftGlow.draw(self, Vector2.ZERO, radius * 2.4, Color(color, 0.9))
 
 
 func _on_body_entered(body: Node2D) -> void:

@@ -23,6 +23,7 @@ func _ready() -> void:
 	shape.shape = circle
 	add_child(shape)
 	mass = maxf(radius * radius / 1600.0, 0.1)
+	add_to_group(PlantField.PUSHER_GROUP)
 
 
 func _draw() -> void:

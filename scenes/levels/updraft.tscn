@@ -217,7 +217,7 @@ force = Vector2(420, -300)
 position = Vector2(7470, 300)
 script = ExtResource("wind")
 size = Vector2(400, 560)
-force = Vector2(0, 650)
+force = Vector2(0, 400)
 
 [node name="Spikes2" type="Area2D" parent="Obstacles"]
 position = Vector2(7470, 630)
@@ -229,7 +229,7 @@ height = 44
 position = Vector2(7990, 400)
 script = ExtResource("wind")
 size = Vector2(320, 520)
-force = Vector2(0, -650)
+force = Vector2(0, -450)
 
 [node name="Spikes3" type="Area2D" parent="Obstacles"]
 position = Vector2(7990, 60)

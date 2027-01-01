@@ -78,6 +78,26 @@ func test_no_checkpoint_between_switch_and_gate() -> bool:
 	return true
 
 
+## The view must never show the end of the terrain, neither sideways nor above the ceiling.
+func test_terrain_fills_the_view() -> bool:
+	for info: LevelInfo in LevelCatalog.create_levels():
+		var level: Level = (load(info.get_scene_path()) as PackedScene).instantiate() as Level
+		var bounds: Rect2 = Rect2((level.get_node("Start") as Node2D).position, Vector2.ZERO)
+		for block: Node in level.get_node("Terrain").get_children():
+			for shape: Node in block.get_children():
+				if shape is CollisionPolygon2D:
+					for point: Vector2 in (shape as CollisionPolygon2D).polygon:
+						bounds = bounds.expand((block as Node2D).position + point)
+		var left: float = (level.get_node("Start") as Node2D).position.x + Game.SPAWN_OFFSET - Game.VIEW_SIZE.x / 2.0
+		var right: float = (level.get_node("Exit") as Node2D).position.x - Game.EXIT_OFFSET + Game.VIEW_SIZE.x / 2.0
+		level.free()
+		var top: float = Game.CAMERA_Y - Game.VIEW_SIZE.y / 2.0
+		var is_filled: bool = bounds.position.x <= left and bounds.end.x >= right and bounds.position.y <= top and bounds.end.y >= top + Game.VIEW_SIZE.y
+		if not _assert_true(is_filled, "The view shows the end of the terrain in %s" % info.id):
+			return false
+	return true
+
+
 func _check_scene(info: LevelInfo, scene: PackedScene) -> bool:
 	var level: Level = scene.instantiate() as Level
 	var start_x: float = (level.get_node("Start") as Node2D).position.x

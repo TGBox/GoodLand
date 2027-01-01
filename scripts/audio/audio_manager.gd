@@ -99,6 +99,7 @@ func _create_effects() -> void:
 	_effects[&"rescued"] = SoundSynth.create_tone(200.0, 310.0, 0.2, 0.2)
 	_effects[&"finished"] = SoundSynth.create_chime([196.0, 261.63, 329.63, 392.0], 0.13, 0.24)
 	_effects[&"bounce"] = SoundSynth.create_tone(120.0, 260.0, 0.18, 0.26)
+	_effects[&"rustle"] = SoundSynth.create_tone(300.0, 200.0, 0.16, 0.12, 1.0)
 	_effects[&"click"] = SoundSynth.create_tone(480.0, 380.0, 0.07, 0.25)
 
 

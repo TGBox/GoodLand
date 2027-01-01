@@ -8,7 +8,6 @@ const BODY_COLOR: Color = Color(0.03, 0.04, 0.06)
 const FUR_COLOR: Color = Color(0.1, 0.12, 0.16)
 const BELLY_COLOR: Color = Color(0.17, 0.19, 0.24)
 const FAR_WING_COLOR: Color = Color(0.08, 0.1, 0.13)
-const HALO_COLOR: Color = Color(1.0, 1.0, 1.0, 0.1)
 const EYE_COLORS: Array[Color] = [Color(1.0, 0.95, 0.8), Color(1.0, 0.8, 0.35), Color(0.65, 1.0, 0.8), Color(0.7, 0.9, 1.0), Color(1.0, 0.7, 0.62)]
 const TUFT_COUNT: int = 22
 const FEATHER_COUNT: int = 5
@@ -24,8 +23,6 @@ var _fur: PackedVector2Array = _create_fur()
 
 ## Draws around the origin in the canvas item's current transform.
 func draw(canvas: CanvasItem, wing_phase: float, velocity: Vector2) -> void:
-	# A faint halo keeps the dark body readable in front of dark terrain.
-	canvas.draw_circle(Vector2.ZERO, BODY_RADIUS + 6.0, HALO_COLOR)
 	_draw_wing(canvas, wing_phase - 0.5, Vector2(4.0, -8.0), 0.8, FAR_WING_COLOR)
 	_draw_feet(canvas, velocity)
 	_draw_ears(canvas, velocity)

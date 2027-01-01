@@ -318,9 +318,9 @@ size = Vector2(900, 800)
 force = Vector2(0, -500)
 
 [node name="Saw2" type="Area2D" parent="Obstacles"]
-position = Vector2(6500, 200)
+position = Vector2(6500, 170)
 script = ExtResource("saw")
-radius = 46.0
+radius = 38.0
 
 [node name="Saw3" type="Area2D" parent="Obstacles"]
 position = Vector2(7000, 560)
