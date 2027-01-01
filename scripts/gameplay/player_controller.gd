@@ -43,6 +43,7 @@ func _ready() -> void:
 	if settings == null:
 		settings = FlightSettings.new()
 	_flight = FlightModel.new(settings)
+	add_to_group(PlantField.PUSHER_GROUP)
 
 
 func reset_to(start_position: Vector2, start_velocity: Vector2 = Vector2.ZERO) -> void:

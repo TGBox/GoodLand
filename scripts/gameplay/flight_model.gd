@@ -22,11 +22,16 @@ func reset() -> void:
 func step(velocity: Vector2, is_flying: bool, is_grounded: bool, delta: float, wind: Vector2 = Vector2.ZERO) -> Vector2:
 	var next: Vector2 = velocity
 	_lift = move_toward(_lift, 1.0 if is_flying else 0.0, delta / settings.lift_blend_time)
-	# Wind shifts the speeds a flyer settles at, so a strong updraft carries it even without flapping.
+	# Wind shifts the speeds a flyer settles at, but holding always climbs and releasing always sinks.
 	var drift: Vector2 = wind * settings.wind_response
 	var rise_speed: float = minf(-settings.max_rise_speed + drift.y, -settings.min_climb_speed)
-	var rise: float = (rise_speed - next.y) * settings.rise_response
-	var fall: float = (settings.max_fall_speed + drift.y - next.y) * settings.fall_response
+	# Wind drives flyers far beyond their own speeds, so turning around in it needs extra force.
+	var wind_force: float = absf(drift.y) * settings.rise_response
+	var rise: float = maxf((rise_speed - next.y) * settings.rise_response, -settings.lift_acceleration - wind_force)
+	var fall_speed: float = maxf(settings.max_fall_speed + drift.y, settings.min_sink_speed)
+	# An updraft lifts fast, so releasing has to brake harder there to turn around in time.
+	var fall_response: float = settings.rise_response if drift.y < 0.0 else settings.fall_response
+	var fall: float = minf((fall_speed - next.y) * fall_response, settings.gravity + wind_force)
 	next.y += lerpf(fall, rise, _lift) * delta
 
 	var target_speed: float = settings.falling_speed

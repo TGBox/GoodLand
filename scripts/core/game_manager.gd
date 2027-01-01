@@ -64,9 +64,10 @@ func has_next_level() -> bool:
 
 
 ## The first level is always open, every other one after finishing its predecessor.
+## Finished levels stay open, even if the order of the levels changes.
 ## The developer mode opens all of them.
 func is_unlocked(index: int) -> bool:
-	return save.is_dev_mode or index == 0 or save.is_finished(levels[index - 1].id)
+	return save.is_dev_mode or index == 0 or save.is_finished(levels[index].id) or save.is_finished(levels[index - 1].id)
 
 
 ## First level that is open but not finished, or the last one when all are done.

@@ -78,7 +78,6 @@ func _draw() -> void:
 	draw_line(gate.get_center() - Vector2(0.0, size.y * 0.4), gate.get_center() + Vector2(0.0, size.y * 0.4), color, 4.0)
 	# The cable shows from afar which gate the switch belongs to.
 	draw_dashed_line(switch_offset, gate.get_center(), Color(color, 0.7), 3.0, CABLE_DASH)
-	draw_circle(switch_offset, TRIGGER_RADIUS, Color(color, 0.1))
 	if not _is_open:
 		var pulse: float = fposmod(_time, 1.2) / 1.2
 		draw_arc(switch_offset, lerpf(SWITCH_RADIUS, TRIGGER_RADIUS, pulse), 0.0, TAU, 32, Color(color, 0.6 * (1.0 - pulse)), 3.0, true)

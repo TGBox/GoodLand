@@ -5,6 +5,10 @@ extends Node2D
 
 signal phase_changed(phase: GameState.Phase)
 
+## Part of the level on screen. The terrain must reach this far, see tests/test_levels.gd.
+const VIEW_SIZE: Vector2 = Vector2(1600.0, 900.0)
+## Height of the camera centre in every level.
+const CAMERA_Y: float = 360.0
 ## Horizontal distance between a spawn point and the camera centre.
 const SPAWN_OFFSET: float = 240.0
 ## How far the camera centre stops before the exit.
@@ -16,19 +20,25 @@ const ENTRY_MARGIN: float = 60.0
 const RESULT_DELAY: float = 0.8
 ## Time for stragglers after the first rescue.
 const STRAGGLER_TIME: float = 6.0
+## Time to reach the exit after the view has stopped scrolling. Ends runs that are stuck at a closed gate.
+const FINAL_TIME: float = 12.0
 const PLAYER_BURST_COLOR: Color = Color(0.03, 0.04, 0.06)
 const PICKUP_BURST_COLOR: Color = Color(1.0, 0.85, 0.35)
 const LIGHT_SPEED: float = 6.0
+## Shifts the light in dark levels forward, so dangers show up earlier.
+const LIGHT_LEAD: Vector2 = Vector2(150.0, 0.0)
 const SHAKE_DECAY: float = 24.0
 
 @export var scroll_speed: float = 210.0
-## How far the player may fly ahead of the screen centre before the camera speeds up.
-@export var max_lead: float = 160.0
+## Where the foremost flyer may be, relative to the screen centre, before the camera speeds up.
+## Negative keeps it left of the centre, so more of the way ahead is visible.
+@export var max_lead: float = -200.0
 
 var level: Level
 
 var _time_in_phase: float = 0.0
 var _time_since_rescue: float = 0.0
+var _time_at_end: float = 0.0
 var _shake: float = 0.0
 var _light_position: Vector2 = Vector2(0.3, 0.5)
 
@@ -45,6 +55,7 @@ var _light_position: Vector2 = Vector2(0.3, 0.5)
 func _ready() -> void:
 	var info: LevelInfo = GameManager.get_level()
 	_backdrop.setup(info.sky_top, info.sky_bottom, GameManager.level_index, info.get_scenery())
+	_camera.zoom = get_viewport_rect().size / VIEW_SIZE
 	_swarm.flyer_lost.connect(_on_flyer_lost)
 	_swarm.flyer_rescued.connect(_on_flyer_rescued)
 	AudioManager.play_music(info.world)
@@ -101,8 +112,8 @@ func _process(delta: float) -> void:
 
 ## The light glides after the first flyer, so losing it does not make the view jump.
 func _follow_with_light(delta: float) -> void:
-	var target: Vector2 = _swarm.get_lead_position() - _camera.position + get_viewport_rect().size / 2.0
-	_light_position = _light_position.lerp(target / get_viewport_rect().size, minf(LIGHT_SPEED * delta, 1.0))
+	var target: Vector2 = _swarm.get_lead_position() + LIGHT_LEAD - _camera.position
+	_light_position = _light_position.lerp(target / VIEW_SIZE + Vector2(0.5, 0.5), minf(LIGHT_SPEED * delta, 1.0))
 	(_darkness.material as ShaderMaterial).set_shader_parameter("light_position", _light_position)
 
 
@@ -117,7 +128,11 @@ func _update_run(delta: float) -> void:
 		_end_run()
 		return
 	_scroll(delta)
-	var half_view: Vector2 = get_viewport_rect().size / 2.0
+	_time_at_end = _time_at_end + delta if _camera.position.x >= level.get_exit_position().x - EXIT_OFFSET else 0.0
+	if _time_at_end >= FINAL_TIME and _state.rescued == 0:
+		_swarm.lose_all()
+		return
+	var half_view: Vector2 = VIEW_SIZE / 2.0
 	_swarm.remove_lost(_camera.position.x - half_view.x, _camera.position.y + half_view.y)
 	_hud.show_progress(
 		GameState.compute_progress(_swarm.get_lead_x(), level.get_spawn_position(-1).x, level.get_exit_position().x) if _swarm.get_count() > 0 else 0.0
@@ -158,9 +173,10 @@ func _load_level() -> void:
 	_swarm.reset_to(spawn_position, _state.checkpoint_count, _state.checkpoint_size_level, _state.checkpoint_tempo_level)
 	# The level waits empty. The swarm only flies in with the first press.
 	_swarm.visible = false
-	_camera.position = Vector2(spawn_position.x + SPAWN_OFFSET, get_viewport_rect().size.y / 2.0)
+	_camera.position = Vector2(spawn_position.x + SPAWN_OFFSET, CAMERA_Y)
 	_camera.reset_physics_interpolation()
 	_time_since_rescue = 0.0
+	_time_at_end = 0.0
 	_hud.show_progress(GameState.compute_progress(spawn_position.x, level.get_spawn_position(-1).x, level.get_exit_position().x))
 	_set_phase(GameState.Phase.READY)
 
@@ -170,7 +186,7 @@ func _set_phase(phase: GameState.Phase) -> void:
 	_time_in_phase = 0.0
 	_swarm.is_active = false
 	if phase == GameState.Phase.RUNNING:
-		_swarm.enter_from(_camera.position.x - get_viewport_rect().size.x / 2.0 - ENTRY_MARGIN, ENTRY_TIME)
+		_swarm.enter_from(_camera.position.x - VIEW_SIZE.x / 2.0 - ENTRY_MARGIN, ENTRY_TIME)
 	_hud.show_phase(phase, GameManager.get_level(), GameManager.level_index + 1, _state.checkpoint_index >= 0)
 	_update_counts()
 	phase_changed.emit(phase)

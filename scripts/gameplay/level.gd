@@ -17,6 +17,7 @@ signal flyer_entered_exit(flyer: PlayerController)
 
 
 func _ready() -> void:
+	add_child(PlantField.new(self))
 	for pickup: Pickup in _pickups.get_children():
 		pickup.collected.connect(_on_pickup_collected.bind(pickup))
 	for checkpoint: Checkpoint in _checkpoints.get_children():

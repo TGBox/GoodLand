@@ -1,6 +1,6 @@
 # GoodLand
 
-![Version](https://img.shields.io/badge/version-0.2.0-blue?style=flat)
+![Version](https://img.shields.io/badge/version-1.0.0-blue?style=flat)
 
 A Godot adaptation of the mobile game Badland.
 
@@ -8,7 +8,7 @@ A Godot adaptation of the mobile game Badland.
 
 ## 🎮 Projektübersicht
 
-Halte eine Taste, um zu fliegen, und bring möglichst viele Klone deines Schwarms durch 20 Level ins Ziel. Je mehr ankommen, desto mehr Sterne gibt es.
+Halte eine Taste, um zu fliegen, und bring möglichst viele Klone deines Schwarms durch 50 Level ins Ziel, die nach und nach schwerer werden. Je mehr ankommen, desto mehr Sterne gibt es.
 
 - **Engine:** Godot 4.8 (`config_version=5`)
 - **Skriptsprache:** GDScript (statisch typisiert)
@@ -68,11 +68,12 @@ Im Hauptmenü und in der Levelauswahl wählbar. Das ganze Spiel läuft schneller
 - **Flammen** kündigen sich durch Glühen an und schlagen im festen Takt aus dem Schlot.
 - **Pilze** stehen über Abgründen und schleudern den Schwarm wieder nach oben.
 - **Tore** öffnen sich, sobald eine Figur nah am Schalter davor vorbeifliegt. Ein Kabel zeigt, welches Tor dazugehört.
-- **Wind** trägt den Schwarm mit: Aufwind hebt ihn auch ohne Flügelschlag.
+- **Wind** trägt den Schwarm mit: Im Aufwind steigt er beim Halten viel schneller und sinkt beim Loslassen langsamer. Nach unten kommt man trotzdem immer.
 - **Enge Wege** sind für große Figuren zu schmal. Wo man vorher wachsen konnte, hängt im Eingang ein Verkleinerer.
+- **Büsche, Farne und Lianen** biegen sich, wenn der Schwarm sie streift, verlieren Blätter und bremsen ihn ein wenig. Wind bewegt sie mit. Kiesel lassen sich wegstoßen, versperren aber nie den Weg.
 - **Gelbe Kapseln** fügen so viele Klone hinzu, wie sie Punkte zeigen.
 - **Violett (Plus und Minus)** ändert die Größe, **Blau (Pfeile)** das Tempo des ganzen Schwarms.
-- **Rot markiert Gefahr:** Sägen und Dornen töten bei Berührung, Stampfer zerquetschen.
+- **Rot markiert Gefahr:** Sägen und die blutroten Dornen töten bei Berührung, Stampfer zerquetschen.
 - **Laternen** sind Checkpoints: Sie merken sich Schwarmgröße und Power-ups.
 
 Der Fortschritt liegt in `user://save.cfg`.
@@ -88,7 +89,7 @@ GoodLand/
 ├── scenes/
 │   ├── main_menu.tscn            # Startszene: Menü und Levelauswahl
 │   ├── game.tscn                 # Spielablauf für jedes Level
-│   ├── levels/                   # 20 Level, im Editor bearbeitbar
+│   ├── levels/                   # 50 Level, im Editor bearbeitbar
 │   ├── ui/                       # HUD, Pause, Ergebnis, Einstellungen, Theme
 │   ├── backdrop.tscn             # Himmel und Parallax-Hügel
 │   ├── player.tscn               # Eine Spielfigur (auch jeder Klon)
@@ -116,7 +117,9 @@ godot --headless --path . --script res://tests/run_tests.gd
 godot --headless --fixed-fps 60 --path . res://tests/obstacle_check.tscn
 # Alle Level automatisch durchspielen, optional nur bestimmte: -- awakening mills
 godot --headless --fixed-fps 60 --path . res://tests/playthrough.tscn
-# Wie oben, aber ab jedem Checkpoint mit nur einer Figur weiter
+# Schwierigkeit messen: Ein ungeschickter Autopilot fliegt mit einer Figur, mehr Versuche heißen schwerer
+godot --headless --fixed-fps 60 --path . res://tests/playthrough.tscn -- clumsy normal seed=1
+# Wie das normale Durchspielen, aber ab jedem Checkpoint mit nur einer Figur weiter
 godot --headless --fixed-fps 60 --path . res://tests/playthrough.tscn -- solo
 # Beides geht auch mit einer Schwierigkeit: easy, normal, hard, extreme
 godot --headless --fixed-fps 60 --path . res://tests/playthrough.tscn -- solo extreme
@@ -126,9 +129,11 @@ godot --headless --fixed-fps 60 --path . res://tests/playthrough.tscn -- solo ex
 
 ## 🗺️ Level bearbeiten oder ergänzen
 
-1. Szene in `scenes/levels/` öffnen oder kopieren. Sie braucht `Start`, `Exit`, `Pickups` und `Checkpoints` (von links nach rechts).
+1. Szene in `scenes/levels/` öffnen oder kopieren. Sie braucht `Start`, `Exit`, `Pickups` und `Checkpoints` (von links nach rechts). Das Bild zeigt 1600 × 900 Pixel des Levels, so weit muss das Gelände an beiden Enden reichen.
 2. Neue Level in `scripts/core/level_catalog.gd` eintragen. Die ID ist der Dateiname.
-3. In `tests/level_routes.gd` einen sicheren Flugweg hinterlegen und den Durchlauf starten.
+3. Pflanzen und Kiesel wachsen beim Start von selbst auf dem Gelände und halten Abstand zu Gefahren, Schaltern und Power-ups. `has_plants` schaltet sie für einen Geländeblock ab.
+4. In `tests/level_routes.gd` einen sicheren Flugweg hinterlegen und den Durchlauf starten. Bewegten Gefahren weicht der Autopilot (`tests/pilot.gd`) selbst aus.
+5. Mit `clumsy` messen, ob das Level zu seinen Nachbarn passt. Die 50 Level sollen stetig schwerer werden.
 
 ---
 

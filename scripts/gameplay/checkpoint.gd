@@ -42,7 +42,6 @@ func _draw() -> void:
 	draw_line(Vector2(0.0, -400.0), Vector2(0.0, -20.0), POST_COLOR, 3.0)
 	var color: Color = ON_COLOR if _is_lit else OFF_COLOR
 	if _is_lit:
-		for ring: int in 4:
-			draw_circle(Vector2.ZERO, 24.0 + ring * 14.0, Color(color, 0.12))
+		SoftGlow.draw(self, Vector2.ZERO, 75.0, Color(color, 0.8))
 	draw_circle(Vector2.ZERO, 20.0, POST_COLOR)
 	draw_circle(Vector2.ZERO, 13.0, color)

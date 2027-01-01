@@ -34,11 +34,17 @@ func _check(title: String, obstacles: Array[Node2D], frames: int, should_die: bo
 
 
 func _check_wind() -> void:
-	var wind: WindZone = WindZone.new()
-	wind.size = Vector2(4000.0, 4000.0)
-	wind.force = Vector2(0.0, -2000.0)
-	var flyer: PlayerController = await _run([wind], 40)
-	_report("Aufwind trägt", flyer.position.y < 0.0, [wind], flyer)
+	for is_flying: bool in [true, false]:
+		var wind: WindZone = WindZone.new()
+		wind.size = Vector2(4000.0, 4000.0)
+		wind.force = Vector2(0.0, -800.0)
+		if is_flying:
+			Input.action_press("fly")
+		var flyer: PlayerController = await _run([wind], 40)
+		Input.action_release("fly")
+		# Still air lifts less than 300 pixels in this time.
+		var is_ok: bool = flyer.position.y < -400.0 if is_flying else flyer.position.y > 40.0
+		_report("Aufwind hebt beim Halten" if is_flying else "Loslassen sinkt auch im Aufwind", is_ok, [wind], flyer)
 
 
 func _check_bounce_cap() -> void:
@@ -60,7 +66,8 @@ func _check_bounce_cap() -> void:
 func _check_gate() -> void:
 	for has_switch_in_reach: bool in [true, false]:
 		var gate: SwitchGate = SwitchGate.new()
-		gate.size = Vector2(60.0, 3000.0)
+		# Tall enough that a falling flyer cannot drop past it.
+		gate.size = Vector2(60.0, 6000.0)
 		gate.position = Vector2(500.0, 0.0)
 		gate.travel = Vector2(0.0, -4000.0)
 		gate.switch_offset = Vector2(-460.0, 0.0 if has_switch_in_reach else -900.0)

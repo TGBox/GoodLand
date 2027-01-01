@@ -47,6 +47,32 @@ func test_pressing_and_releasing_never_jerks() -> bool:
 	return _assert_true(largest_change < 60.0, "Vertical speed must change gradually, but jumped by %.0f" % largest_change)
 
 
+## Seconds until a flyer that moves the wrong way at cruising speed has gained the given distance.
+func _get_dodge_time(is_flying: bool, distance: float) -> float:
+	var direction: float = -1.0 if is_flying else 1.0
+	var model: FlightModel = FlightModel.new(FlightSettings.new())
+	var velocity: Vector2 = Vector2(0.0, -300.0 * direction)
+	# Lets the lift settle, so the dodge starts from the opposite input.
+	model.step(velocity, not is_flying, false, 1.0)
+	var offset: float = 0.0
+	var seconds: float = 0.0
+	while offset * direction < distance and seconds < 5.0:
+		velocity = model.step(velocity, is_flying, false, DELTA)
+		offset += velocity.y * DELTA
+		seconds += DELTA
+	return seconds
+
+
+func test_flames_can_be_dodged_after_their_warning() -> bool:
+	var warning: float = FlameVent.WARNING_SHARE * 2.8
+	var down: float = _get_dodge_time(false, 150.0)
+	var up: float = _get_dodge_time(true, 100.0)
+	return (
+		_assert_true(down < warning, "Diving away took %.2f s, but flames warn for only %.2f s" % [down, warning])
+		and _assert_true(up < warning, "Climbing away took %.2f s, but flames warn for only %.2f s" % [up, warning])
+	)
+
+
 func test_only_hard_impacts_bounce() -> bool:
 	var model: FlightModel = FlightModel.new(FlightSettings.new())
 	var hard: Vector2 = model.bounce(Vector2(200.0, 0.0), Vector2(200.0, 400.0), Vector2.UP)
@@ -57,13 +83,26 @@ func test_only_hard_impacts_bounce() -> bool:
 	)
 
 
-func test_updraft_carries_without_flapping() -> bool:
+func test_updraft_lifts_while_flapping() -> bool:
 	var settings: FlightSettings = FlightSettings.new()
 	var model: FlightModel = FlightModel.new(settings)
 	var velocity: Vector2 = Vector2.ZERO
 	for i: int in 120:
-		velocity = model.step(velocity, false, false, DELTA, Vector2(0.0, -900.0))
-	return _assert_true(velocity.y < -100.0, "A strong updraft must lift a flyer that does not flap")
+		velocity = model.step(velocity, true, false, DELTA, Vector2(0.0, -900.0))
+	return _assert_true(velocity.y < -settings.max_rise_speed * 2.0, "An updraft must lift a flapping flyer much faster than still air")
+
+
+func test_releasing_soon_sinks_in_any_updraft() -> bool:
+	var settings: FlightSettings = FlightSettings.new()
+	var model: FlightModel = FlightModel.new(settings)
+	# The flyer comes in climbing at full speed.
+	var velocity: Vector2 = Vector2(0.0, -settings.max_rise_speed)
+	for i: int in 30:
+		velocity = model.step(velocity, false, false, DELTA, Vector2(0.0, -5000.0))
+	var is_turned: bool = _assert_true(velocity.y > 0.0, "Releasing must turn a climb into sinking within 0.5 seconds")
+	for i: int in 120:
+		velocity = model.step(velocity, false, false, DELTA, Vector2(0.0, -5000.0))
+	return is_turned and _assert_true(velocity.y > 150.0, "Releasing must keep sinking in an updraft")
 
 
 func test_no_wind_is_hopeless() -> bool:

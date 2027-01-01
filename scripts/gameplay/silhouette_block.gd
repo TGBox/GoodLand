@@ -3,7 +3,7 @@ class_name SilhouetteBlock
 extends StaticBody2D
 
 ## Solid dark terrain. Edit the points of its CollisionPolygon2D child in the editor.
-## Grass on top and vines below are decoration only and never collide.
+## Grass on top and vines below are only a preview for the editor. In the game a PlantField grows them.
 
 const COLOR: Color = Color(0.03, 0.04, 0.06)
 const BLADE_SPACING: float = 13.0
@@ -26,7 +26,7 @@ func _draw() -> void:
 			continue
 		draw_set_transform_matrix(shape.transform)
 		draw_colored_polygon(shape.polygon, COLOR)
-		if has_plants:
+		if has_plants and Engine.is_editor_hint():
 			_draw_plants(shape.polygon)
 
 

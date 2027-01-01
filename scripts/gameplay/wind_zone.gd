@@ -18,6 +18,8 @@ var _time: float = 0.0
 
 
 func _ready() -> void:
+	# Streaks never show on top of the terrain.
+	z_index = -1
 	if Engine.is_editor_hint():
 		set_process(false)
 		return

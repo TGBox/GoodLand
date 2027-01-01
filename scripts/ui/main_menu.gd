@@ -17,6 +17,7 @@ var _cheat: CheatCode = CheatCode.new(DEV_MODE_CODE)
 @onready var _level_page: Control = %LevelPage
 @onready var _settings_panel: SettingsPanel = %SettingsPanel
 @onready var _level_grid: GridContainer = %LevelGrid
+@onready var _level_name: Label = %LevelName
 @onready var _play_button: Button = %PlayButton
 @onready var _reset_button: Button = %ResetButton
 @onready var _dev_label: Label = %DevLabel
@@ -84,21 +85,28 @@ func _refresh() -> void:
 		_level_grid.add_child(_create_level_button(i))
 
 
+## Fifty levels fit on one page because each button only has its number. The name shows below.
 func _create_level_button(index: int) -> Button:
 	var info: LevelInfo = GameManager.levels[index]
 	var button: Button = Button.new()
-	button.custom_minimum_size = Vector2(222.0, 104.0)
+	button.custom_minimum_size = Vector2(106.0, 78.0)
 	button.disabled = not GameManager.is_unlocked(index)
-	button.text = "%d. %s\n" % [index + 1, info.title]
+	button.text = "%d\n" % (index + 1)
 	button.pressed.connect(GameManager.start_level.bind(index))
+	button.focus_entered.connect(_show_level_name.bind(index))
+	button.mouse_entered.connect(_show_level_name.bind(index))
 	var stars: StarRow = StarRow.new()
-	stars.star_size = 11.0
+	stars.star_size = 9.0
 	stars.count = info.get_stars(GameManager.save.get_best(info.id, GameManager.get_difficulty().id))
 	stars.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	stars.visible = not button.disabled
 	button.add_child(stars)
 	stars.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM, Control.PRESET_MODE_MINSIZE, 8)
 	return button
+
+
+func _show_level_name(index: int) -> void:
+	_level_name.text = "%d. %s" % [index + 1, GameManager.levels[index].title]
 
 
 ## Preselects the harmless answer.
