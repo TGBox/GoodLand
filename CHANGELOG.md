@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v1.0.1
+
+- 2027-01-01 (d3c82c7): fix: add new test
+
 ## SemVer v1.0.0
 
-- 2027-01-01 (bcf614d): feat: increase levels to 50
+- 2027-01-01 (b4921d2): feat: increase levels to 50
 
 ## SemVer v0.2.0
 

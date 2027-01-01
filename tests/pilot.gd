@@ -8,6 +8,7 @@ const STEP_TIME: float = 0.1
 const SUB_STEPS: int = 2
 const STEP_COUNT: int = 13
 const MAX_BRANCHES: int = 30
+## Frames between two decisions at normal game speed.
 const FRAMES_PER_PLAN: int = 5
 const HIT_COST: float = 1000.0
 const NEAR_COST: float = 45.0
@@ -53,7 +54,9 @@ func _init() -> void:
 ## Call once per physics frame while the swarm flies. Returns whether the key should be held.
 func should_fly(game: Game, route: PackedVector2Array) -> bool:
 	_frame += 1
-	if _frame % FRAMES_PER_PLAN == 1:
+	# A faster game moves further per frame, so decide more often. People do not get faster, though.
+	var interval: int = FRAMES_PER_PLAN if is_clumsy else maxi(roundi(FRAMES_PER_PLAN / Engine.time_scale), 2)
+	if _frame % interval == 1:
 		var wish: bool = _plan(game, route)
 		if wish != _wanted:
 			_wanted = wish
